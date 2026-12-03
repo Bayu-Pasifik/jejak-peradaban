@@ -9,3 +9,4 @@ comfy/out/
 .playwright-mcp/
 comfy/output/
 assets-build/
+blender/src/*.blend

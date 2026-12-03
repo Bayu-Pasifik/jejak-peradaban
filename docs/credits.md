@@ -127,6 +127,7 @@ Status: `belum` | `terverifikasi` | `diperdebatkan` (ditulis dengan kata hati-ha
 |------|---------|------|---------|---------------|---------|
 | Blok massa Kota Bundar Baghdad (`public/models/baghdad/mass_LOD0.glb`) | Claude (atas arahan pemilik proyek) | Blender 5.3 lewat skrip, glTF Transform | 2026-12-04 | `tools/blender/baghdad_mass.py` | Rekonstruksi interpretatif; hanya blok massa. Tinggi dinding, tebal, jarak antardinding, ukuran gerbang, masjid dan istana bersifat ilustratif; diameter 2000 m diperdebatkan |
 | Modul rumah dan sebaran (`public/models/baghdad/houses_LOD0.glb`) | Claude (atas arahan pemilik proyek) | Blender 5.3 Geometry Nodes lewat skrip, glTF Transform | 2026-12-04 | `tools/blender/baghdad_houses.py` | Ilustratif sepenuhnya: tiga modul rumah bata beratap datar dengan mashrabiya, disebar acak tanpa jalan; sumber tidak memuat denah permukiman |
+| Istana Kubah Hijau, bangunan hero (`public/models/baghdad/palace_LOD0prev.glb`, pratinjau LOD0 sementara) | Claude (atas arahan pemilik proyek) | Blender 5.3 lewat skrip, glTF Transform | 2026-12-04 | `tools/blender/baghdad_palace.py`; SRC 1,13 juta segitiga di `blender/src/baghdad_v001.blend` (lokal, tidak di git) | Rekonstruksi interpretatif; dasar sumber hanya istana di pusat dengan Kubah Hijau sekitar 48 m; iwan, pita lengkung, tambur, iga kubah ilustratif; tanpa kaligrafi dan tanpa patung makhluk |
 
 ## 8. Pengukuran kontras antarmuka (diisi saat implementasi)
 
