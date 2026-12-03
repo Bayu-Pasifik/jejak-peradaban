@@ -1,0 +1,42 @@
+import { useEffect, useRef, useState } from 'react'
+import { t } from '../i18n'
+
+/** Footer kecil: pernyataan non-komersial dan panel kredit (atribusi ESA dan Tanzil). */
+export function Footer() {
+  const [open, setOpen] = useState(false)
+  const dlg = useRef<HTMLDialogElement>(null)
+
+  useEffect(() => {
+    const d = dlg.current
+    if (!d) return
+    if (open && !d.open) d.showModal()
+    if (!open && d.open) d.close()
+  }, [open])
+
+  return (
+    <>
+      <footer className="footer">
+        <span>{t('footer.noncommercial')}</span>
+        <button type="button" className="footer-link" onClick={() => setOpen(true)}>{t('footer.credits')}</button>
+      </footer>
+      <dialog ref={dlg} className="credits" onClose={() => setOpen(false)} aria-labelledby="credits-title">
+        <h2 id="credits-title">{t('credits.title')}</h2>
+        <p>
+          {t('credits.stars')}{' '}
+          <a href="https://www.cosmos.esa.int/web/hipparcos" target="_blank" rel="noreferrer">ESA Hipparcos</a>
+          {' · '}
+          <a href="https://creativecommons.org/licenses/by-nc/3.0/igo/" target="_blank" rel="noreferrer">CC BY-NC 3.0 IGO</a>
+        </p>
+        <p>
+          {t('credits.quran')}{' '}
+          <a href="https://tanzil.net" target="_blank" rel="noreferrer">tanzil.net</a>
+          {' · '}
+          <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer">CC BY 3.0</a>
+        </p>
+        <p>{t('credits.fonts')}</p>
+        <p className="credits-note">{t('credits.note')}</p>
+        <button type="button" className="credits-close" onClick={() => setOpen(false)}>{t('credits.close')}</button>
+      </dialog>
+    </>
+  )
+}

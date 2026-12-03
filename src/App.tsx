@@ -4,6 +4,7 @@ import { Experience } from './scenes/Experience'
 import { ScrollLayer } from './ui/ScrollLayer'
 import { Loader } from './ui/Loader'
 import { Hud } from './ui/Hud'
+import { Footer } from './ui/Footer'
 import { ErrorBoundary } from './ui/ErrorBoundary'
 import { StaticFallback } from './ui/StaticFallback'
 import { DPR, webglAvailable } from './lib/motion'
@@ -41,6 +42,7 @@ export default function App() {
       </Canvas>
       <ScrollLayer />
       <Hud />
+      <Footer />
       <Loader />
     </ErrorBoundary>
   )
