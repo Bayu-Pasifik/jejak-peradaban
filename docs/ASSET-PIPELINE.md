@@ -145,3 +145,21 @@ Target ukuran terkompresi per hero: LOD0 ≤ 12 MB, LOD1 ≤ 5 MB, LOD2 ≤ 1,5 
 - [ ] Ukuran dan anggaran segitiga dipenuhi.
 - [ ] `validate` gltf lulus; tampil benar di browser pada tier Low dan High.
 - [ ] Tercatat di `credits.md` (sumber, lisensi, seed).
+
+## Hasil uji kompresi GLB (T1.3, 2026-12-04)
+
+Model uji prosedural (simpul torus, 180.000 segitiga, 90.751 titik, tekstur bata 2048 × 2048) dibuat oleh `tools/assets/make-test-glb.mjs` dan dikompres oleh `tools/assets/optimize-glb.mjs` (glTF Transform; KTX2 lewat `ktx2-encoder`, tanpa `toktx`). Berkas keluaran lokal di `assets-build/` (tidak di-commit); tiga varian kecil ada di `public/models/test/` untuk uji pemuat.
+
+| Varian | Ukuran | Catatan |
+|---|---|---|
+| Mentah (PNG, tanpa kompresi geometri) | 5.092 KB | acuan |
+| meshopt (high) + PNG | 1.004 KB | dekode ~50 ms |
+| Draco + PNG | 406 KB | dekode ~130 ms; paling kecil untuk geometri |
+| meshopt + KTX2 ETC1S | 1.162 KB | |
+| meshopt + KTX2 UASTC | 905 KB | tekstur jadi BC7 di GPU (format 36492) |
+
+Catatan:
+- Tekstur uji bersifat sintetis (pola bata teratur), sangat mudah dikompres PNG, jadi KTX2 **tidak** lebih kecil di disk. Keuntungan KTX2 adalah memori GPU: 2048² RGBA8 dengan mip sekitar 21 MB, sedangkan BC7 sekitar 5 MB. Tekstur foto dari ComfyUI akan memberi gambaran ukuran disk yang lebih jujur.
+- Ketiga varian terurai ke 180.000 segitiga di peramban, sama dengan model asal. Draco memakai dekoder `public/draco/` (WASM), KTX2 memakai transcoder `public/basis/`; keduanya dihosting sendiri, tanpa CDN.
+- Pilihan awal: **meshopt** untuk geometri adegan (dekode cepat di thread utama, ukuran sedang), **Draco** bila ukuran unduhan jadi kendala utama, **KTX2 UASTC** untuk tekstur penting dan ETC1S untuk tekstur biasa. Putuskan ulang setelah aset nyata ada.
+- Halaman uji dev: `dev/glb-test.html`. Pemuat produksi: `useModel(url)` di `src/world/loaders.ts`.

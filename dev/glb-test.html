@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id"><head><meta charset="UTF-8" /><title>Uji pemuat GLB (dev)</title>
+<style>body{background:#0e0b08;color:#efe6d2;font:13px Inter,sans-serif;margin:16px}pre{background:#17130d;padding:12px;border:1px solid #2a2418;white-space:pre-wrap}canvas{display:block;border:1px solid #2a2418;margin-top:12px}</style></head>
+<body><h3>Uji pemuat GLB: meshopt, Draco, KTX2</h3><pre id="log">memuat...</pre><canvas id="c" width="640" height="400"></canvas>
+<script type="module">
+import { WebGLRenderer, Scene, PerspectiveCamera, DirectionalLight, AmbientLight, Box3, Vector3, CompressedTexture } from 'three'
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js'
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
+import { ktx2Loader, DRACO_PATH } from '/src/world/loaders.ts'
+
+const canvas = document.getElementById('c')
+const gl = new WebGLRenderer({ canvas, antialias: true })
+const results = []
+const variants = ['test-draco', 'test-meshopt', 'test-meshopt-uastc']
+let lastScene = null
+for (const name of variants) {
+  const loader = new GLTFLoader()
+  loader.setDRACOLoader(new DRACOLoader().setDecoderPath(DRACO_PATH))
+  loader.setMeshoptDecoder(MeshoptDecoder)
+  loader.setKTX2Loader(ktx2Loader(gl))
+  const t0 = performance.now()
+  try {
+    const gltf = await loader.loadAsync(`/models/test/${name}.glb`)
+    let tris = 0, texKind = 'tanpa', texFormat = ''
+    gltf.scene.traverse((o) => {
+      if (!o.isMesh) return
+      tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3
+      const map = o.material.map
+      if (map) { texKind = map instanceof CompressedTexture ? 'KTX2 terkompresi GPU' : 'tidak terkompresi'; texFormat = String(map.format) }
+    })
+    results.push({ name, ok: true, tris, texKind, texFormat, ms: Math.round(performance.now() - t0) })
+    lastScene = gltf.scene
+  } catch (e) {
+    results.push({ name, ok: false, error: String(e) })
+  }
+}
+window.__glb = results
+document.getElementById('log').textContent = JSON.stringify(results, null, 2)
+if (lastScene) {
+  const scene = new Scene(); scene.add(lastScene, new AmbientLight(0xffffff, 1.2)); const d = new DirectionalLight(0xffffff, 2); d.position.set(5, 8, 6); scene.add(d)
+  const b = new Box3().setFromObject(lastScene), c = b.getCenter(new Vector3()), s = b.getSize(new Vector3()).length()
+  const cam = new PerspectiveCamera(45, 640 / 400, 0.1, 100); cam.position.set(c.x + s * 0.9, c.y + s * 0.5, c.z + s * 0.9); cam.lookAt(c)
+  gl.render(scene, cam)
+}
+</script></body></html>
