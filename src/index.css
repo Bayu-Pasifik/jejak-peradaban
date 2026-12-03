@@ -83,3 +83,15 @@ canvas { position: fixed !important; inset: 0; }
 .stop-refs-btn { pointer-events: auto; padding: 5px 14px; border: 1px solid var(--gold); border-radius: 999px; background: transparent; color: var(--gold); font: 600 12px Inter, sans-serif; cursor: pointer; }
 .stop-refs-btn:hover, .stop-refs-btn:focus-visible { background: var(--gold); color: var(--ink); outline: none; }
 .refs-list { margin: 0 0 12px; padding-left: 18px; display: grid; gap: 6px; }
+
+.intro { position: fixed; inset: 0; z-index: 3; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; text-align: center; pointer-events: none; opacity: 0; transition: opacity 0.8s ease; text-shadow: 0 2px 24px rgba(14, 11, 8, 0.85); }
+.intro[data-visible='true'] { opacity: 1; }
+.intro h1 { margin: 0; font: 600 clamp(44px, 9vw, 104px)/1 'Cormorant Garamond', serif; letter-spacing: 0.02em; color: var(--parchment); }
+.intro p { margin: 0; max-width: 34ch; font: 400 clamp(15px, 2vw, 19px)/1.5 Inter, sans-serif; color: var(--parchment); }
+.intro-cue { margin-top: 18px; font: 400 12px Inter, sans-serif; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); animation: cue 2.4s ease-in-out infinite; }
+@keyframes cue { 0%, 100% { opacity: 0.55; transform: translateY(0); } 50% { opacity: 1; transform: translateY(6px); } }
+.outro { position: fixed; left: 50%; top: 50%; z-index: 4; width: min(520px, calc(100vw - 48px)); transform: translate(-50%, -50%); padding: 28px 30px; border: 1px solid var(--gold-dim); border-radius: 16px; background: var(--glass); backdrop-filter: blur(10px); text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.8s ease; }
+.outro[data-visible='true'] { opacity: 1; }
+.outro h2 { margin: 0 0 10px; font: 600 clamp(28px, 4vw, 40px)/1.1 'Cormorant Garamond', serif; color: var(--gold); }
+.outro p { margin: 0 0 18px; font: 400 14px/1.65 Inter, sans-serif; color: var(--parchment); }
+@media (prefers-reduced-motion: reduce) { .intro, .outro { transition: none; } .intro-cue { animation: none; } }

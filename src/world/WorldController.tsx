@@ -15,6 +15,10 @@ export function WorldController() {
   const camera = useThree((s) => s.camera)
   const smooth = useRef(input.scroll)
   useFrame((_, dt) => {
+    if (input.snapNext) {
+      smooth.current = input.scroll
+      input.snapNext = false
+    }
     smooth.current = reducedMotion ? input.scroll : damp(smooth.current, input.scroll, 6, Math.min(dt, 0.1))
     const { world, t } = locate(smooth.current)
     input.smooth = smooth.current

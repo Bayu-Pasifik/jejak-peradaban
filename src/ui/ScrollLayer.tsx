@@ -2,6 +2,8 @@ import { useEffect, useRef } from 'react'
 import { WORLD_COUNT } from '../lib/worlds'
 import { input, jumpTo } from '../lib/input'
 import { magnetTarget } from '../world/stops'
+import { hashFor, parseHash } from '../world/route'
+import { jumpToWorld } from './TimelineRail'
 import { useJejak } from '../store/useJejak'
 import { t } from '../i18n'
 
@@ -33,12 +35,34 @@ export function ScrollLayer() {
       input.pointerX = (e.clientX / window.innerWidth) * 2 - 1
       input.pointerY = -((e.clientY / window.innerHeight) * 2 - 1)
     }
+    // Tautan langsung: #/dunia/N membuka dunia itu tanpa terbang melewati dunia lain.
+    const initial = parseHash(location.hash)
+    if (initial !== null) {
+      el.scrollTop = ((initial + 0.14) / WORLD_COUNT) * (el.scrollHeight - el.clientHeight)
+      input.scroll = el.scrollTop / Math.max(1, el.scrollHeight - el.clientHeight)
+      input.snapNext = true
+    }
+    // Jaga hash tetap sesuai dunia aktif (tanpa menambah riwayat peramban).
+    let hashTimer: ReturnType<typeof setTimeout> | undefined
+    const unsub = useJejak.subscribe((s, prev) => {
+      if (s.world === prev.world) return
+      clearTimeout(hashTimer)
+      hashTimer = setTimeout(() => history.replaceState(null, '', hashFor(s.world)), 300)
+    })
+    const onHash = () => {
+      const w = parseHash(location.hash)
+      if (w !== null && w !== useJejak.getState().world) jumpToWorld(w)
+    }
+    window.addEventListener('hashchange', onHash)
     el.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('pointermove', onMove)
     onScroll()
     el.focus({ preventScroll: true })
     return () => {
       clearTimeout(idle)
+      clearTimeout(hashTimer)
+      unsub()
+      window.removeEventListener('hashchange', onHash)
       el.removeEventListener('scroll', onScroll)
       window.removeEventListener('pointermove', onMove)
     }

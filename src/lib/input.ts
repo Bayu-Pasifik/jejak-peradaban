@@ -4,6 +4,7 @@ export const input = {
   smooth: 0, // scroll yang sudah diredam; dipakai kamera
   world: 0, // dunia aktif menurut WorldController
   t: 0, // posisi lokal 0..1 di dunia aktif
+  snapNext: false, // lompat tanpa redaman pada frame berikutnya (tautan langsung)
   portal: 0, // kekuatan portal 0..1 (1 tepat di batas dunia)
   mounted: [] as number[], // dunia yang sedang dimuat Streamer
   cam: [0, 0, 0] as [number, number, number], // pose kamera terakhir, untuk uji dan debugging
