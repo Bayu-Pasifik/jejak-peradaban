@@ -8,6 +8,7 @@ import { Footer } from './ui/Footer'
 import { StopPanel } from './ui/StopPanel'
 import { TimelineRail } from './ui/TimelineRail'
 import { IntroOutro } from './ui/IntroOutro'
+import { AstrolabeButton } from './ui/AstrolabeButton'
 import { ErrorBoundary } from './ui/ErrorBoundary'
 import { StaticFallback } from './ui/StaticFallback'
 import { DPR, webglAvailable } from './lib/motion'
@@ -75,6 +76,7 @@ export default function App() {
       <StopPanel />
       <TimelineRail />
       <IntroOutro />
+      <AstrolabeButton />
       <Footer />
       <Loader />
     </ErrorBoundary>

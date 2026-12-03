@@ -22,7 +22,9 @@
     "refs": "node tools/build-refs.mjs",
     "e2e:route": "node tools/e2e/route.mjs",
     "e2e:store": "node tools/e2e/store.mjs",
-    "e2e:all": "node tools/e2e/all.mjs"
+    "e2e:all": "node tools/e2e/all.mjs",
+    "e2e:astrolabe": "node tools/e2e/astrolabe.mjs",
+    "stars:astrolabe": "node tools/stars/astrolabe-stars.mjs"
   },
   "dependencies": {
     "@fontsource/amiri-quran": "^5.3.0",

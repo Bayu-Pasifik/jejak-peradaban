@@ -42,8 +42,16 @@ const pose = async (f) => {
     const el = document.querySelector('.scroll-layer')
     el.scrollTo({ top: frac * (el.scrollHeight - el.clientHeight), behavior: 'instant' })
   }, f)
-  await page.waitForTimeout(1800)
-  return page.evaluate(() => ({ t: window.__jp.t, w: window.__jp.world, cam: [...window.__jp.cam] }))
+  // tunggu sampai redaman scroll konvergen (pose kamera tidak berubah antar dua pembacaan), maksimal 12 detik;
+  // adegan berat (dunia dengan model besar) membuat frame lambat sehingga waktu tetap tidak cukup
+  let last = null
+  for (let i = 0; i < 40; i++) {
+    await page.waitForTimeout(300)
+    const cur = await page.evaluate(() => ({ t: window.__jp.t, w: window.__jp.world, cam: [...window.__jp.cam] }))
+    if (last && Math.hypot(...cur.cam.map((v, k) => v - last.cam[k])) < 1e-3 && i > 3) return cur
+    last = cur
+  }
+  return last
 }
 const before = await pose(4 / 12 - 0.0003)
 const after = await pose(4 / 12 + 0.0003)

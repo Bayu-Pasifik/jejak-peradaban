@@ -14,6 +14,7 @@
 html, body, #root { margin: 0; height: 100%; background: var(--ink); color: var(--parchment); overflow: hidden; }
 body { font-family: var(--body); font-size: 17px; line-height: 1.6; }
 canvas { position: fixed !important; inset: 0; }
+.astro-view canvas { position: static !important; inset: auto; }
 .scroll-layer { position: fixed; inset: 0; overflow-y: scroll; outline: none; scrollbar-width: none; }
 .scroll-layer::-webkit-scrollbar { display: none; }
 
@@ -95,3 +96,23 @@ canvas { position: fixed !important; inset: 0; }
 .outro h2 { margin: 0 0 10px; font: 600 clamp(28px, 4vw, 40px)/1.1 'Cormorant Garamond', serif; color: var(--gold); }
 .outro p { margin: 0 0 18px; font: 400 14px/1.65 Inter, sans-serif; color: var(--parchment); }
 @media (prefers-reduced-motion: reduce) { .intro, .outro { transition: none; } .intro-cue { animation: none; } }
+
+.astro-open { position: fixed; left: 50%; bottom: 28px; z-index: 6; transform: translateX(-50%); padding: 9px 20px; border: 1px solid var(--gold); border-radius: 999px; background: var(--glass); color: var(--gold); font: 600 13px Inter, sans-serif; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+.astro-open[data-visible='true'] { opacity: 1; pointer-events: auto; }
+.astro-open:hover, .astro-open:focus-visible { background: var(--gold); color: var(--ink); outline: none; }
+dialog.astro { overflow: hidden; width: min(980px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: 0; border: 1px solid var(--gold-dim); border-radius: 16px; background: #14100a; color: var(--parchment); }
+dialog.astro::backdrop { background: rgba(8, 6, 4, 0.7); }
+.astro-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.astro-view { position: relative; overflow: hidden; height: min(72vh, 600px); min-height: 320px; background: radial-gradient(circle at 50% 40%, #2a2012, #0e0b08); border-radius: 16px 0 0 16px; }
+.astro-side { padding: 22px 24px; display: grid; gap: 10px; align-content: start; overflow: auto; max-height: calc(100vh - 32px); }
+.astro-side h2 { margin: 0; font: 600 28px 'Cormorant Garamond', serif; color: var(--gold); }
+.astro-side h3 { margin: 6px 0 0; font: 600 12px Inter, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-dim); }
+.astro-slider { display: grid; gap: 4px; font: 400 13px Inter, sans-serif; }
+.astro-slider input { width: 100%; accent-color: #c9a45c; }
+.astro-check { font: 400 13px Inter, sans-serif; display: flex; gap: 8px; align-items: center; }
+.astro-parts { display: flex; flex-wrap: wrap; gap: 6px; }
+.astro-part { padding: 5px 12px; border: 1px solid var(--gold-dim); border-radius: 999px; background: transparent; color: var(--parchment); font: 400 12px Inter, sans-serif; cursor: pointer; }
+.astro-part[aria-pressed='true'] { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+.astro-part:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.astro-desc { margin: 0; min-height: 5.5em; font: 400 14px/1.6 Inter, sans-serif; }
+@media (max-width: 760px) { .astro-body { grid-template-columns: 1fr; } .astro-view { height: 42vh; border-radius: 16px 16px 0 0; } }
