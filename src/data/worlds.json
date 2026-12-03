@@ -166,8 +166,91 @@
       "to": 1492,
       "approx": false
     },
-    "labels": [],
-    "stops": []
+    "labels": [
+      "rekonstruksi interpretatif"
+    ],
+    "stops": [
+      {
+        "id": "mezquita",
+        "status": "draf",
+        "label": "785/786 M",
+        "heading": "Hutan pilar Mezquita",
+        "body": "Abdurrahman I memulai masjid agung Cordoba sekitar 785–786. Pilarnya menopang lengkung ganda bertumpuk yang berselang merah dan putih. Bangunan ini diperluas beberapa kali selama sekitar dua abad. Gambar di sini rekonstruksi interpretatif, bukan denah terukur.",
+        "fact": "Tahun mulai berkisar 784–786 menurut sumber; 785/786 paling umum.",
+        "refs": [
+          "R11"
+        ]
+      },
+      {
+        "id": "mihrab",
+        "status": "draf",
+        "label": "Sekitar 961–976 M",
+        "heading": "Mihrab al-Hakam II",
+        "body": "Pada masa al-Hakam II, masjid mendapat mihrab baru, ruang maksura, dan kubah berusuk. Mihrab menandai arah kiblat. Model di sini sengaja tanpa tulisan: kaligrafi aslinya tidak ditiru, dan hiasan mosaik serta stukonya disederhanakan.",
+        "fact": "Pekerjaan utama berlangsung sekitar 961–966, mihrabnya sekitar 971; sumber berbeda.",
+        "refs": [
+          "R11"
+        ]
+      },
+      {
+        "id": "zahrawi",
+        "status": "draf",
+        "label": "Sekitar 1000 M",
+        "heading": "At-Tasrif dan alat bedah",
+        "body": "Az-Zahrawi, tabib Andalusia yang wafat sekitar 1013, menyusun ensiklopedi kedokteran at-Tasrif dalam 30 jilid. Bagian bedahnya menjelaskan sekitar 200 alat. Set alat di sini hanya ilustrasi bentuk, bukan salinan gambar naskah.",
+        "fact": "Tahun lahirnya tidak diketahui pasti; ia lahir setelah 936.",
+        "refs": [
+          "R12"
+        ],
+        "interlude": "surgical"
+      },
+      {
+        "id": "rusyd",
+        "status": "draf",
+        "label": "1126–1198 M",
+        "heading": "Ibnu Rusyd dan kota yang beragam",
+        "body": "Ibnu Rusyd lahir di Cordoba pada 1126 dan wafat di Marrakesh pada 1198; ia dikenal lewat ulasannya atas karya Aristoteles. Kota-kota Andalusia dihuni Muslim, Kristen, dan Yahudi. Sejarawan berbeda menilai seberapa damai hidup berdampingan itu.",
+        "fact": "Istilah \"convivencia\" sendiri diperdebatkan: sebagian sejarawan menilainya idealisasi.",
+        "refs": [
+          "R10",
+          "R36"
+        ]
+      },
+      {
+        "id": "taman",
+        "status": "draf",
+        "label": "Abad ke-10–15 M",
+        "heading": "Taman dan air",
+        "body": "Air dialirkan ke taman dan kebun lewat saluran dan roda air (noria); letak keduanya di model ini ilustratif. Anggapan bahwa dunia Islam membawa banyak tanaman baru ke Eropa dikenal sebagai tesis Watson, dan para sejarawan masih memperdebatkannya.",
+        "fact": "Kritik menyebut banyak tanaman sudah dikenal sebelum Islam dan dampaknya dibesar-besarkan.",
+        "refs": [
+          "R13",
+          "R37"
+        ]
+      },
+      {
+        "id": "alhambra",
+        "status": "draf",
+        "label": "1238–1391 M",
+        "heading": "Alhambra dan Pelataran Singa",
+        "body": "Alhambra dimulai pada 1238 oleh Muhammad I, pendiri dinasti Nasrid di Granada. Pelataran Singa, dengan dua belas singa penopang pancurannya, berasal dari masa Muhammad V, periode kedua 1362–1391. Kronologi rincinya tidak pasti.",
+        "fact": "Pelataran Singa bukan dari masa Muhammad I.",
+        "refs": [
+          "R14"
+        ]
+      },
+      {
+        "id": "penutup",
+        "status": "draf",
+        "label": "1492 M",
+        "heading": "Granada jatuh, 1492",
+        "body": "Granada, kerajaan Muslim terakhir di Semenanjung Iberia, jatuh pada 1492 setelah kampanye panjang Kastilia dan Aragon. Bagi banyak orang itu akhir pemerintahan Muslim di sana; sesudahnya, bangunan dan warisan ilmunya tetap berdiri dan dipelajari.",
+        "fact": "Tahun 1492 didukung sumber; tanggal 2 Januari tidak terkonfirmasi, jadi tidak disebut.",
+        "refs": [
+          "R14"
+        ]
+      }
+    ]
   },
   {
     "id": 5,

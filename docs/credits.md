@@ -94,6 +94,8 @@ Kode dipakai oleh `CONTENT.md` dan `data/worlds.json`. Lengkapi dengan judul, pe
 | R33 | Studi masjid kontemporer (Aga Khan Award for Architecture) |
 | R34 | Sumber resmi Nobel Prize dan Fields Medal; Pew Research (populasi) |
 | R35 | Banu Musa, *Kitab al-Hiyal* (Book of Ingenious Devices), terjemahan dan studi Donald R. Hill |
+| R36 | "Convivencia and its Discontents: Interfaith Life in al-Andalus", *International Journal of Middle East Studies* (Cambridge University Press), dan karya pembanding (Fernández-Morera) |
+| R37 | Michael Decker, "Plants and Progress: Rethinking the Islamic Agricultural Revolution" (2009), dan Paolo Squatriti (2014), kritik atas tesis Watson |
 
 Hasil pemeriksaan awal lewat web: lihat `VERIFICATION.md`. Tahun terbit dan ISBN dilengkapi saat riset (T0.8). Tidak ada nomor halaman yang dicatat bila belum diperiksa.
 
