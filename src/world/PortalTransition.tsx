@@ -3,7 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import { Color, ShaderMaterial } from 'three'
 import { WORLDS, WORLD_COUNT } from '../lib/worlds'
 import { input } from '../lib/input'
-import { reducedMotion } from '../lib/motion'
+import { useJejak } from '../store/useJejak'
 import { portalStrength } from './locate'
 
 const vertex = /* glsl */ `
@@ -172,7 +172,7 @@ export function PortalTransition() {
           uAspect: { value: 1 },
           uColorA: { value: new Color('#c9a45c') },
           uColorB: { value: new Color('#0e0b08') },
-          uSimple: { value: reducedMotion ? 1 : 0 },
+          uSimple: { value: useJejak.getState().reducedMotion ? 1 : 0 },
           uMotif: { value: 0 },
         },
       }),
@@ -183,6 +183,7 @@ export function PortalTransition() {
     input.portal = s
     mat.uniforms.uStrength.value = s
     mat.uniforms.uTime.value = clock.elapsedTime
+    mat.uniforms.uSimple.value = useJejak.getState().reducedMotion ? 1 : 0
     mat.uniforms.uAspect.value = size.width / size.height
     // warna tujuan = langit dunia yang akan/baru dimasuki
     const k = Math.min(WORLD_COUNT - 1, Math.round(input.smooth * WORLD_COUNT))

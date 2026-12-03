@@ -45,6 +45,10 @@ export default function App() {
       get t() {
         return input.t
       },
+      get state() {
+        const s = useJejak.getState()
+        return { world: s.world, progress: s.progress, stop: s.stop, mode: s.mode, ready: s.ready, dialog: s.dialog, quality: s.quality, qualityMode: s.qualityMode, qualityCeiling: s.qualityCeiling, reducedMotion: s.reducedMotion, saveData: s.saveData, muted: s.muted, volume: s.volume, audioStarted: s.audioStarted }
+      },
       get qualityMode() {
         return useJejak.getState().qualityMode
       },

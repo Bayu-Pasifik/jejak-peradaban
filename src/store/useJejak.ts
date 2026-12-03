@@ -1,40 +1,80 @@
 import { create } from 'zustand'
-import { QUALITY_ORDER, initialQuality, loadQualityMode, minQuality, saveQualityMode, type Quality, type QualityMode } from '../lib/motion'
+import { QUALITY_ORDER, initialQuality, loadQualityMode, minQuality, prefersReducedMotion, saveQualityMode, type Quality, type QualityMode } from '../lib/motion'
+import { activeStopKey } from '../world/stops'
+
+/** Mode pengalaman: perjalanan terpandu (scroll) atau jelajah bebas (dikerjakan di fase lanjut). */
+export type ExperienceMode = 'journey' | 'explore'
+/** Dialog modal yang sedang terbuka; hanya satu pada satu waktu. */
+export type DialogName = 'none' | 'credits' | 'settings' | 'refs'
 
 interface JejakState {
-  progress: number // 0..1 seluruh perjalanan
-  world: number // indeks dunia aktif
-  audio: boolean
-  ready: boolean
-  quality: Quality
+  // --- nav: posisi dalam perjalanan (nilai per-frame yang halus dibaca lewat `input`, bukan state) ---
+  progress: number // 0..1 seluruh perjalanan (scroll mentah)
+  world: number // indeks dunia aktif menurut WorldController
+  stop: string // kunci perhentian yang panelnya tampil ("dunia:indeks") atau ""
+  mode: ExperienceMode
+  ready: boolean // aset awal selesai dimuat
+  // --- ui ---
+  dialog: DialogName
+  refsStop: string // perhentian yang rujukannya sedang ditampilkan
+  // --- quality ---
+  quality: Quality // tier yang sedang dipakai
   qualityMode: QualityMode // pilihan pengguna
   qualityCeiling: Quality // batas atas otomatis dari GPU dan perangkat
+  reducedMotion: boolean // prefers-reduced-motion, diperbarui langsung
+  saveData: boolean // pengguna meminta hemat data
+  // --- audio (belum ada suara; kerangka untuk fase audio) ---
+  muted: boolean
+  volume: number // 0..1
+  audioStarted: boolean
+
   setProgress: (p: number) => void
   setWorld: (w: number) => void
+  setMode: (m: ExperienceMode) => void
   setReady: () => void
+  openDialog: (d: Exclude<DialogName, 'none'>, refsStop?: string) => void
+  closeDialog: () => void
   setQuality: (q: Quality) => void
   lowerQuality: () => void
   raiseQuality: () => void
   setQualityMode: (m: QualityMode) => void
   applyGpuTier: (t: Quality) => void
-  toggleAudio: () => void
+  setMuted: (m: boolean) => void
+  setVolume: (v: number) => void
+  markAudioStarted: () => void
 }
 
 const startMode = loadQualityMode()
 const startCeiling = initialQuality()
 const idx = (q: Quality) => QUALITY_ORDER.indexOf(q)
+const saveData = typeof navigator !== 'undefined' && !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
 
 export const useJejak = create<JejakState>((set, get) => ({
   progress: 0,
   world: 0,
-  audio: false,
+  stop: '',
+  mode: 'journey',
   ready: false,
+  dialog: 'none',
+  refsStop: '',
   quality: startMode === 'auto' ? startCeiling : startMode,
   qualityMode: startMode,
   qualityCeiling: startCeiling,
-  setProgress: (progress) => set({ progress }),
+  reducedMotion: prefersReducedMotion(),
+  saveData,
+  muted: true,
+  volume: 0.7,
+  audioStarted: false,
+
+  setProgress: (progress) => {
+    const stop = activeStopKey(progress)
+    set((s) => (s.stop === stop ? { progress } : { progress, stop }))
+  },
   setWorld: (world) => set((s) => (s.world === world ? s : { world })),
+  setMode: (mode) => set({ mode }),
   setReady: () => set({ ready: true }),
+  openDialog: (dialog, refsStop) => set((s) => ({ dialog, refsStop: refsStop ?? s.refsStop })),
+  closeDialog: () => set({ dialog: 'none' }),
   setQuality: (quality) => set({ quality }),
   // Penyesuaian otomatis hanya berlaku bila pengguna memilih "Otomatis".
   lowerQuality: () => set((s) => (s.qualityMode !== 'auto' ? s : { quality: QUALITY_ORDER[Math.min(QUALITY_ORDER.length - 1, idx(s.quality) + 1)] })),
@@ -50,5 +90,12 @@ export const useJejak = create<JejakState>((set, get) => ({
     const ceiling = idx(base) <= idx('high') ? tier : minQuality(base, tier)
     set((s) => ({ qualityCeiling: ceiling, quality: s.qualityMode === 'auto' ? ceiling : s.quality }))
   },
-  toggleAudio: () => set((s) => ({ audio: !s.audio })),
+  setMuted: (muted) => set({ muted }),
+  setVolume: (volume) => set({ volume: Math.min(1, Math.max(0, volume)) }),
+  markAudioStarted: () => set({ audioStarted: true }),
 }))
+
+// prefers-reduced-motion berubah saat halaman terbuka (pengaturan sistem): ikuti langsung.
+if (typeof window !== 'undefined') {
+  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (e) => useJejak.setState({ reducedMotion: e.matches }))
+}

@@ -1,4 +1,6 @@
-export const reducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+export function prefersReducedMotion(): boolean {
+  return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
 
 /** Tingkat kualitas (ARCHITECTURE §6). */
 export type Quality = 'ultra' | 'high' | 'medium' | 'low'

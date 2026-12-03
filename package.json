@@ -20,7 +20,8 @@
     "e2e:tier": "node tools/e2e/tier.mjs",
     "e2e:rail": "node tools/e2e/rail.mjs",
     "refs": "node tools/build-refs.mjs",
-    "e2e:route": "node tools/e2e/route.mjs"
+    "e2e:route": "node tools/e2e/route.mjs",
+    "e2e:store": "node tools/e2e/store.mjs"
   },
   "dependencies": {
     "@fontsource/amiri-quran": "^5.3.0",

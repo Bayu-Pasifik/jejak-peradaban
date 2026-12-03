@@ -2,7 +2,6 @@ import { useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { Vector3 } from 'three'
 import { input } from '../lib/input'
-import { reducedMotion } from '../lib/motion'
 import { useJejak } from '../store/useJejak'
 import { sampleCamera } from './cameraPaths'
 import { damp, locate } from './locate'
@@ -19,7 +18,7 @@ export function WorldController() {
       smooth.current = input.scroll
       input.snapNext = false
     }
-    smooth.current = reducedMotion ? input.scroll : damp(smooth.current, input.scroll, 6, Math.min(dt, 0.1))
+    smooth.current = useJejak.getState().reducedMotion ? input.scroll : damp(smooth.current, input.scroll, 6, Math.min(dt, 0.1))
     const { world, t } = locate(smooth.current)
     input.smooth = smooth.current
     input.world = world
