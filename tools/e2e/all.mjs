@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process'
 
 const url = (process.argv[2]?.startsWith('http') ? process.argv[2] : 'http://127.0.0.1:5201/').replace(/\/$/, '')
 // smoke: pemetaan scroll -> dunia, kontinuitas kamera, streaming, galat konsol. route: deep link, pembuka, penutup.
-const suites = ['smoke', 'route', 'stops', 'rail', 'portal', 'store', 'astrolabe', 'lod', 'tier']
+const suites = ['smoke', 'route', 'stops', 'rail', 'portal', 'store', 'astrolabe', 'lod', 'tier', 'perf']
 const results = []
 for (const name of suites) {
   const t0 = Date.now()
