@@ -126,6 +126,7 @@ Status: `belum` | `terverifikasi` | `diperdebatkan` (ditulis dengan kata hati-ha
 | Aset | Pembuat | Alat | Tanggal | Berkas sumber | Catatan |
 |------|---------|------|---------|---------------|---------|
 | Blok massa Kota Bundar Baghdad (`public/models/baghdad/mass_LOD0.glb`) | Claude (atas arahan pemilik proyek) | Blender 5.3 lewat skrip, glTF Transform | 2026-12-04 | `tools/blender/baghdad_mass.py` | Rekonstruksi interpretatif; hanya blok massa. Tinggi dinding, tebal, jarak antardinding, ukuran gerbang, masjid dan istana bersifat ilustratif; diameter 2000 m diperdebatkan |
+| Modul rumah dan sebaran (`public/models/baghdad/houses_LOD0.glb`) | Claude (atas arahan pemilik proyek) | Blender 5.3 Geometry Nodes lewat skrip, glTF Transform | 2026-12-04 | `tools/blender/baghdad_houses.py` | Ilustratif sepenuhnya: tiga modul rumah bata beratap datar dengan mashrabiya, disebar acak tanpa jalan; sumber tidak memuat denah permukiman |
 
 ## 8. Pengukuran kontras antarmuka (diisi saat implementasi)
 
