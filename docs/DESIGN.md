@@ -59,14 +59,19 @@ Tiap dunia memiliki jalur spline kamera (Catmull-Rom atau Bezier) dengan 3–5 t
 - Tidak ada guncangan tangan, tidak ada whip-pan.
 
 ### Portal antar dunia
-Tiap transisi punya motif tema, bukan satu efek sama:
-- 0 → 1: kamera naik ke langit berbintang, fajar menyala, turun ke lanskap kubah emas Damaskus.
-- 1 → 2: dari kubah menembus kabut debu menuju sungai Tigris di senja.
-- 2 → 3: dari lampu minyak ke berkas cahaya menembus lengkung merah-putih; dibuka ke Cordoba.
-- 3 → 4: kamera menyusuri kolam dan berpindah lewat pantulan air ke halaman Kairo atau Fez.
-- 4 → 5: debu keemasan berubah menjadi pola ubin turkuaz yang membesar menjadi kubah Samarkand.
-- 5 → 6: langit stepa memudar ke kabut Bosphorus.
-- 6 → 7: kubah berubah menjadi atap tumpang; kabut laut ke hutan tropis.
+Tiap transisi punya motif tema, bukan satu efek sama. Dipetakan menurut dunia tujuan (12 dunia, 11 transisi; sudah diimplementasikan sebagai versi awal di `PortalTransition`, T2.2):
+- 0 → 1 Wahyu dan Madinah: fajar menyala di langit berbintang naik dari cakrawala.
+- 1 → 2 Khulafaur Rasyidin dan Umayyah: debu keemasan berputar.
+- 2 → 3 Baghdad: kabut berlapis senja menuju sungai Tigris.
+- 3 → 4 Cordoba: lengkung merah-putih bertingkat naik dari bawah.
+- 4 → 5 Kairo dan Fez: riak air dari pusat, pergantian lewat pantulan.
+- 5 → 6 Samarkand: pola ubin turkuaz-lapis delapan sisi yang membesar.
+- 6 → 7 Istanbul: kabut selat pagi.
+- 7 → 8 Isfahan dan Agra: mozaik geometris terisi acak.
+- 8 → 9 Nusantara: pita ombak laut.
+- 9 → 10 Pembaharuan dan Kemerdekaan: butiran sepia seperti foto lama.
+- 10 → 11 Dunia Hari Ini: kisi digital.
+Aturan adab: pola murni geometris dan alami; tidak ada kaligrafi, teks, atau sosok pada portal. Motif sakral tertentu (misalnya batik bermakna khusus) tidak dipakai tanpa rujukan.
 Implementasi: tiap portal adalah shader layar-penuh (noise, pola ornamen mask, atau kabut) plus pergantian adegan di titik buta; durasi setara 6–10% panjang scroll.
 
 ### Skala scroll
