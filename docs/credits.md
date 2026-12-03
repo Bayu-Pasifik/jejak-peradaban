@@ -93,6 +93,7 @@ Kode dipakai oleh `CONTENT.md` dan `data/worlds.json`. Lengkapi dengan judul, pe
 | R32 | Sumber resmi pengelola dua masjid dan kajian arsitektur |
 | R33 | Studi masjid kontemporer (Aga Khan Award for Architecture) |
 | R34 | Sumber resmi Nobel Prize dan Fields Medal; Pew Research (populasi) |
+| R35 | Banu Musa, *Kitab al-Hiyal* (Book of Ingenious Devices), terjemahan dan studi Donald R. Hill |
 
 Hasil pemeriksaan awal lewat web: lihat `VERIFICATION.md`. Tahun terbit dan ISBN dilengkapi saat riset (T0.8). Tidak ada nomor halaman yang dicatat bila belum diperiksa.
 
