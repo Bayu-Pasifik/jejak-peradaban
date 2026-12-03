@@ -84,6 +84,30 @@ Format: label era, judul, isi (≤ 60 kata), fakta kunci, rujukan (kode di `cred
 - **Momen emas.** Lampu minyak menyala satu per satu menyusuri sungai.
 - **Catatan keseimbangan.** Kejatuhan 1258 disebut singkat dan netral di penutup dunia.
 
+#### Riset denah Baghdad (T3.1, belum ditinjau ahli)
+
+Sumber di bawah adalah ringkasan ensiklopedis dan artikel hasil pencarian web; belum dibaca langsung dari karya aslinya. Angka dan denah harus dicek ke sumber akademik (misalnya Le Strange dan telaah rekonstruksi arsitektur di jurnal *Iraq*) sebelum dipakai sebagai fakta.
+
+Yang disepakati sumber:
+- Pembangunan dimulai 762 M oleh al-Mansur dan selesai sekitar 766 M.
+- Kota berbentuk lingkaran dengan dinding ganda dan empat gerbang ganda, diberi nama menurut arah tujuan: Kufah, Syam, Khurasan, dan Basrah. Gerbang terletak di antara arah mata angin utama, bukan tepat di utara-selatan-timur-barat.
+- Masjid dan istana berada di tengah kota. Kubah Hijau berdiri di atas istana. Ketinggiannya disebut sekitar 48 m pada satu sumber, dengan patung penunggang kuda bertombak di puncak.
+
+Yang tidak disepakati (tampilkan sebagai ketidakpastian, jangan dipilih diam-diam):
+- Diameter: sekitar 2 km (Archnet), sekitar 2,3 km atau 1000 hasta (artikel UMN, dengan catatan rekaman tidak konsisten), hingga 4 km (satu sumber pendidikan, tampaknya pencilan). Rencana model: gunakan 2 km sebagai nilai tengah dan beri label bahwa angka diperdebatkan.
+- Tata ruang di antara dinding dan di dalam kota: belum ditemukan rincian yang bisa dipercaya dari pencarian ini. Jangan menambah detail (pasar, rumah, lorong) tanpa sumber; blok massa cukup menampilkan lingkaran, dinding ganda, empat gerbang, dan inti tengah.
+- Baitul Hikmah: Gutas (*Greek Thought, Arabic Culture*, 1998) berargumen gerakan penerjemahan tidak berpusat di Baitul Hikmah dan tidak ada satu pun laporan penerjemahan yang menyebutnya; Britannica menyebutnya perpustakaan kerajaan dan peran ilmiahnya dibesar-besarkan; narasi tradisional (Ibn al-Nadim, wafat 995, dan sumber abad ke-10 sampai 13) menganggapnya pusat ilmu. Konsekuensi untuk dunia: **jangan** menampilkan Baitul Hikmah sebagai gedung akademi tunggal yang pasti. Tampilkan "perpustakaan istana dan kegiatan penerjemahan di Baghdad" dengan catatan perdebatan, sesuai perhentian 1 di atas.
+- Banu Musa: pencarian ini tidak menemukan sumber; riset terpisah diperlukan sebelum naskah T3.10.
+
+Kebutuhan reviu (K5): sejarawan Abbasiyah atau arsitektur Islam untuk memeriksa diameter, tata gerbang, dan label "rekonstruksi interpretatif".
+
+Rujukan sementara (belum masuk credits.md sebagai kode R):
+- Archnet, "Madina al-Mansur al-Mudawwara": https://archnet.org/sites/3826
+- Wikipedia, "Round City of Baghdad" (hanya penunjuk awal): https://en.wikipedia.org/wiki/Round_City_of_Baghdad
+- Cambridge, *Iraq*, "Images of Round Baghdad: an analysis of reconstructions by architectural historians": https://resolve.cambridge.org/core/journals/iraq/article/images-of-round-baghdad-an-analysis-of-reconstructions-by-architectural-historians/8BD21CCA3B37DB2906D47749F0C0A99F
+- Britannica, "Bayt al-Hikmah": https://www.britannica.com/place/Bayt-al-Hikmah
+- Gutas, *Greek Thought, Arabic Culture* (Routledge, 1998): rujukan R7 di credits.md.
+
 ### Dunia 3 — Cordoba dan Granada, abad ke-8–15
 - **Pembuka.** "Di ujung barat dunia Islam, Cordoba menjadi salah satu kota terbesar Eropa dengan perpustakaan, taman, dan jalan berpenerangan." Hati-hati: angka "perpustakaan 400 ribu jilid" tidak dapat dibuktikan dan sebagian sejarawan meragukannya; jangan dipakai sebagai fakta. Klaim "jalan berpenerangan" belum diverifikasi. Rujukan: [R10].
 - **Perhentian 1: Mezquita.** "Pilar dan lengkung ganda merah-putih; dibangun dan diperluas selama lebih dari dua abad." Rujukan: [R11].
