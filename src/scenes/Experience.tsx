@@ -50,7 +50,7 @@ function Environment() {
   return (
     <>
       <ambientLight intensity={0.45} />
-      <directionalLight ref={light} position={[8, 12, 6]} intensity={2} castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-20} shadow-camera-right={20} shadow-camera-top={20} shadow-camera-bottom={-20} shadow-camera-far={60} />
+      <directionalLight ref={light} position={[8, 12, 6]} intensity={2} castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-20} shadow-camera-right={20} shadow-camera-top={20} shadow-camera-bottom={-20} shadow-camera-far={60} shadow-bias={-0.0004} shadow-normalBias={0.04} />
       {/* Peta lingkungan prosedural untuk pantulan logam dan kaca; tanpa unduhan HDRI */}
       <DreiEnvironment resolution={256} frames={1} environmentIntensity={0.5}>
         <Lightformer form="rect" intensity={2.5} position={[0, 6, -10]} scale={[24, 6, 1]} color="#fff2d8" />

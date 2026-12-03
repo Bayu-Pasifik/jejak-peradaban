@@ -3,6 +3,7 @@ import { WORLD_COUNT } from '../lib/worlds'
 import { input } from '../lib/input'
 import { useJejak } from '../store/useJejak'
 import { WorldPlaceholder } from '../scenes/WorldPlaceholder'
+import { BaghdadWorld } from './baghdad/BaghdadWorld'
 
 /** Dunia yang tetap dimuat: aktif ± radius. Selebihnya dilepas dari React sehingga sumber dayanya dibuang. */
 export const STREAM_RADIUS = 1
@@ -22,7 +23,11 @@ export function Streamer() {
   return (
     <>
       {ids.map((id) => (
-        <WorldPlaceholder key={id} id={id} active={id === world} />
+        id === 3 ? (
+          <BaghdadWorld key={id} active={id === world} />
+        ) : (
+          <WorldPlaceholder key={id} id={id} active={id === world} />
+        )
       ))}
     </>
   )

@@ -3,7 +3,9 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js'
+import { useEffect } from 'react'
 import { useLoader, useThree } from '@react-three/fiber'
+import { disposeObject } from './resources'
 
 const BASE = import.meta.env.BASE_URL
 /** Dekoder dihosting sendiri (public/draco, public/basis) supaya tidak bergantung CDN. */
@@ -32,4 +34,17 @@ export function useModel(url: string) {
   return useLoader(GLTFLoader, url, (l) => {
     configureLoader(l, gl)
   })
+}
+
+/** Seperti useModel, tetapi saat dilepas membuang sumber daya GPU model dan mengeluarkannya dari cache pemuat. */
+export function useDisposableModel(url: string) {
+  const gltf = useModel(url)
+  useEffect(
+    () => () => {
+      disposeObject(gltf.scene)
+      useLoader.clear(GLTFLoader, url)
+    },
+    [gltf, url],
+  )
+  return gltf
 }

@@ -190,6 +190,34 @@ def build_houses(export_path=None):
     L(nd["realize"].outputs["Geometry"], nd["gout"].inputs[0])
     L(nd["coll_info"].outputs["Instances"], inst.inputs["Instance"])
 
+    # titik rumah (sebelum instancing) untuk lampu dan asap di web: pohon simpul yang sama, keluaran titik saja
+    pt = bpy.data.node_groups.new("TitikRumah", "GeometryNodeTree")
+    pt.interface.new_socket("Geometry", in_out="INPUT", socket_type="NodeSocketGeometry")
+    pt.interface.new_socket("Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry")
+    pin = pt.nodes.new("NodeGroupInput")
+    pd = pt.nodes.new("GeometryNodeDistributePointsOnFaces")
+    pd.distribute_method = "POISSON"
+    pd.inputs["Distance Min"].default_value = SPACING
+    pd.inputs["Density Max"].default_value = DENSITY
+    pd.inputs["Seed"].default_value = SEED
+    pout = pt.nodes.new("NodeGroupOutput")
+    pt.links.new(pin.outputs[0], pd.inputs["Mesh"])
+    p2v = pt.nodes.new("GeometryNodePointsToVertices")  # titik -> simpul mesh agar bisa dibaca
+    pt.links.new(pd.outputs["Points"], p2v.inputs["Points"])
+    pt.links.new(p2v.outputs["Mesh"], pout.inputs[0])
+    probe = bpy.data.objects.new("CincinSebarTitik", ring.data)
+    out.objects.link(probe)
+    pm = probe.modifiers.new("t", "NODES")
+    pm.node_group = pt
+    bpy.context.view_layer.update()
+    pme = probe.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh()
+    houses_points = [(round(v.co.x, 1), round(v.co.y, 1)) for v in pme.vertices]
+    probe.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh_clear()
+    bpy.data.objects.remove(probe, do_unlink=True)
+    bpy.data.node_groups.remove(pt)
+    print("titik rumah:", len(houses_points))
+    globals()["HOUSES_POINTS"] = houses_points
+
     mod = ring.modifiers.new("SebarRumah", "NODES")
     mod.node_group = tree
     bpy.context.view_layer.update()

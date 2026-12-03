@@ -18,14 +18,15 @@ const v = (x: number, y: number, z: number) => new Vector3(x, y, z)
 
 interface Move {
   pos: Vector3[]
-  target: Vector3
+  /** Satu titik, atau beberapa titik bila arah pandang harus berubah sepanjang gerak. */
+  target: Vector3 | Vector3[]
 }
 
 const MOVES: Record<number, Move> = {
   0: { pos: [o(14, -35, 5), o(11, -70, 3.2)], target: v(0, 1.5, 0) }, // mengitari dan naik ke lembah
   1: { pos: [o(13, 40, 2.5), o(12, 75, 3)], target: v(0, 2, -2) }, // meluncur rendah ke halaman
   2: { pos: [o(11, 60, 4.5), o(11, 150, 5)], target: v(0, 3, 0) }, // mengitari kubah
-  3: { pos: [o(16, -30, 9), o(14, -110, 11)], target: v(0, 1.5, 0) }, // menyapu tinggi di atas kota bundar
+  3: { pos: [o(16, -30, 9), o(7, -75, 2.6), o(2.4, -120, 0.9)], target: [v(0, 1.2, 0), v(0, 0.5, 0), v(0, 0.3, -4), v(0, 0.6, -9)] }, // menyapu kota bundar, turun mendekati istana, lalu menatap kota ke arah sungai
   4: { pos: [o(12, 25, 1.8), o(8, 15, 1.6)], target: v(0, 1.6, -2) }, // masuk rendah di antara tiang
   5: { pos: [o(14, -20, 6), o(10, -45, 9)], target: v(0, 4, -4) }, // naik menyusuri menara
   6: { pos: [o(15, 10, 4), o(10, 0, 3.4)], target: v(0, 3, -3) }, // mendekati Registan
@@ -45,7 +46,7 @@ const paths: Path[] = Array.from({ length: WORLD_COUNT }, (_, i) => {
   const m = MOVES[i]
   return {
     pos: new CatmullRomCurve3([GATE_POS.clone(), ...m.pos, GATE_POS.clone()], false, 'centripetal'),
-    target: new CatmullRomCurve3([GATE_TARGET.clone(), m.target.clone(), GATE_TARGET.clone()], false, 'centripetal'),
+    target: new CatmullRomCurve3([GATE_TARGET.clone(), ...(Array.isArray(m.target) ? m.target : [m.target]).map((t) => t.clone()), GATE_TARGET.clone()], false, 'centripetal'),
   }
 })
 

@@ -77,7 +77,8 @@ def box(name, size, loc, coll, material, rot_z=0.0):
     link(ob, coll)
     return ob
 
-def build(export_path=None):
+def build(export_path=None, with_palace=False):
+    """with_palace=False: tanpa kotak istana dan kubah sementara; hero ada di baghdad_palace.py (T3.4)."""
     for o in list(bpy.data.objects):
         bpy.data.objects.remove(o, do_unlink=True)
     for c in list(bpy.data.collections):
@@ -118,22 +119,23 @@ def build(export_path=None):
         # jalan masuk dari gerbang ke pusat (mulut jalan), ILUSTRATIF
     # inti tengah: pelataran, istana, masjid
     pl = box("Pelataran", (260, 260, 1.2), (0, 0, 0.6), coll, stone)
-    box("Istana", (60, 60, 24), (0, 0, 12 + 1.2), coll, stone)
-    # Kubah Hijau: separuh bola di atas istana; puncak total ~DOME_H di atas tanah
-    base_z = 24 + 1.2
-    r_dome = 24.0
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=r_dome, location=(0, 0, base_z))
-    d = bpy.context.active_object
-    d.name = "KubahHijau"
-    # potong bagian bawah bola
-    bm = bmesh.new(); bm.from_mesh(d.data)
-    bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, 0), plane_no=(0, 0, 1), clear_inner=True)  # koordinat lokal: pusat bola
-    bm.to_mesh(d.data); bm.free()
-    d.scale = (1, 1, (DOME_H - base_z) / r_dome)
-    bpy.context.view_layer.objects.active = d
-    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
-    d.data.materials.append(green)
-    link(d, coll)
+    if with_palace:
+        box("Istana", (60, 60, 24), (0, 0, 12 + 1.2), coll, stone)
+        # Kubah Hijau: separuh bola di atas istana; puncak total ~DOME_H di atas tanah
+        base_z = 24 + 1.2
+        r_dome = 24.0
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=r_dome, location=(0, 0, base_z))
+        d = bpy.context.active_object
+        d.name = "KubahHijau"
+        # potong bagian bawah bola
+        bm = bmesh.new(); bm.from_mesh(d.data)
+        bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, 0), plane_no=(0, 0, 1), clear_inner=True)  # koordinat lokal: pusat bola
+        bm.to_mesh(d.data); bm.free()
+        d.scale = (1, 1, (DOME_H - base_z) / r_dome)
+        bpy.context.view_layer.objects.active = d
+        bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+        d.data.materials.append(green)
+        link(d, coll)
     box("Masjid", (110, 80, 14), (110, 0, 7 + 1.2), coll, stone)
 
     for o in coll.objects:
