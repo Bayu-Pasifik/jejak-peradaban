@@ -4,7 +4,8 @@ import { PerformanceMonitor } from '@react-three/drei'
 import { Bloom, EffectComposer, ToneMapping, Vignette } from '@react-three/postprocessing'
 import { ToneMappingMode } from 'postprocessing'
 import { Color, type Mesh } from 'three'
-import { WORLDS, WORLD_COUNT } from '../lib/worlds'
+import { WORLDS } from '../lib/worlds'
+import { WorldController } from '../world/WorldController'
 import { input } from '../lib/input'
 import { useJejak } from '../store/useJejak'
 
@@ -14,16 +15,12 @@ const target = new Color()
 /** Adegan placeholder T0.4: lantai, kubah sederhana, warna langit per dunia, kamera mengikuti scroll. */
 function Placeholder() {
   const dome = useRef<Mesh>(null)
-  const { scene, camera } = useThree()
+  const { scene } = useThree()
   useFrame((_, dt) => {
-    const p = input.scroll * WORLD_COUNT
-    const i = Math.min(WORLD_COUNT - 1, Math.floor(p))
-    target.set(WORLDS[i].sky)
+    target.set(WORLDS[input.world].sky)
     sky.lerp(target, 1 - Math.exp(-dt * 3))
     scene.background = sky
     if (dome.current) dome.current.rotation.y += dt * 0.1
-    camera.position.set(Math.sin(input.scroll * Math.PI * 2) * 12, 4 + input.scroll * 6, 22 - input.scroll * 8)
-    camera.lookAt(0, 3, 0)
   })
   return (
     <>
@@ -63,6 +60,7 @@ export function Experience() {
   return (
     <>
       {ready && <PerformanceMonitor flipflops={2} onDecline={lowerQuality} />}
+      <WorldController />
       <Placeholder />
       <PostFx />
     </>

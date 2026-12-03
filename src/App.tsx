@@ -9,6 +9,7 @@ import { ErrorBoundary } from './ui/ErrorBoundary'
 import { StaticFallback } from './ui/StaticFallback'
 import { DPR, webglAvailable } from './lib/motion'
 import { useJejak } from './store/useJejak'
+import { input } from './lib/input'
 import { t } from './i18n'
 
 const HAS_GL = webglAvailable()
@@ -24,6 +25,12 @@ export default function App() {
       },
       get progress() {
         return useJejak.getState().progress
+      },
+      get cam() {
+        return input.cam
+      },
+      get t() {
+        return input.t
       },
       get quality() {
         return useJejak.getState().quality

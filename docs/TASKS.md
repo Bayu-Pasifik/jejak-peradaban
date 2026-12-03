@@ -18,7 +18,7 @@ Urutan prioritas dunia untuk MVP (K2): 2 Baghdad, 3 Cordoba, 6 Istanbul, 0 Makka
 
 ## Fase 1 — Prototipe teknis (M0)
 
-- [ ] T1.1 `WorldController`: scroll → `worldIndex` + `t` (0..1), jalur kamera spline per dunia — 4 jam
+- [x] T1.1 `WorldController` (`src/world/`): scroll diredam → `world` + `t` (0..1) lewat `locate()`, jalur kamera spline per dunia yang bersambung di batas, e2e kontinuitas; Lenis tidak dipakai (scroll native + redaman sendiri, dependensi dilepas) — 4 jam
 - [ ] T1.2 Streaming: dunia aktif ± 1 dimuat, lainnya dilepas (`dispose` geometri, material, tekstur); uji kebocoran memori — 4 jam
 - [ ] T1.3 Pemuat GLB dengan meshopt, Draco, dan KTX2; pemeriksaan kompresi — 3 jam
 - [ ] T1.4 Sistem LOD: komponen `LodModel` dengan ambang jarak per tier; histeresis agar tidak berkedip — 4 jam

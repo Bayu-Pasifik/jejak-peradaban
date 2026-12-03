@@ -1,6 +1,10 @@
 // Input bersama di luar React: dibaca setiap frame oleh kamera.
 export const input = {
-  scroll: 0, // 0..1 dari layer scroll
+  scroll: 0, // 0..1 dari layer scroll (mentah)
+  smooth: 0, // scroll yang sudah diredam; dipakai kamera
+  world: 0, // dunia aktif menurut WorldController
+  t: 0, // posisi lokal 0..1 di dunia aktif
+  cam: [0, 0, 0] as [number, number, number], // pose kamera terakhir, untuk uji dan debugging
   pointerX: 0, // -1..1
   pointerY: 0,
   el: null as HTMLElement | null,
