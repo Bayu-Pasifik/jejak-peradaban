@@ -1,0 +1,43 @@
+import { useEffect, useRef, useState } from 'react'
+import { QUALITY_ORDER, type QualityMode } from '../lib/motion'
+import { useJejak } from '../store/useJejak'
+import { t, type MessageKey } from '../i18n'
+
+const MODES: QualityMode[] = ['auto', ...QUALITY_ORDER]
+
+/** Tombol dan dialog pengaturan kualitas (Otomatis atau tier tetap, disimpan di peramban). */
+export function Settings() {
+  const [open, setOpen] = useState(false)
+  const dlg = useRef<HTMLDialogElement>(null)
+  const mode = useJejak((s) => s.qualityMode)
+  const quality = useJejak((s) => s.quality)
+  const setMode = useJejak((s) => s.setQualityMode)
+
+  useEffect(() => {
+    const d = dlg.current
+    if (!d) return
+    if (open && !d.open) d.showModal()
+    if (!open && d.open) d.close()
+  }, [open])
+
+  return (
+    <>
+      <button type="button" className="footer-link" onClick={() => setOpen(true)}>{t('settings.button')}</button>
+      <dialog ref={dlg} className="credits" onClose={() => setOpen(false)} aria-labelledby="settings-title">
+        <h2 id="settings-title">{t('settings.title')}</h2>
+        <fieldset className="quality-options">
+          <legend className="sr-only">{t('settings.title')}</legend>
+          {MODES.map((m) => (
+            <label key={m}>
+              <input type="radio" name="quality" value={m} checked={mode === m} onChange={() => setMode(m)} />
+              {t(`quality.${m}` as MessageKey)}
+            </label>
+          ))}
+        </fieldset>
+        <p>{t('settings.current', { q: t(`quality.${quality}` as MessageKey) })}</p>
+        <p className="credits-note">{t('settings.note')}</p>
+        <button type="button" className="credits-close" onClick={() => setOpen(false)}>{t('credits.close')}</button>
+      </dialog>
+    </>
+  )
+}

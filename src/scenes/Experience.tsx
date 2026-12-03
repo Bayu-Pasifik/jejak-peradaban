@@ -1,5 +1,7 @@
+import { useEffect } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { PerformanceMonitor } from '@react-three/drei'
+import { classifyGpu, rendererString } from '../lib/gpu'
 import { Bloom, EffectComposer, ToneMapping, Vignette } from '@react-three/postprocessing'
 import { ToneMappingMode } from 'postprocessing'
 import { Color } from 'three'
@@ -44,9 +46,17 @@ function PostFx() {
 export function Experience() {
   const ready = useJejak((s) => s.ready)
   const lowerQuality = useJejak((s) => s.lowerQuality)
+  const raiseQuality = useJejak((s) => s.raiseQuality)
+  const gl = useThree((s) => s.gl)
+  useEffect(() => {
+    const name = rendererString(gl.getContext())
+    const mobile = window.matchMedia('(pointer: coarse)').matches
+    useJejak.getState().applyGpuTier(classifyGpu(name, mobile))
+    ;(window as unknown as { __gpu?: string }).__gpu = name
+  }, [gl])
   return (
     <>
-      {ready && <PerformanceMonitor flipflops={2} onDecline={lowerQuality} />}
+      {ready && <PerformanceMonitor flipflops={3} onDecline={lowerQuality} onIncline={raiseQuality} />}
       <WorldController />
       <Environment />
       <Streamer />

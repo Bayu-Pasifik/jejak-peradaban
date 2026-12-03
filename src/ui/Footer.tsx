@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { t } from '../i18n'
+import { Settings } from './Settings'
 
 /** Footer kecil: pernyataan non-komersial dan panel kredit (atribusi ESA dan Tanzil). */
 export function Footer() {
@@ -17,6 +18,7 @@ export function Footer() {
     <>
       <footer className="footer">
         <span>{t('footer.noncommercial')}</span>
+        <Settings />
         <button type="button" className="footer-link" onClick={() => setOpen(true)}>{t('footer.credits')}</button>
       </footer>
       <dialog ref={dlg} className="credits" onClose={() => setOpen(false)} aria-labelledby="credits-title">

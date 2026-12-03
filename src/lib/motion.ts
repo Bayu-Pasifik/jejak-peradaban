@@ -3,6 +3,29 @@ export const reducedMotion = typeof window !== 'undefined' && window.matchMedia(
 /** Tingkat kualitas (ARCHITECTURE §6). */
 export type Quality = 'ultra' | 'high' | 'medium' | 'low'
 export const QUALITY_ORDER: Quality[] = ['ultra', 'high', 'medium', 'low']
+/** Pilihan pengguna: tier tetap, atau otomatis. */
+export type QualityMode = 'auto' | Quality
+const MODE_KEY = 'jp.quality'
+
+export function loadQualityMode(): QualityMode {
+  try {
+    const v = localStorage.getItem(MODE_KEY)
+    return v === 'ultra' || v === 'high' || v === 'medium' || v === 'low' ? v : 'auto'
+  } catch {
+    return 'auto'
+  }
+}
+export function saveQualityMode(mode: QualityMode) {
+  try {
+    localStorage.setItem(MODE_KEY, mode)
+  } catch {
+    /* penyimpanan dinonaktifkan: abaikan */
+  }
+}
+/** Tier yang lebih rendah dari dua (ultra paling tinggi). */
+export function minQuality(a: Quality, b: Quality): Quality {
+  return QUALITY_ORDER[Math.max(QUALITY_ORDER.indexOf(a), QUALITY_ORDER.indexOf(b))]
+}
 export const DPR: Record<Quality, [number, number]> = { ultra: [1, 2], high: [1, 1.5], medium: [1, 1.25], low: [1, 1] }
 /** Anggaran segitiga tampil per frame setelah LOD dan culling. */
 export const TRIANGLE_BUDGET: Record<Quality, number> = { ultra: 4_000_000, high: 2_500_000, medium: 1_200_000, low: 400_000 }

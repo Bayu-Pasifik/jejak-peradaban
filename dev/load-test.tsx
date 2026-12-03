@@ -117,7 +117,7 @@ function App() {
       <ambientLight intensity={0.6} />
       <directionalLight position={[3, 4, 5]} intensity={2} />
       <Rig />
-      <LodModel levels={levels} radius={3} onLevel={(l) => (dev.level = l)} />
+      <LodModel levels={levels} triangles={[1_500_000, 375_000, 93_750, 23_560]} radius={3} onLevel={(l) => (dev.level = l)} />
     </Canvas>
   )
 }

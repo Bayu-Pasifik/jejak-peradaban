@@ -1,7 +1,8 @@
 import { createRoot } from 'react-dom/client'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { LodModel } from '../src/world/LodModel'
-import { LOD_DISTANCES, LOD_MIN_LEVEL, pickLod } from '../src/world/lod'
+import { LOD_DISTANCES, LOD_MIN_LEVEL, budgetLevel, pickLod } from '../src/world/lod'
+import { classifyGpu } from '../src/lib/gpu'
 import { useJejak } from '../src/store/useJejak'
 
 // --- uji murni histeresis ---
@@ -24,6 +25,24 @@ for (let i = 0; i < 400; i++) {
   lv = n
 }
 unit['tidak berkedip di sekitar ambang'] = flips === 0
+// anggaran
+const TR = [1_500_000, 375_000, 93_750, 23_560]
+unit['anggaran besar -> LOD0'] = budgetLevel(TR, 2_000_000) === 0
+unit['anggaran sedang -> LOD1'] = budgetLevel(TR, 720_000) === 1
+unit['anggaran kecil -> LOD2'] = budgetLevel(TR, 240_000) === 2
+unit['anggaran sangat kecil -> terkasar'] = budgetLevel(TR, 100) === 3
+// klasifikasi GPU
+const G = (r: string, m = false) => classifyGpu(r, m)
+unit['RTX 5070 -> ultra'] = G('ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Direct3D11)') === 'ultra'
+unit['RTX 3060 -> ultra'] = G('ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Direct3D11)') === 'ultra'
+unit['GTX 1660 -> high'] = G('NVIDIA GeForce GTX 1660 Ti') === 'high'
+unit['Intel UHD -> low'] = G('ANGLE (Intel, Intel(R) UHD Graphics 620 Direct3D11)') === 'low'
+unit['Intel Iris Xe -> medium'] = G('ANGLE (Intel, Intel(R) Iris(R) Xe Graphics Direct3D11)') === 'medium'
+unit['SwiftShader -> low'] = G('ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)))') === 'low'
+unit['Adreno 740 -> medium'] = G('Adreno (TM) 740') === 'medium'
+unit['Mali-G52 -> low'] = G('Mali-G52 MC2') === 'low'
+unit['Apple M2 Pro -> ultra'] = G('Apple M2 Pro') === 'ultra'
+unit['tak dikenal -> medium'] = G('Foo Graphics 9000') === 'medium'
 ;(window as unknown as { __lodUnit: unknown }).__lodUnit = unit
 
 const sphere = (w: number, h: number) => () => (

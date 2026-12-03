@@ -43,6 +43,12 @@ export default function App() {
       get t() {
         return input.t
       },
+      get qualityMode() {
+        return useJejak.getState().qualityMode
+      },
+      get ceiling() {
+        return useJejak.getState().qualityCeiling
+      },
       get quality() {
         return useJejak.getState().quality
       },

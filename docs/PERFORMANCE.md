@@ -23,7 +23,14 @@ Lingkungan: Chromium headless (Playwright) di Windows 11, **NVIDIA GeForce RTX 5
 - Percobaan awal menghitung fps dari callback `useFrame` dan menghasilkan 1.500–3.500 fps. Itu **salah ukur** (hanya mengukur antrean CPU, bukan frame yang selesai di GPU), dan sudah diganti dengan benchmark sinkron di atas.
 - Satu material, satu lampu, tanpa bayangan dan tanpa pascapengolahan. Adegan nyata (bayangan, bloom, banyak material, tekstur 4K) akan jauh lebih berat; ulangi pengukuran di Fase 3.
 
-### Temuan yang perlu ditindaklanjuti
+### Temuan dan tindak lanjut
 
-1. **LOD belum sadar anggaran.** Tier medium (anggaran 1,2 juta) tetap memilih LOD0 1,5 juta karena `pickLod` hanya melihat jarak. Anggaran segitiga per tier perlu masuk ke pemilihan LOD (misalnya batas bawah tingkat per objek menurut sisa anggaran). Ditangani di T1.8.
-2. Tier low sudah benar mulai dari LOD1 (375 rb ≤ 400 rb).
+1. **LOD belum sadar anggaran** (medium tetap memilih LOD0 1,5 juta). **Ditangani di T1.8**: `LodModel` menerima `triangles` per tingkat dan melewati tingkat yang melebihi anggaran tier × 0,6 (`LOD_BUDGET_SHARE`). Hasil terukur (`npm run e2e:tier`): ultra dan high LOD0 (1.500.000), medium LOD1 (375.000), low LOD2 (93.750).
+2. Tier low sebelumnya mulai dari LOD1 (375 rb) karena aturan `LOD_MIN_LEVEL`; kini turun ke LOD2 karena anggaran 400 rb × 0,6 = 240 rb.
+
+## T1.8 Tier otomatis (2026-12-04)
+
+- Deteksi GPU dari string renderer (`src/lib/gpu.ts`, `classifyGpu`) dan tebakan perangkat (`initialQuality`) menentukan **batas atas** tier. Perangkat yang sudah dibatasi tebakan awal (ponsel, hemat data, memori kecil) tidak dinaikkan.
+- `PerformanceMonitor` (drei) menurunkan tier saat fps jatuh dan menaikkannya lagi sampai batas atas. Hanya berlaku pada mode Otomatis.
+- Pengguna dapat memilih tier tetap lewat tombol "Kualitas" (disimpan di `localStorage`, kunci `jp.quality`).
+- **Belum teruji:** perilaku turun/naik otomatis di bawah beban nyata (belum ada perangkat lambat atau pembatasan GPU untuk memicunya), dan aturan regex `classifyGpu` hanya diuji pada contoh string, bukan pada perangkat sungguhan. Ambang `flipflops`, waktu pemantauan, dan daftar GPU perlu disetel setelah uji perangkat (T10.x).

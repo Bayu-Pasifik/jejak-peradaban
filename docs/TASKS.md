@@ -25,7 +25,7 @@ Urutan prioritas dunia untuk MVP (K2): 2 Baghdad, 3 Cordoba, 6 Istanbul, 0 Makka
 - [x] T1.5 Uji beban: landmark 1,5 juta segitiga di empat tier (`dev/load-test.html`, `tools/e2e/perf.mjs`); hasil di docs/PERFORMANCE.md (RTX 5070: 0,09–0,37 ms/frame); batas pengukuran dan temuan "LOD belum sadar anggaran" dicatat — 3 jam
 - [x] T1.6 Portal dasar (`PortalTransition`): overlay shader iris + noise fbm, menutup tepat di batas dunia saat dunia aktif berganti, warna tepi emas dan warna dunia tujuan, mode reduced-motion hanya pudar; `npm run e2e:portal` lulus dan tangkapan layar diperiksa — 4 jam
 - [x] T1.7 Magnet perhentian (`world/stops.ts`: tarik ke perhentian terdekat dalam radius 0,07 t setelah gulir berhenti 220 ms) dan panel naratif placeholder (`StopPanel`, data dari worlds.json); dunia tanpa konten riset belum punya perhentian; `npm run e2e:stops` lulus — 3 jam
-- [ ] T1.8 Tier kualitas otomatis (PerformanceMonitor + deteksi GPU) dan panel pengaturan — 3 jam
+- [x] T1.8 Tier otomatis: deteksi GPU (`lib/gpu.ts`) + tebakan perangkat sebagai batas atas, PerformanceMonitor turun/naik, panel "Kualitas" (Otomatis/Ultra/Tinggi/Sedang/Rendah, tersimpan), LOD sadar anggaran; `npm run e2e:tier` lulus. Belum diuji: penurunan otomatis di bawah beban nyata dan perangkat lemah (lihat PERFORMANCE.md) — 3 jam
 
 **Selesai bila:** dua dunia placeholder dapat dilalui maju-mundur tanpa lompatan, dunia lama dilepas dari memori, fps terukur di tiga tier.
 
