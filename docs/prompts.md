@@ -107,3 +107,21 @@ Catatan: HDRI utama berasal dari Poly Haven (CC0). Latar ComfyUI hanya melengkap
   - `plateau=0.85`: ghosting hilang; masih ada sedikit olesan lokal di tepi dan garis tengah untuk pola berstruktur kuat.
 - Batas: cocok untuk bahan acak (plaster, pasir, tanah, batu, kayu halus). Untuk pola berstruktur (bata, ubin) perbaiki manual atau buat prosedural di Blender.
 - Catatan prompt: kata "mud brick" menghasilkan tembok bata rapi, bukan bata lumpur dengan jerami; pakai deskripsi yang lebih khusus ("rough hand-formed clay, straw inclusions, no regular brick pattern").
+
+## 5. Tekstur Baghdad (T3.7, 2026-12-04)
+
+Model: Z-Image Turbo, alur `comfy/workflows/zimage-txt2img.json`, 1024 x 1024, 8 langkah. Skrip: `comfy/t37.mjs` (kandidat) dan `comfy/post37.mjs` (delighting dan seamless). Dua kandidat per bahan (seed 3701 dan 3702), satu dipilih.
+
+Awalan bersama: `seamless tileable material texture, flat orthographic top-down view, even diffuse lighting, no shadows, no perspective, no text, no writing, no people, photorealistic, high detail`
+
+| Bahan | Seed terpilih | Deskripsi |
+|---|---|---|
+| brick | 3701 | weathered fired clay bricks laid in a running bond with pale lime mortar, early medieval Mesopotamian style, warm ochre and brown tones |
+| plaster | 3702 | aged lime plaster wall, sandy cream colour, subtle cracks and soft patches of wear, matte |
+| wood | 3701 | old dark walnut wooden planks with visible grain and nail holes, dry sun-weathered, horizontal boards |
+| linen | 3701 | coarse natural undyed linen cloth weave, slight irregular threads, warm off-white |
+| parchment | 3701 | aged vellum parchment sheet surface, warm yellowish tone, faint fibres and stains, blank with no marks |
+
+Pasca-olah: delighting (bagi dengan versi buram sigma 60, kekuatan 0,7), seamless offset-blend plateau 0,8 untuk brick, plaster, wood, linen; perkamen tidak dibuat berubin karena berupa lembaran bertepi gelap. Keluaran JPEG kualitas 88 di `public/textures/baghdad/`.
+
+Pemeriksaan: tanpa tulisan, wajah, atau sosok pada kelima hasil (dilihat langsung); ubin 2 x 2 tidak menampakkan sambungan. Batas: bata berpola kuat tetap tampak berulang pada pandangan luas; plaster dan linen sangat datar (cocok sebagai dasar, butuh peta detail atau normal di Blender); belum ada peta normal atau roughness turunan dan belum dikonversi KTX2 (dilakukan saat dipasang di material, T3.11).
