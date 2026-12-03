@@ -12,7 +12,8 @@
     "check:content": "node tools/check-content.mjs",
     "build:sky": "node tools/stars/build-sky.mjs",
     "assets:test": "node tools/assets/make-test-glb.mjs",
-    "assets:optimize": "node tools/assets/optimize-glb.mjs"
+    "assets:optimize": "node tools/assets/optimize-glb.mjs",
+    "e2e:lod": "node tools/e2e/lod.mjs"
   },
   "dependencies": {
     "@fontsource/amiri-quran": "^5.3.0",

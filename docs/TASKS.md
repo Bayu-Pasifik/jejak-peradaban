@@ -21,7 +21,7 @@ Urutan prioritas dunia untuk MVP (K2): 2 Baghdad, 3 Cordoba, 6 Istanbul, 0 Makka
 - [x] T1.1 `WorldController` (`src/world/`): scroll diredam → `world` + `t` (0..1) lewat `locate()`, jalur kamera spline per dunia yang bersambung di batas, e2e kontinuitas; Lenis tidak dipakai (scroll native + redaman sendiri, dependensi dilepas) — 4 jam
 - [x] T1.2 Streaming: `Streamer` memuat dunia aktif ±1 (`STREAM_RADIUS`), sisanya dilepas dan `dispose` (geometri, material, tekstur); pelacak `world/resources.ts`; e2e kebocoran lulus (awal 14, puncak 21, akhir 14) — 4 jam
 - [x] T1.3 Pemuat GLB: `useModel()` (meshopt, Draco, KTX2; dekoder dihosting sendiri), skrip `tools/assets/` untuk membuat dan mengompres model uji; hasil di ASSET-PIPELINE; diuji di browser (180 rb segitiga, tekstur BC7) — 3 jam
-- [ ] T1.4 Sistem LOD: komponen `LodModel` dengan ambang jarak per tier; histeresis agar tidak berkedip — 4 jam
+- [x] T1.4 Sistem LOD: `LodModel` + `pickLod()` (ambang jarak per tier, histeresis ±12%, tier low tanpa LOD0); `npm run e2e:lod` lulus di Chromium dengan GPU nyata (9 uji murni + 14 titik jarak, jumlah segitiga sesuai LOD) — 4 jam
 - [ ] T1.5 Uji beban: satu landmark uji 1,5 juta segitiga pada tiga tier, catat fps — 3 jam
 - [ ] T1.6 Portal shader dasar (pudar, noise) dan sambungan dua adegan placeholder — 4 jam
 - [ ] T1.7 Magnet perhentian + panel naratif placeholder — 3 jam
