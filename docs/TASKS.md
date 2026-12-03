@@ -59,7 +59,7 @@ Urutan prioritas dunia untuk MVP (K2): 2 Baghdad, 3 Cordoba, 6 Istanbul, 0 Makka
 
 ## Fase 4 — Dunia 3: Cordoba dan Granada
 
-- [ ] T4.1 Riset Mezquita (fase Abdurrahman I, II, al-Hakam II, al-Mansur), Madinat al-Zahra, Alhambra — 5 jam **(reviu)**
+- [~] T4.1 Riset Mezquita (lima tahap 785–990), Madinat al-Zahra (936–sekitar 1010), Alhambra (1238; Pelataran Singa masa Muhammad V): ringkasan dan larangan di CONTENT.md §4 "Riset Mezquita…"; berasal dari pencarian web, belum dari karya akademik; tetap `[~]` sampai ditinjau ahli (D-04) — 5 jam **(reviu)**
 - [ ] T4.2 Blender: pilar dan lengkung ganda merah-putih modular, instansi ratusan; variasi usang — 10 jam
 - [ ] T4.3 Blender: mihrab dan kubah mihrab (relief stuko, mosaik emas Bizantium) high-poly — 14 jam
 - [ ] T4.4 Blender: Pelataran Singa Alhambra (muqarnas, 12 singa, pancuran) — 16 jam

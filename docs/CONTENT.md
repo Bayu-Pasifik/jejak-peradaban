@@ -117,6 +117,32 @@ Rujukan sementara (belum masuk credits.md sebagai kode R):
 - **Momen emas.** Bayangan lengkung bergerak sepanjang lantai.
 - **Penutup.** "1492: Granada jatuh." Ditulis netral.
 
+#### Riset Mezquita, Madinat al-Zahra, Alhambra (T4.1, belum ditinjau ahli)
+
+Ringkasan dari hasil pencarian web (panduan resmi Mezquita-Catedral, MIT, Smarthistory, Met Museum, artikel ensiklopedis); belum dibaca dari karya akademik aslinya. Sumber bertahun-tahun berbeda, jadi tahun di bawah dipakai sebagai "sekitar" kecuali ditandai.
+
+Mezquita (urutan tahap, yang disepakati secara garis besar):
+- Abdurrahman I, 785/786: aula salat awal dengan sebelas lorong; pilar dan lengkung ganda (pilar pakai ulang dari bangunan Romawi dan Visigoth, lengkung bertumpuk merah-putih).
+- Abdurrahman II, sekitar 832–848: perluasan aula ke selatan, sekitar delapan petak; kosakata pilar dan lengkung dipertahankan.
+- Abdurrahman III: menara baru, selesai sekitar 951–958 (sumber berbeda).
+- Al-Hakam II, 961–976: tahap paling mewah; mihrab baru dan maqsura, kubah berusuk; pekerjaan utama sekitar 961–966, mihrab sekitar 971.
+- Al-Mansur, 987–990 (987–988 pada sebagian sumber): perluasan delapan lorong ke timur, hampir menggandakan luas dan membuat denah mendekati bujur sangkar.
+- Gereja dan katedral di dalamnya berasal dari masa setelah penaklukan Kristen (abad ke-13 dan ke-16); naskah dunia harus menyebut ini netral.
+
+Madinat al-Zahra: dibangun mulai 936 atas perintah Abdurrahman III (pembangunan inti 936–940), dihancurkan dalam pemberontakan Berber sekitar 1010.
+
+Alhambra: dimulai 1238 oleh Muhammad I (Ibnu al-Ahmar), pendiri Nasrid. Pelataran Singa bukan dari masa Muhammad I tetapi dari masa Muhammad V (periode kedua, 1362–1391); fontenya bertumpu pada dua belas singa pualam. Kronologi rinci tidak pasti.
+
+Hal yang harus dicegah:
+- Jangan menyebut jumlah pilar Mezquita dengan angka tunggal tanpa sumber (angka dalam sumber bervariasi).
+- Jangan menyebut 2 Januari 1492 (tidak terkonfirmasi, lihat VERIFICATION V-40).
+- Mihrab dan kubah berusuk al-Hakam II tidak boleh diberi tulisan buatan; kaligrafi hanya dari rujukan nyata atau dibiarkan polos.
+- Pelataran Singa: singa adalah figur hewan, bukan figur manusia atau nabi, jadi tidak melanggar aturan adab, tetapi tetap beri label rekonstruksi interpretatif.
+
+Kebutuhan reviu (K5): sejarawan Andalusia atau arsitektur Islam: urutan tahap, tahun, dan status Pelataran Singa.
+
+Rujukan sementara: Panduan resmi Mezquita-Catedral de Córdoba (mezquita-catedraldecordoba.es, halaman "Ampliación de Abderramán II" dan "Ampliación de Alhaken II"); Smarthistory, "The Great Mosque of Córdoba"; Met Museum, "The Spanish Umayyads" dan "Nasrid Rule in Spain"; Wikipedia "Court of the Lions" (hanya penunjuk awal). Kode R11 dan R14 di credits.md.
+
 ### Dunia 4 — Kairo dan Fez, abad ke-9–13
 - **Pembuka.** "Dua kota, dua lembaga ilmu: al-Qarawiyyin (859) dan al-Azhar (970–972)." Rujukan: [R15].
 - **Perhentian 1: Fatima al-Fihri.** "Seorang perempuan mendirikan masjid dan madrasah yang menjadi universitas." Rujukan: [R15]. (Catatan terverifikasi: Wikipedia, UNESCO, dan Guinness menyebutnya institusi pendidikan tinggi tertua yang beroperasi terus, tetapi kisah bahwa Fatima al-Fihri mendirikan universitasnya bersifat tradisi dan diragukan sejarawan. Tulis: "Menurut tradisi, didirikan sebagai masjid oleh Fatima al-Fihri".)
