@@ -24,7 +24,7 @@ const sun = new DirectionalLight(0xfff0d0, 2.2); sun.position.set(300, 500, 200)
 const cam = new PerspectiveCamera(50, innerWidth / innerHeight, 1, 20000)
 const view = q.get('view') ?? 'city'
 // sumbu Y ke atas (glTF). Gerbang Khurasan ada pada sudut 45 derajat di bidang XY Blender -> (x, -y) di glTF.
-const P = { city: [[0, 1800, 1900], [0, 0, 0]], core: [[260, 120, 300], [20, 20, 0]], hero: [[70, 40, 80], [0, 22, 0]], gate: [[560, 60, -560], [700, 15, -700]] }[view]
+const P = { city: [[0, 1800, 1900], [0, 0, 0]], core: [[260, 120, 300], [20, 20, 0]], hero: [[70, 40, 80], [0, 22, 0]], river: [[900, 700, 800], [1300, 0, -150]], gate: [[560, 60, -560], [700, 15, -700]] }[view]
 cam.position.set(...P[0]); cam.lookAt(...P[1])
 gl.render(scene, cam)
 window.__model = { tris, meshes, size: box.getSize(new Vector3()).toArray().map((v) => Math.round(v)), max: Math.round(box.max.y) }
