@@ -1,0 +1,14 @@
+{
+  "epoch": 2026,
+  "count": 8870,
+  "stride": 5,
+  "fields": [
+    "x",
+    "y",
+    "z",
+    "V",
+    "B-V"
+  ],
+  "source": "Hipparcos (ESA 1997), VizieR I/239, V<=6.5",
+  "frame": "ekuatorial epos tanggal"
+}

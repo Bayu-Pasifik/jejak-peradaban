@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="id"><head><meta charset="UTF-8" /><title>Uji peta bintang (dev)</title>
+<style>body{background:#05060a;color:#c9a45c;font:13px Inter,sans-serif;margin:16px}.row{display:flex;gap:24px;flex-wrap:wrap}figure{margin:0}canvas{background:#000;border:1px solid #2a2418;display:block}</style></head>
+<body><div class="row" id="row"></div>
+<script type="module">
+// Proyeksi ekuidistan azimutal dari kutub langit utara; lingkaran luar = deklinasi -30°.
+async function draw(year) {
+  const meta = await (await fetch(`/data/sky-${year}.json`)).json()
+  const a = new Float32Array(await (await fetch(`/data/sky-${year}.bin`)).arrayBuffer())
+  const S = 520, c = document.createElement('canvas'); c.width = c.height = S
+  const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, S, S)
+  const R = S / 2 - 6, maxPol = (120 * Math.PI) / 180
+  let n = 0
+  for (let i = 0; i < meta.count; i++) {
+    const x = a[i*5], y = a[i*5+1], z = a[i*5+2], v = a[i*5+3]
+    const pol = Math.acos(Math.max(-1, Math.min(1, z)))
+    if (pol > maxPol) continue
+    const r = (pol / maxPol) * R, th = Math.atan2(y, x)
+    const px = S/2 + r*Math.cos(th), py = S/2 - r*Math.sin(th)
+    const size = Math.max(0.5, 3.2 - v*0.42)
+    g.fillStyle = `rgba(255,248,230,${Math.min(1, 1.15 - v*0.12)})`
+    g.beginPath(); g.arc(px, py, size, 0, 7); g.fill(); n++
+  }
+  g.fillStyle = '#e0553c'; g.beginPath(); g.arc(S/2, S/2, 2, 0, 7); g.fill() // kutub langit
+  const f = document.createElement('figure'); f.append(c)
+  const cap = document.createElement('figcaption'); cap.textContent = `Epos ${year} M: ${n} dari ${meta.count} bintang tergambar`; f.append(cap)
+  document.getElementById('row').append(f)
+  return n
+}
+window.__sky = Promise.all([draw(600), draw(2026)])
+</script></body></html>

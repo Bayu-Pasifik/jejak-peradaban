@@ -205,5 +205,5 @@ Catatan: estimasi pemodelan realistik berpoligon tinggi sengaja besar. Mengurang
 - [x] T0.10 Putuskan katalog bintang: Hipparcos ESA langsung, situs non-komersial (DECISIONS D-02) — selesai
 - [x] T0.11 Teks Tanzil Uthmani v1.1 diunduh 2026-12-04 ke `data/tanzil/` (6236 ayat, hash dan aturan di README-nya); tampilan atribusi di UI dikerjakan di T0.14 — 1 jam
 - [~] T0.12 Uji render Tanzil (96:1–5, 105:1–5) dengan Amiri Quran dan Scheherazade New: harakat, syiddah, tanwin, alif wasla, iqlab tampil tanpa glyph hilang (hasil di data/tanzil/README.md). Sisa: tanda waqf pada ayat lain dan perbandingan dengan Mushaf Madinah oleh peninjau (reviu) — 2 jam
-- [ ] T0.13 Siapkan skrip `tools/stars/build-sky.mjs`: unduh Hipparcos dari ESA (atau VizieR I/239), pilih bintang V ≤ 6,5, terapkan gerak diri dan presesi ke epos sekitar 600 M dan 2026, keluarkan `.bin` — 4 jam
+- [x] T0.13 `tools/stars/build-sky.mjs` (`npm run build:sky`): Hipparcos V ≤ 6,5 (8.870 bintang), gerak diri + presesi ke epos 600 dan 2026, keluaran `public/data/sky-*.bin`; diverifikasi lewat dev/sky-test.html — 4 jam
 - [ ] T0.14 Tambahkan atribusi ESA dan CC BY 3.0 (Tanzil) di halaman kredit dan pernyataan "situs non-komersial" di footer — 0,5 jam
