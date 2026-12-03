@@ -13,7 +13,7 @@ Urutan prioritas dunia untuk MVP (K2): 2 Baghdad, 3 Cordoba, 6 Istanbul, 0 Makka
 - [x] T0.4 Scaffold Vite + React + TS + R3F + drei + postprocessing + zustand + Lenis; ScrollLayer, loader, tier kualitas (4 tingkat), error boundary, e2e asap (`npm run e2e`); Lenis terpasang tetapi dipakai di T1.1 — 3 jam
 - [x] T0.5 Init git, `.gitignore`, repo GitHub (Bayu-Pasifik/jejak-peradaban), workflow GitHub Pages (`.github/workflows/deploy.yml`, base `/jejak-peradaban/`), cek ukuran repo (.git 5 MB) — 1 jam
 - [x] T0.6 Skema `src/data/worlds.json` (12 dunia, 3 perhentian draf dunia 0), tipe `schema.ts`, validator `npm run check:content` (dijalankan saat build); credits.md dan prompts.md sudah ada (R26–R34, Q2 ditambahkan) — 1 jam
-- [ ] T0.7 Siapkan struktur i18n sederhana (kunci teks, bahasa Indonesia) — 1 jam
+- [x] T0.7 Struktur i18n: `src/i18n/id.ts` (kunci stabil), `t()` dengan isian `{var}`, semua string UI dipindah — 1 jam
 - [ ] T0.8 Kumpulkan rujukan visual dan sejarah ke `docs/references.md` (tautan, bukan salinan) — 3 jam
 
 ## Fase 1 — Prototipe teknis (M0)

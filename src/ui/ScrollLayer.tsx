@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { WORLD_COUNT } from '../lib/worlds'
 import { input } from '../lib/input'
 import { useJejak } from '../store/useJejak'
+import { t } from '../i18n'
 
 /** Tinggi halaman: sekitar 4 layar per dunia (SCOPE-V2 §5). */
 export const PAGES = WORLD_COUNT * 4
@@ -37,7 +38,7 @@ export function ScrollLayer() {
   }, [setProgress, setWorld])
 
   return (
-    <div ref={ref} className="scroll-layer" tabIndex={0} role="region" aria-label="Gulir atau tekan panah untuk menjelajah; tombol angka melompat antar dunia">
+    <div ref={ref} className="scroll-layer" tabIndex={0} role="region" aria-label={t('scroll.aria')}>
       <div style={{ height: `${PAGES * 100}vh` }} />
     </div>
   )
