@@ -1,43 +1,29 @@
-import { useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { PerformanceMonitor } from '@react-three/drei'
 import { Bloom, EffectComposer, ToneMapping, Vignette } from '@react-three/postprocessing'
 import { ToneMappingMode } from 'postprocessing'
-import { Color, type Mesh } from 'three'
+import { Color } from 'three'
 import { WORLDS } from '../lib/worlds'
 import { WorldController } from '../world/WorldController'
+import { Streamer } from '../world/Streamer'
 import { input } from '../lib/input'
 import { useJejak } from '../store/useJejak'
 
 const sky = new Color()
 const target = new Color()
 
-/** Adegan placeholder T0.4: lantai, kubah sederhana, warna langit per dunia, kamera mengikuti scroll. */
-function Placeholder() {
-  const dome = useRef<Mesh>(null)
+/** Lingkungan bersama: cahaya dan warna langit per dunia aktif. Isi tiap dunia dimuat oleh Streamer. */
+function Environment() {
   const { scene } = useThree()
   useFrame((_, dt) => {
     target.set(WORLDS[input.world].sky)
     sky.lerp(target, 1 - Math.exp(-dt * 3))
     scene.background = sky
-    if (dome.current) dome.current.rotation.y += dt * 0.1
   })
   return (
     <>
       <ambientLight intensity={0.5} />
       <directionalLight position={[8, 12, 6]} intensity={2} castShadow />
-      <mesh rotation-x={-Math.PI / 2} receiveShadow>
-        <planeGeometry args={[200, 200]} />
-        <meshStandardMaterial color="#6b5a40" roughness={1} />
-      </mesh>
-      <mesh ref={dome} position={[0, 3, 0]} castShadow>
-        <sphereGeometry args={[3, 64, 32, 0, Math.PI * 2, 0, Math.PI / 2]} />
-        <meshStandardMaterial color="#c9a45c" metalness={0.6} roughness={0.35} />
-      </mesh>
-      <mesh position={[0, 1.5, 0]} castShadow>
-        <cylinderGeometry args={[3, 3, 3, 48]} />
-        <meshStandardMaterial color="#efe6d2" roughness={0.8} />
-      </mesh>
     </>
   )
 }
@@ -61,7 +47,8 @@ export function Experience() {
     <>
       {ready && <PerformanceMonitor flipflops={2} onDecline={lowerQuality} />}
       <WorldController />
-      <Placeholder />
+      <Environment />
+      <Streamer />
       <PostFx />
     </>
   )

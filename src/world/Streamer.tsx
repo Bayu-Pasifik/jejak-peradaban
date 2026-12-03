@@ -1,0 +1,29 @@
+import { useEffect } from 'react'
+import { WORLD_COUNT } from '../lib/worlds'
+import { input } from '../lib/input'
+import { useJejak } from '../store/useJejak'
+import { WorldPlaceholder } from '../scenes/WorldPlaceholder'
+
+/** Dunia yang tetap dimuat: aktif ± radius. Selebihnya dilepas dari React sehingga sumber dayanya dibuang. */
+export const STREAM_RADIUS = 1
+
+export function streamWindow(active: number, count = WORLD_COUNT, radius = STREAM_RADIUS): number[] {
+  const out: number[] = []
+  for (let i = Math.max(0, active - radius); i <= Math.min(count - 1, active + radius); i++) out.push(i)
+  return out
+}
+
+export function Streamer() {
+  const world = useJejak((s) => s.world)
+  const ids = streamWindow(world)
+  useEffect(() => {
+    input.mounted = ids
+  })
+  return (
+    <>
+      {ids.map((id) => (
+        <WorldPlaceholder key={id} id={id} active={id === world} />
+      ))}
+    </>
+  )
+}

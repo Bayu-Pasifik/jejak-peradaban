@@ -52,6 +52,31 @@ check(before.w === 3 && after.w === 4, `batas dunia 3 -> 4 (dapat ${before.w} ->
 check(jump < 1, `kamera kontinu di batas dunia (lompatan ${jump.toFixed(3)})`)
 check(before.t > 0.9 && after.t < 0.1, `t di batas: ${before.t.toFixed(3)} -> ${after.t.toFixed(3)}`)
 
+// Streaming: hanya dunia aktif ±1 dimuat dan tidak ada kebocoran sumber daya setelah bolak-balik.
+const stream = await page.evaluate(async () => {
+  const el = document.querySelector('.scroll-layer')
+  const max = el.scrollHeight - el.clientHeight
+  const go = async (w) => {
+    el.scrollTo({ top: ((w + 0.5) / 12) * max, behavior: 'instant' })
+    await new Promise((r) => setTimeout(r, 700))
+    return { w: window.__jp.world, m: window.__jp.mounted, res: window.__jp.resources }
+  }
+  const base = await go(0)
+  let peak = 0
+  let badMounts = 0
+  for (let lap = 0; lap < 2; lap++) {
+    for (let w = 0; w < 12; w++) {
+      const s = await go(w)
+      peak = Math.max(peak, s.res)
+      if (s.m.length > 3 || !s.m.includes(w)) badMounts++
+    }
+    for (let w = 11; w >= 0; w--) await go(w)
+  }
+  return { base: base.res, peak, end: (await go(0)).res, badMounts }
+})
+check(stream.badMounts === 0, 'streaming: dunia aktif selalu dimuat, maksimal 3 dimuat')
+check(stream.end === stream.base, `tanpa kebocoran sumber daya (awal ${stream.base}, puncak ${stream.peak}, akhir ${stream.end})`)
+
 check(errors.length === 0, `galat konsol/halaman: ${errors.length}${errors.length ? ' ' + errors.join(' | ') : ''}`)
 await browser.close()
 process.exit(bad ? 1 : 0)

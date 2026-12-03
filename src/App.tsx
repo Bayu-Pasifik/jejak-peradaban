@@ -10,6 +10,7 @@ import { StaticFallback } from './ui/StaticFallback'
 import { DPR, webglAvailable } from './lib/motion'
 import { useJejak } from './store/useJejak'
 import { input } from './lib/input'
+import { liveResourceCount } from './world/resources'
 import { t } from './i18n'
 
 const HAS_GL = webglAvailable()
@@ -25,6 +26,12 @@ export default function App() {
       },
       get progress() {
         return useJejak.getState().progress
+      },
+      get mounted() {
+        return [...input.mounted]
+      },
+      get resources() {
+        return liveResourceCount()
       },
       get cam() {
         return input.cam
