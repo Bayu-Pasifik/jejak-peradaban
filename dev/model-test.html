@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="id"><head><meta charset="UTF-8" /><title>Pratinjau model (dev)</title>
+<style>body{margin:0;background:#0e0b08;color:#efe6d2;font:13px Inter,sans-serif}canvas{display:block}#log{position:fixed;left:8px;top:8px;background:#000a;padding:6px 10px;border-radius:6px}</style></head>
+<body><div id="log">memuat...</div><canvas id="c"></canvas>
+<script type="module">
+// Pratinjau GLB di peramban. Usage: /dev/model-test.html?m=/models/baghdad/mass_LOD0.glb&view=core|gate|city
+import { WebGLRenderer, Scene, PerspectiveCamera, DirectionalLight, HemisphereLight, Box3, Vector3, Color, Fog } from 'three'
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
+const q = new URLSearchParams(location.search)
+const canvas = document.getElementById('c')
+const gl = new WebGLRenderer({ canvas, antialias: true })
+gl.setSize(innerWidth, innerHeight)
+const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder)
+const gltf = await loader.loadAsync(q.get('m') ?? '/models/baghdad/mass_LOD0.glb')
+let tris = 0, meshes = 0
+gltf.scene.traverse((o) => { if (o.isMesh) { meshes++; tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3 } })
+const box = new Box3().setFromObject(gltf.scene)
+const scene = new Scene(); scene.background = new Color(0x9db4cf); scene.add(gltf.scene, new HemisphereLight(0xffffff, 0x6a5a40, 1.4))
+const sun = new DirectionalLight(0xfff0d0, 2.2); sun.position.set(300, 500, 200); scene.add(sun)
+const cam = new PerspectiveCamera(50, innerWidth / innerHeight, 1, 20000)
+const view = q.get('view') ?? 'city'
+// sumbu Y ke atas (glTF). Gerbang Khurasan ada pada sudut 45 derajat di bidang XY Blender -> (x, -y) di glTF.
+const P = { city: [[0, 1800, 1900], [0, 0, 0]], core: [[260, 120, 300], [20, 20, 0]], gate: [[560, 60, -560], [700, 15, -700]] }[view]
+cam.position.set(...P[0]); cam.lookAt(...P[1])
+gl.render(scene, cam)
+window.__model = { tris, meshes, size: box.getSize(new Vector3()).toArray().map((v) => Math.round(v)), max: Math.round(box.max.y) }
+document.getElementById('log').textContent = JSON.stringify(window.__model)
+</script></body></html>

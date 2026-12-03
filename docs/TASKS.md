@@ -44,7 +44,7 @@ Urutan prioritas dunia untuk MVP (K2): 2 Baghdad, 3 Cordoba, 6 Istanbul, 0 Makka
 ## Fase 3 — Dunia 2: Baghdad (hero pertama)
 
 - [~] T3.1 Riset denah Kota Bundar al-Mansur, Baitul Hikmah, tata kota; rujukan di `CONTENT.md` — 4 jam **(reviu)**. Draf riset sudah ada di CONTENT.md (dunia 2): hanya dari ringkasan web, diameter dan tata ruang diperdebatkan, menunggu reviu sejarawan
-- [ ] T3.2 Blender: blok massa kota bundar (empat gerbang, dinding ganda, istana kubah hijau) — 8 jam
+- [x] T3.2 Blok massa Kota Bundar: skrip `tools/blender/baghdad_mass.py` (diameter 2000 m, dinding ganda, empat gerbang ganda di antara arah mata angin, istana + Kubah Hijau puncak 48 m, masjid, pelataran), 8416 segitiga, GLB 79 KB (meshopt) di `public/models/baghdad/`; dimensi ilustratif dicatat di skrip dan credits §7; diperiksa di Blender dan peramban (`dev/model-test.html`); tanpa label rekonstruksi di UI sampai T3.11 — 8 jam
 - [ ] T3.3 Blender: modul bangunan (rumah bata, atap datar, jendela mashrabiya) dengan Geometry Nodes, penyebaran di kota — 10 jam
 - [ ] T3.4 Blender: bangunan hero (observatorium atau kompleks Baitul Hikmah interpretasi) high-poly + sculpt detail — 16 jam
 - [ ] T3.5 Blender: sungai Tigris, perahu, jembatan kapal, dermaga — 6 jam
