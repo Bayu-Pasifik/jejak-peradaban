@@ -2,29 +2,36 @@ import data from '../data/worlds.json'
 import { formatEra, type WorldData } from '../data/schema'
 
 /** Tema placeholder per dunia sampai adegan asli ada (diganti di Fase 3 dan seterusnya). */
-const THEME: Record<number, { sky: string; ground: string }> = {
-  0: { sky: '#0b1020', ground: '#3a2e22' },
-  1: { sky: '#1a2540', ground: '#4a3a2a' },
-  2: { sky: '#d9b86a', ground: '#b59a6a' },
-  3: { sky: '#3a2a38', ground: '#5a3d2b' },
-  4: { sky: '#e0a860', ground: '#7a5a42' },
-  5: { sky: '#d8c49a', ground: '#a88c64' },
-  6: { sky: '#1d3a5f', ground: '#6b5a40' },
-  7: { sky: '#6b7a8c', ground: '#58534c' },
-  8: { sky: '#7fb0c8', ground: '#8a7a5a' },
-  9: { sky: '#4a7a6a', ground: '#3a4a2e' },
-  10: { sky: '#8a8a8a', ground: '#4a4a46' },
-  11: { sky: '#20304a', ground: '#2a2a30' },
+const THEME: Record<number, WorldTheme> = {
+  0: { sky: '#0b1020', ground: '#3a2e22', sun: '#ffb27a', sunI: 1.1, sunPos: [-8, 5, 6] }, // fajar
+  1: { sky: '#1a2540', ground: '#4a3a2a', sun: '#ffd9a0', sunI: 1.8, sunPos: [8, 10, 4] },
+  2: { sky: '#d9b86a', ground: '#b59a6a', sun: '#fff0cc', sunI: 2.4, sunPos: [8, 14, 6] },
+  3: { sky: '#3a2a38', ground: '#5a3d2b', sun: '#ffb070', sunI: 1.6, sunPos: [-10, 6, 6] }, // senja
+  4: { sky: '#e0a860', ground: '#7a5a42', sun: '#ffd08a', sunI: 2.0, sunPos: [10, 9, 6] },
+  5: { sky: '#d8c49a', ground: '#a88c64', sun: '#ffe3b0', sunI: 2.2, sunPos: [6, 14, 8] },
+  6: { sky: '#1d3a5f', ground: '#6b5a40', sun: '#fff4dc', sunI: 2.4, sunPos: [8, 13, 6] },
+  7: { sky: '#6b7a8c', ground: '#58534c', sun: '#c8d4e8', sunI: 1.5, sunPos: [6, 8, 8] }, // kabut
+  8: { sky: '#7fb0c8', ground: '#8a7a5a', sun: '#fff0d0', sunI: 2.4, sunPos: [8, 14, 6] },
+  9: { sky: '#4a7a6a', ground: '#3a4a2e', sun: '#ffe9c0', sunI: 2.2, sunPos: [6, 12, 8] },
+  10: { sky: '#8a8a8a', ground: '#4a4a46', sun: '#e8e8e8', sunI: 1.8, sunPos: [8, 12, 6] },
+  11: { sky: '#20304a', ground: '#2a2a30', sun: '#d0dcff', sunI: 1.6, sunPos: [6, 10, 8] },
 }
 
-export interface WorldMeta {
+export interface WorldTheme {
+  sky: string
+  ground: string
+  /** Warna dan kekuatan cahaya matahari, serta arahnya. */
+  sun: string
+  sunI: number
+  sunPos: [number, number, number]
+}
+
+export interface WorldMeta extends WorldTheme {
   id: number
   slug: string
   name: string
   era: string
   labels: string[]
-  sky: string
-  ground: string
   data: WorldData
 }
 

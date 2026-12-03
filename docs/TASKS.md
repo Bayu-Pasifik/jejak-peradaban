@@ -31,7 +31,7 @@ Urutan prioritas dunia untuk MVP (K2): 2 Baghdad, 3 Cordoba, 6 Istanbul, 0 Makka
 
 ## Fase 2 — Kerangka delapan dunia (M1)
 
-- [ ] T2.1 Placeholder delapan dunia (blok kasar + HDRI + warna) dengan jalur kamera masing-masing — 6 jam
+- [x] T2.1 Placeholder 12 dunia (SCOPE-V2): blok kasar per dunia (`world/layouts.ts`, tanpa sosok), cahaya matahari/kabut/langit per dunia yang berubah halus, peta lingkungan prosedural (tanpa HDRI unduhan, tanpa CDN), jalur kamera khas tiap dunia dengan pose gerbang bersama; lembar kontak `tools/e2e/worlds-sheet.mjs` diperiksa — 6 jam
 - [ ] T2.2 Delapan portal dengan motif tema (DESIGN §5) versi awal — 8 jam
 - [ ] T2.3 Rel garis waktu (Masehi dan Hijriah), lompat dunia, tombol angka — 4 jam
 - [ ] T2.4 Panel naratif final dengan data dari `worlds.json`; tombol "Rujukan" — 4 jam

@@ -2,23 +2,38 @@ import { CatmullRomCurve3, Vector3 } from 'three'
 import { WORLD_COUNT } from '../lib/worlds'
 
 /**
- * Jalur kamera placeholder per dunia. Akhir dunia i = awal dunia i+1 (simpul dibagi), sehingga kamera
- * tidak melompat di batas dunia. Diganti jalur tangan per adegan di Fase 2 dan seterusnya.
+ * Jalur kamera tiap dunia (placeholder T2.1). Semua dunia berawal dan berakhir di pose "gerbang" yang sama,
+ * sehingga kamera tidak melompat di batas dunia (portal menutupi pergantian adegan). Di antaranya tiap
+ * dunia punya gerak khas. Diganti jalur tangan per adegan di Fase 3 dan seterusnya.
  */
-function knot(i: number): { pos: Vector3; target: Vector3 } {
-  const a = i * 0.55
-  const r = 17 - (i % 3) * 1.6
-  const h = 3.5 + (i % 4) * 0.9
-  return { pos: new Vector3(Math.sin(a) * r, h, Math.cos(a) * r), target: new Vector3(0, 3 + (i % 2) * 0.6, 0) }
+const GATE_POS = new Vector3(0, 3.5, 17)
+const GATE_TARGET = new Vector3(0, 3, 0)
+
+/** Titik pada orbit di sekitar pusat: radius, sudut (derajat dari sumbu +Z), tinggi. */
+const o = (r: number, deg: number, h: number) => {
+  const a = (deg * Math.PI) / 180
+  return new Vector3(Math.sin(a) * r, h, Math.cos(a) * r)
+}
+const v = (x: number, y: number, z: number) => new Vector3(x, y, z)
+
+interface Move {
+  pos: Vector3[]
+  target: Vector3
 }
 
-function mid(i: number): { pos: Vector3; target: Vector3 } {
-  const a0 = i * 0.55
-  const a1 = (i + 1) * 0.55
-  const r = 12 + (i % 3) * 1.2
-  const h = 5.5 + (i % 5) * 0.7
-  const a = (a0 + a1) / 2
-  return { pos: new Vector3(Math.sin(a) * r, h, Math.cos(a) * r), target: new Vector3(0, 3.8, 0) }
+const MOVES: Record<number, Move> = {
+  0: { pos: [o(14, -35, 5), o(11, -70, 3.2)], target: v(0, 1.5, 0) }, // mengitari dan naik ke lembah
+  1: { pos: [o(13, 40, 2.5), o(12, 75, 3)], target: v(0, 2, -2) }, // meluncur rendah ke halaman
+  2: { pos: [o(11, 60, 4.5), o(11, 150, 5)], target: v(0, 3, 0) }, // mengitari kubah
+  3: { pos: [o(16, -30, 9), o(14, -110, 11)], target: v(0, 1.5, 0) }, // menyapu tinggi di atas kota bundar
+  4: { pos: [o(12, 25, 1.8), o(8, 15, 1.6)], target: v(0, 1.6, -2) }, // masuk rendah di antara tiang
+  5: { pos: [o(14, -20, 6), o(10, -45, 9)], target: v(0, 4, -4) }, // naik menyusuri menara
+  6: { pos: [o(15, 10, 4), o(10, 0, 3.4)], target: v(0, 3, -3) }, // mendekati Registan
+  7: { pos: [o(16, 50, 8), o(13, 100, 9)], target: v(0, 4, 0) }, // mengitari tinggi di atas kubah
+  8: { pos: [o(14, 5, 1.8), o(10, 0, 2.2)], target: v(0, 3, -4) }, // rendah menyusuri kolam
+  9: { pos: [o(15, -25, 3), o(10, -10, 5)], target: v(0, 3.4, 0) }, // dari sisi laut
+  10: { pos: [o(18, 30, 6), o(20, 60, 10)], target: v(0, 4, 0) }, // menjauh dan naik
+  11: { pos: [o(17, -30, 8), o(19, -70, 14)], target: v(0, 3, 0) }, // naik tinggi
 }
 
 interface Path {
@@ -27,12 +42,10 @@ interface Path {
 }
 
 const paths: Path[] = Array.from({ length: WORLD_COUNT }, (_, i) => {
-  const a = knot(i)
-  const m = mid(i)
-  const b = knot(i + 1)
+  const m = MOVES[i]
   return {
-    pos: new CatmullRomCurve3([a.pos, m.pos, b.pos], false, 'centripetal'),
-    target: new CatmullRomCurve3([a.target, m.target, b.target], false, 'centripetal'),
+    pos: new CatmullRomCurve3([GATE_POS.clone(), ...m.pos, GATE_POS.clone()], false, 'centripetal'),
+    target: new CatmullRomCurve3([GATE_TARGET.clone(), m.target.clone(), GATE_TARGET.clone()], false, 'centripetal'),
   }
 })
 

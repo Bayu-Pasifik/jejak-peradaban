@@ -45,12 +45,12 @@ const pose = async (f) => {
   await page.waitForTimeout(1800)
   return page.evaluate(() => ({ t: window.__jp.t, w: window.__jp.world, cam: [...window.__jp.cam] }))
 }
-const before = await pose(4 / 12 - 0.0015)
-const after = await pose(4 / 12 + 0.0015)
+const before = await pose(4 / 12 - 0.0003)
+const after = await pose(4 / 12 + 0.0003)
 const jump = Math.hypot(...before.cam.map((v, i) => v - after.cam[i]))
 check(before.w === 3 && after.w === 4, `batas dunia 3 -> 4 (dapat ${before.w} -> ${after.w})`)
-check(jump < 1, `kamera kontinu di batas dunia (lompatan ${jump.toFixed(3)})`)
-check(before.t > 0.9 && after.t < 0.1, `t di batas: ${before.t.toFixed(3)} -> ${after.t.toFixed(3)}`)
+check(jump < 0.5, `kamera kontinu di batas dunia (lompatan ${jump.toFixed(3)})`)
+check(before.t > 0.99 && after.t < 0.01, `t di batas: ${before.t.toFixed(3)} -> ${after.t.toFixed(3)}`)
 
 // Streaming: hanya dunia aktif ±1 dimuat dan tidak ada kebocoran sumber daya setelah bolak-balik.
 const stream = await page.evaluate(async () => {
