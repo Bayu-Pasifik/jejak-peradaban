@@ -16,7 +16,12 @@ const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder); loade
 const urls = (q.get('m') ?? '/models/baghdad/mass_LOD0.glb').split(',')
 const gltfs = await Promise.all(urls.map((u) => loader.loadAsync(u)))
 const gltf = { scene: new Group() }
-gltfs.forEach((g) => gltf.scene.add(g.scene))
+// grid=NxM: ulangi model pertama pada kisi dengan jarak sel=S (dipakai uji aula Mezquita); varian lain dipakai bergantian
+const grid = q.get('grid')
+if (grid) {
+  const [gx, gy] = grid.split('x').map(Number); const step = Number(q.get('step') ?? 2.4)
+  for (let i = 0; i < gx; i++) for (let j = 0; j < gy; j++) { const c = gltfs[(i * 7 + j * 3) % gltfs.length].scene.clone(); c.position.set(i * step, 0, j * step); gltf.scene.add(c) }
+} else gltfs.forEach((g) => gltf.scene.add(g.scene))
 let tris = 0, meshes = 0
 gltf.scene.traverse((o) => { if (o.isMesh) { meshes++; tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3 } })
 const box = new Box3().setFromObject(gltf.scene)
@@ -25,7 +30,7 @@ const sun = new DirectionalLight(0xfff0d0, 2.2); sun.position.set(300, 500, 200)
 const cam = new PerspectiveCamera(50, innerWidth / innerHeight, 1, 20000)
 const view = q.get('view') ?? 'city'
 // sumbu Y ke atas (glTF). Gerbang Khurasan ada pada sudut 45 derajat di bidang XY Blender -> (x, -y) di glTF.
-const P = { city: [[0, 1800, 1900], [0, 0, 0]], core: [[260, 120, 300], [20, 20, 0]], hero: [[70, 40, 80], [0, 22, 0]], river: [[900, 700, 800], [1300, 0, -150]], gate: [[560, 60, -560], [700, 15, -700]] }[view]
+const P = { city: [[0, 1800, 1900], [0, 0, 0]], core: [[260, 120, 300], [20, 20, 0]], hero: [[70, 40, 80], [0, 22, 0]], river: [[900, 700, 800], [1300, 0, -150]], hall: [[-6, 2.4, 16], [14, 3, -6]], gate: [[560, 60, -560], [700, 15, -700]] }[view]
 cam.position.set(...P[0]); cam.lookAt(...P[1])
 gl.render(scene, cam)
 window.__model = { tris, meshes, size: box.getSize(new Vector3()).toArray().map((v) => Math.round(v)), max: Math.round(box.max.y) }
