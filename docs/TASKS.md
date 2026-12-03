@@ -204,6 +204,6 @@ Catatan: estimasi pemodelan realistik berpoligon tinggi sengaja besar. Mengurang
 - [x] T0.9 Putuskan font Al-Qur'an: Amiri Quran (OFL 1.1); KFGQPC tidak dipakai (DECISIONS D-01) — selesai. Sisa: uji render teks Tanzil dengan Amiri Quran (T0.12)
 - [x] T0.10 Putuskan katalog bintang: Hipparcos ESA langsung, situs non-komersial (DECISIONS D-02) — selesai
 - [x] T0.11 Teks Tanzil Uthmani v1.1 diunduh 2026-12-04 ke `data/tanzil/` (6236 ayat, hash dan aturan di README-nya); tampilan atribusi di UI dikerjakan di T0.14 — 1 jam
-- [ ] T0.12 Uji render teks Tanzil (Al-Alaq 96:1–5, Al-Fil 105:1–5) dengan Amiri Quran dan cadangan Scheherazade New; periksa harakat, tanda waqf, dan ligatur; bandingkan dengan Mushaf Madinah — 2 jam
+- [~] T0.12 Uji render Tanzil (96:1–5, 105:1–5) dengan Amiri Quran dan Scheherazade New: harakat, syiddah, tanwin, alif wasla, iqlab tampil tanpa glyph hilang (hasil di data/tanzil/README.md). Sisa: tanda waqf pada ayat lain dan perbandingan dengan Mushaf Madinah oleh peninjau (reviu) — 2 jam
 - [ ] T0.13 Siapkan skrip `tools/stars/build-sky.mjs`: unduh Hipparcos dari ESA (atau VizieR I/239), pilih bintang V ≤ 6,5, terapkan gerak diri dan presesi ke epos sekitar 600 M dan 2026, keluarkan `.bin` — 4 jam
 - [ ] T0.14 Tambahkan atribusi ESA dan CC BY 3.0 (Tanzil) di halaman kredit dan pernyataan "situs non-komersial" di footer — 0,5 jam

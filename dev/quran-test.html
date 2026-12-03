@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<title>Uji render Tanzil (dev)</title>
+<style>
+  body { background:#0e0b08; color:#efe6d2; margin:24px; font-family: Inter, sans-serif; }
+  h2 { direction:ltr; font:600 14px Inter; color:#c9a45c; margin:28px 0 8px; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:24px; direction:ltr; }
+  .col h3 { font:400 12px Inter; color:#8a7140; margin:0 0 8px; }
+  .v { direction:rtl; font-size:40px; line-height:2.1; border-bottom:1px solid #2a2418; padding:4px 0; }
+  .amiri { font-family:'Amiri Quran', serif; }
+  .sch { font-family:'Scheherazade New', serif; }
+  small { direction:ltr; display:inline-block; font:12px Inter; color:#8a7140; margin-inline-start:12px; }
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script type="module">
+import '@fontsource/amiri-quran/400.css'
+import '@fontsource/scheherazade-new/400.css'
+import raw from '../data/tanzil/quran-uthmani.txt?raw'
+
+const BASMALA = raw.split('\n').find((l) => l.startsWith('1|1|')).split('|')[2].trim()
+const verses = new Map()
+for (const line of raw.split('\n')) {
+  const m = /^(\d+)\|(\d+)\|(.*)$/.exec(line)
+  if (m) verses.set(`${m[1]}:${m[2]}`, m[3])
+}
+function verse(sura, ayah) {
+  let t = verses.get(`${sura}:${ayah}`)
+  if (ayah === 1 && sura !== 1 && sura !== 9 && t.startsWith(BASMALA + ' ')) t = t.slice(BASMALA.length + 1)
+  return t
+}
+window.__quranTest = { BASMALA, verse, count: verses.size }
+
+const out = document.getElementById('out')
+for (const [sura, name] of [[96, 'Al-Alaq 96:1–5'], [105, 'Al-Fil 105:1–5']]) {
+  let html = `<h2>${name}</h2><div class="cols"><div class="col"><h3>Amiri Quran (dipilih)</h3>`
+  for (let a = 1; a <= 5; a++) html += `<div class="v amiri">${verse(sura, a)} <small>${sura}:${a}</small></div>`
+  html += `</div><div class="col"><h3>Scheherazade New (cadangan)</h3>`
+  for (let a = 1; a <= 5; a++) html += `<div class="v sch">${verse(sura, a)} <small>${sura}:${a}</small></div>`
+  html += `</div></div>`
+  out.insertAdjacentHTML('beforeend', html)
+}
+</script>
+</body>
+</html>
