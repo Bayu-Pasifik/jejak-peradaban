@@ -27,6 +27,9 @@ export default function App() {
       get progress() {
         return useJejak.getState().progress
       },
+      get portal() {
+        return input.portal
+      },
       get mounted() {
         return [...input.mounted]
       },

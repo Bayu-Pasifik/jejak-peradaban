@@ -6,6 +6,7 @@ import { Color } from 'three'
 import { WORLDS } from '../lib/worlds'
 import { WorldController } from '../world/WorldController'
 import { Streamer } from '../world/Streamer'
+import { PortalTransition } from '../world/PortalTransition'
 import { input } from '../lib/input'
 import { useJejak } from '../store/useJejak'
 
@@ -49,6 +50,7 @@ export function Experience() {
       <WorldController />
       <Environment />
       <Streamer />
+      <PortalTransition />
       <PostFx />
     </>
   )
