@@ -68,6 +68,8 @@ const dev = {
   tris: 0,
   level: 0,
   results: [] as unknown[],
+  render: null as null | (() => void),
+  sync: null as null | (() => void),
   setTier(q: Quality) { useJejak.getState().setQuality(q); dev.tier = q },
   async run(q: Quality, ms = 4000) {
     dev.setTier(q)
@@ -75,7 +77,15 @@ const dev = {
     const f0 = dev.frames, t0 = performance.now()
     await new Promise((r) => setTimeout(r, ms))
     const dt = (performance.now() - t0) / 1000
-    const row = { tier: q, dpr: DPR[q], level: dev.level, trisPerFrame: dev.tris, budget: TRIANGLE_BUDGET[q], fps: +((dev.frames - f0) / dt).toFixed(1) }
+    const fps = +((dev.frames - f0) / dt).toFixed(1) // dibatasi vsync peramban
+    // Throughput GPU: render N frame berturut-turut lalu paksa GPU selesai (readPixels), tanpa vsync.
+    const n = 90
+    dev.render!(); dev.sync!() // pemanasan
+    const b0 = performance.now()
+    for (let i = 0; i < n; i++) dev.render!()
+    dev.sync!()
+    const msPerFrame = +((performance.now() - b0) / n).toFixed(2)
+    const row = { tier: q, dpr: DPR[q], level: dev.level, trisPerFrame: dev.tris, budget: TRIANGLE_BUDGET[q], fps, msPerFrame, maxFps: Math.round(1000 / msPerFrame) }
     dev.results.push(row)
     return row
   },
@@ -83,7 +93,12 @@ const dev = {
 ;(window as unknown as { __load: unknown }).__load = dev
 
 function Rig() {
-  const gl = useThree((s) => s.gl)
+  const { gl, scene, camera } = useThree()
+  dev.render = () => gl.render(scene, camera)
+  dev.sync = () => {
+    const ctx = gl.getContext()
+    ctx.readPixels(0, 0, 1, 1, ctx.RGBA, ctx.UNSIGNED_BYTE, new Uint8Array(4))
+  }
   useFrame(({ camera }) => {
     camera.position.set(0, 0, dev.dist)
     camera.lookAt(0, 0, 0)
