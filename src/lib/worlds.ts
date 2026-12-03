@@ -7,7 +7,7 @@ const THEME: Record<number, WorldTheme> = {
   1: { sky: '#1a2540', ground: '#4a3a2a', sun: '#ffd9a0', sunI: 1.8, sunPos: [8, 10, 4] },
   2: { sky: '#d9b86a', ground: '#b59a6a', sun: '#fff0cc', sunI: 2.4, sunPos: [8, 14, 6] },
   3: { sky: '#3a2a38', ground: '#5a3d2b', sun: '#ffb070', sunI: 1.6, sunPos: [-10, 6, 6] }, // senja
-  4: { sky: '#e0a860', ground: '#7a5a42', sun: '#ffd08a', sunI: 2.0, sunPos: [10, 9, 6] },
+  4: { sky: '#e0a860', ground: '#7a5a42', sun: '#ffcf86', sunI: 2.2, sunPos: [12, 6.5, 5] }, // sore, bayangan panjang
   5: { sky: '#d8c49a', ground: '#a88c64', sun: '#ffe3b0', sunI: 2.2, sunPos: [6, 14, 8] },
   6: { sky: '#1d3a5f', ground: '#6b5a40', sun: '#fff4dc', sunI: 2.4, sunPos: [8, 13, 6] },
   7: { sky: '#6b7a8c', ground: '#58534c', sun: '#c8d4e8', sunI: 1.5, sunPos: [6, 8, 8] }, // kabut
