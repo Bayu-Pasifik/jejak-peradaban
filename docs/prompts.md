@@ -97,3 +97,13 @@ Catatan: HDRI utama berasal dari Poly Haven (CC0). Latar ComfyUI hanya melengkap
 - Jika model menambahkan pola menyerupai huruf Arab pada tekstur ubin atau kaligrafi, buang hasil tersebut.
 - Hasil yang tampak seperti foto spesifik atau karya berhak cipta dibuang.
 - Tidak ada pemakaian prompt yang menyebut nama seniman hidup.
+
+## 9. Tileable (seamless) — hasil uji T0.3
+
+- Alur: `node comfy/run.mjs <prefix> <seed> 1024 1024 "<prompt>"` lalu `node comfy/seamless.mjs <in.png> <out.png> [plateau=0.85]`.
+- `seamless.mjs` memadukan gambar dengan salinan yang digeser setengah ukuran memakai mask yang halus di tepi (tanpa node kustom ComfyUI; node seamless tidak terpasang).
+- Diuji 2026-12-04 pada tekstur tembok bata (seed 11, 1024×1024), dilihat dengan tiling 2×2 di browser:
+  - `plateau=0.35`: sambungan keras hilang tetapi muncul ghosting (bata ganda) di zona blend. **Tidak layak.**
+  - `plateau=0.85`: ghosting hilang; masih ada sedikit olesan lokal di tepi dan garis tengah untuk pola berstruktur kuat.
+- Batas: cocok untuk bahan acak (plaster, pasir, tanah, batu, kayu halus). Untuk pola berstruktur (bata, ubin) perbaiki manual atau buat prosedural di Blender.
+- Catatan prompt: kata "mud brick" menghasilkan tembok bata rapi, bukan bata lumpur dengan jerami; pakai deskripsi yang lebih khusus ("rough hand-formed clay, straw inclusions, no regular brick pattern").

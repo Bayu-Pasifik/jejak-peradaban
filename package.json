@@ -1,0 +1,9 @@
+{
+  "name": "jejak-peradaban",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}
