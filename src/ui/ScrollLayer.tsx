@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { WORLD_COUNT } from '../lib/worlds'
-import { input } from '../lib/input'
+import { input, jumpTo } from '../lib/input'
+import { magnetTarget } from '../world/stops'
 import { useJejak } from '../store/useJejak'
 import { t } from '../i18n'
 
@@ -15,11 +16,18 @@ export function ScrollLayer() {
   useEffect(() => {
     const el = ref.current!
     input.el = el
+    let idle: ReturnType<typeof setTimeout> | undefined
     const onScroll = () => {
       const max = el.scrollHeight - el.clientHeight
       const p = max > 0 ? el.scrollTop / max : 0
       input.scroll = p
       setProgress(p)
+      // magnet: setelah gulir berhenti sebentar, tarik ke perhentian terdekat bila cukup dekat
+      clearTimeout(idle)
+      idle = setTimeout(() => {
+        const target = magnetTarget(p)
+        if (target !== null) jumpTo(target)
+      }, 220)
     }
     const onMove = (e: PointerEvent) => {
       input.pointerX = (e.clientX / window.innerWidth) * 2 - 1
@@ -30,6 +38,7 @@ export function ScrollLayer() {
     onScroll()
     el.focus({ preventScroll: true })
     return () => {
+      clearTimeout(idle)
       el.removeEventListener('scroll', onScroll)
       window.removeEventListener('pointermove', onMove)
     }
