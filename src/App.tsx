@@ -1,0 +1,46 @@
+import { useEffect } from 'react'
+import { Canvas } from '@react-three/fiber'
+import { Experience } from './scenes/Experience'
+import { ScrollLayer } from './ui/ScrollLayer'
+import { Loader } from './ui/Loader'
+import { Hud } from './ui/Hud'
+import { ErrorBoundary } from './ui/ErrorBoundary'
+import { StaticFallback } from './ui/StaticFallback'
+import { DPR, webglAvailable } from './lib/motion'
+import { useJejak } from './store/useJejak'
+
+const HAS_GL = webglAvailable()
+
+export default function App() {
+  const quality = useJejak((s) => s.quality)
+
+  // Pegangan untuk uji e2e dan debugging; hanya membaca state.
+  useEffect(() => {
+    ;(window as unknown as { __jp: unknown }).__jp = {
+      get world() {
+        return useJejak.getState().world
+      },
+      get progress() {
+        return useJejak.getState().progress
+      },
+      get quality() {
+        return useJejak.getState().quality
+      },
+      get ready() {
+        return useJejak.getState().ready
+      },
+    }
+  }, [])
+
+  if (!HAS_GL) return <StaticFallback reason="Peramban ini tidak mendukung WebGL." />
+  return (
+    <ErrorBoundary fallback={<StaticFallback reason="Tampilan 3D gagal dimuat." />}>
+      <Canvas shadows camera={{ position: [0, 4, 22], fov: 45, near: 0.1, far: 2000 }} gl={{ antialias: quality !== 'low' }} dpr={DPR[quality]}>
+        <Experience />
+      </Canvas>
+      <ScrollLayer />
+      <Hud />
+      <Loader />
+    </ErrorBoundary>
+  )
+}

@@ -10,7 +10,7 @@ Urutan prioritas dunia untuk MVP (K2): 2 Baghdad, 3 Cordoba, 6 Istanbul, 0 Makka
 - [x] T0.1 Putuskan nama final, cakupan MVP, audio, penanggalan, hosting aset (PRD §11; lihat DECISIONS D-03) — 1 jam **(blokir)**
 - [x] T0.2 Verifikasi Blender MCP (Blender 5.3.0 terhubung; addon protokol 16 vs 17 hanya peringatan; `execute_blender_code` berjalan) — 0,5 jam
 - [x] T0.3 Verifikasi ComfyUI hidup (v0.47.1), salin `comfy/run.mjs` dan workflow txt2img, tambah pembuat tileable `comfy/seamless.mjs` (batas: lihat prompts.md §9) — 2 jam
-- [ ] T0.4 Scaffold Vite + React + TS + R3F + drei + postprocessing + zustand + Lenis; salin `ScrollLayer`, loader, tier kualitas, e2e dasar dari Cosmic Zoom — 3 jam
+- [x] T0.4 Scaffold Vite + React + TS + R3F + drei + postprocessing + zustand + Lenis; ScrollLayer, loader, tier kualitas (4 tingkat), error boundary, e2e asap (`npm run e2e`); Lenis terpasang tetapi dipakai di T1.1 — 3 jam
 - [ ] T0.5 Init git, `.gitignore` (`blender/export/`, `blender/src/*.blend1`, `comfy/out/`), repo GitHub, workflow GitHub Pages, cek batas ukuran repo — 1 jam
 - [ ] T0.6 Siapkan `credits.md`, `prompts.md`, dan skema `data/worlds.json` (tahun, teks, rujukan, kamera) — 1 jam
 - [ ] T0.7 Siapkan struktur i18n sederhana (kunci teks, bahasa Indonesia) — 1 jam

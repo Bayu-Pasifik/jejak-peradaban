@@ -1,0 +1,43 @@
+/* Token warna dan tipografi: DESIGN.md §6 dan §8 */
+:root {
+  --display: 'Cormorant Garamond', Georgia, serif;
+  --body: 'Inter', system-ui, sans-serif;
+  --ink: #0e0b08;
+  --parchment: #efe6d2;
+  --gold: #c9a45c;
+  --gold-dim: #8a7140;
+  --lapis: #1e3a5f;
+  --clay: #8b4a2b;
+  --glass: rgba(14, 11, 8, 0.62);
+}
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; height: 100%; background: var(--ink); color: var(--parchment); overflow: hidden; }
+body { font-family: var(--body); font-size: 17px; line-height: 1.6; }
+canvas { position: fixed !important; inset: 0; }
+.scroll-layer { position: fixed; inset: 0; overflow-y: scroll; outline: none; scrollbar-width: none; }
+.scroll-layer::-webkit-scrollbar { display: none; }
+
+.brand { position: fixed; top: 20px; left: 24px; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); pointer-events: none; }
+
+.hud { position: fixed; left: 24px; bottom: 24px; max-width: 420px; padding: 14px 18px; background: var(--glass); backdrop-filter: blur(16px); border: 1px solid var(--gold-dim); border-radius: 10px; pointer-events: none; }
+.hud-era { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+.hud-name { font-family: var(--display); font-size: 30px; line-height: 1.15; margin-top: 2px; }
+.hud-meta { font-size: 12px; color: var(--gold-dim); margin-top: 6px; }
+
+.loader { position: fixed; inset: 0; background: var(--ink); display: grid; place-content: center; text-align: center; z-index: 50; }
+.loader.leaving { animation: out 0.7s forwards; }
+@keyframes out { to { opacity: 0; visibility: hidden; } }
+.loader-title { font-family: var(--display); font-size: 44px; }
+.loader-label { color: var(--gold); font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; margin-top: 4px; }
+.loader-bar { width: 200px; height: 2px; background: var(--gold-dim); margin: 18px auto 0; opacity: 0.6; }
+.loader-bar i { display: block; height: 100%; background: var(--gold); transform-origin: left; transition: transform 0.3s; }
+
+.static { max-width: 720px; margin: 0 auto; padding: 48px 20px; overflow-y: auto; height: 100%; }
+.static h1 { font-family: var(--display); font-size: 48px; margin: 0 0 8px; }
+.static h2 { font-family: var(--display); font-size: 30px; margin: 4px 0 24px; }
+.static-note { color: var(--gold); }
+.panel-meta { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+
+@media (prefers-reduced-motion: reduce) {
+  .loader.leaving { animation-duration: 0.01s; }
+}
