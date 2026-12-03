@@ -163,3 +163,22 @@ Catatan:
 - Ketiga varian terurai ke 180.000 segitiga di peramban, sama dengan model asal. Draco memakai dekoder `public/draco/` (WASM), KTX2 memakai transcoder `public/basis/`; keduanya dihosting sendiri, tanpa CDN.
 - Pilihan awal: **meshopt** untuk geometri adegan (dekode cepat di thread utama, ukuran sedang), **Draco** bila ukuran unduhan jadi kendala utama, **KTX2 UASTC** untuk tekstur penting dan ETC1S untuk tekstur biasa. Putuskan ulang setelah aset nyata ada.
 - Halaman uji dev: `dev/glb-test.html`. Pemuat produksi: `useModel(url)` di `src/world/loaders.ts`.
+
+## 8. Hasil bake hero Baghdad (T3.6, 2026-12-04)
+
+Skrip: `tools/blender/bake_palace.py`. SRC Istana Kubah Hijau 1.126.680 segitiga dibake ke LOD0 60.000 segitiga ber-UV (Smart UV Project) pada tekstur 2048 x 2048, Cycles GPU, bake sekitar 17 detik.
+
+| LOD | Segitiga | Berkas | Ukuran (meshopt + KTX2 UASTC) |
+|---|---|---|---|
+| 0 | 59.999 | palace_LOD0.glb | 842 KB |
+| 1 | 14.999 | palace_LOD1.glb | 560 KB |
+| 2 | 3.997 | palace_LOD2.glb | 481 KB |
+| 3 | 996 | palace_LOD3.glb | 451 KB |
+
+Keputusan dan batasan:
+- Peta yang dibake: albedo (warna saja), normal tangent, dan AO. AO dikalikan ke albedo (kekuatan 0,75) sehingga satu tekstur warna dan satu normal cukup; tidak ada peta oklusi terpisah.
+- Curvature tidak dibake: Blender tidak punya bake curvature langsung. Bila dibutuhkan, hitung dari peta normal pada tahap tekstur.
+- Jarak sinar bake 3,4 m (kedalaman relung iwan 3 m); nilai 0,6 m membuat sebagian lantai relung tidak terbake.
+- LOD1 sampai LOD3 didesimasi dari LOD0 dan memakai tekstur yang sama, jadi setiap berkas LOD membawa salinan tekstur (sekitar 440 KB). Bila memuat beberapa LOD sekaligus terasa boros, pisahkan tekstur menjadi berkas bersama.
+- Tekstur 2048, bukan 4096 seperti target awal; cukup pada ukuran bangunan 48 m. Naikkan bila tampilan dekat terlihat lembek.
+- Hanya hero (istana) yang dibake dan punya LOD. Blok massa, rumah, dan sungai masih satu LOD tanpa UV dan tanpa bake; LOD-nya dibuat saat integrasi (T3.11).
