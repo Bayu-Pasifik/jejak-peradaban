@@ -17,7 +17,8 @@
     "e2e:perf": "node tools/e2e/perf.mjs",
     "e2e:portal": "node tools/e2e/portal.mjs",
     "e2e:stops": "node tools/e2e/stops.mjs",
-    "e2e:tier": "node tools/e2e/tier.mjs"
+    "e2e:tier": "node tools/e2e/tier.mjs",
+    "e2e:rail": "node tools/e2e/rail.mjs"
   },
   "dependencies": {
     "@fontsource/amiri-quran": "^5.3.0",

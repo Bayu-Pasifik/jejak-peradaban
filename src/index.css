@@ -65,3 +65,16 @@ canvas { position: fixed !important; inset: 0; }
 .quality-options label { display: flex; gap: 10px; align-items: center; cursor: pointer; }
 .quality-options input { accent-color: var(--gold); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.rail { position: fixed; left: 24px; top: 50%; z-index: 5; transform: translateY(-50%); display: grid; gap: 14px; max-width: 220px; }
+.rail ol { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.rail-tick { display: flex; align-items: center; gap: 10px; padding: 4px 6px 4px 0; border: 0; background: none; color: var(--parchment); font: 400 12px Inter, sans-serif; cursor: pointer; text-shadow: 0 1px 6px rgba(14, 11, 8, 0.9); }
+.rail-dot { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--gold); background: transparent; box-shadow: 0 0 0 2px rgba(14, 11, 8, 0.45); transition: transform 0.25s ease, background 0.25s ease; }
+.rail-name { max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: max-width 0.3s ease, opacity 0.3s ease; }
+.rail-tick:hover .rail-name, .rail-tick:focus-visible .rail-name, .rail-tick[data-active='true'] .rail-name { max-width: 190px; opacity: 1; }
+.rail-tick[data-active='true'] .rail-dot { background: var(--gold); transform: scale(1.5); }
+.rail-tick:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+.rail-era { padding: 8px 12px; border: 1px solid var(--gold-dim); border-radius: 10px; background: var(--glass); font: 400 12px/1.5 Inter, sans-serif; color: var(--parchment); }
+.rail-hijri { color: var(--gold); }
+@media (max-width: 700px) { .rail { left: 10px; top: 60px; transform: none; } .rail-era { display: none; } }
+@media (prefers-reduced-motion: reduce) { .rail-dot, .rail-name { transition: none; } }

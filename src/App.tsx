@@ -6,6 +6,7 @@ import { Loader } from './ui/Loader'
 import { Hud } from './ui/Hud'
 import { Footer } from './ui/Footer'
 import { StopPanel } from './ui/StopPanel'
+import { TimelineRail } from './ui/TimelineRail'
 import { ErrorBoundary } from './ui/ErrorBoundary'
 import { StaticFallback } from './ui/StaticFallback'
 import { DPR, webglAvailable } from './lib/motion'
@@ -67,6 +68,7 @@ export default function App() {
       <ScrollLayer />
       <Hud />
       <StopPanel />
+      <TimelineRail />
       <Footer />
       <Loader />
     </ErrorBoundary>
