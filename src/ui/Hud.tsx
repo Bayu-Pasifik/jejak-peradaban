@@ -13,6 +13,9 @@ export function Hud() {
       <div className="hud" aria-live="polite">
         <div className="hud-era">{w.era}</div>
         <div className="hud-name">{w.name}</div>
+        {w.labels.map((l) => (
+          <div key={l} className="hud-label">{l}</div>
+        ))}
         <div className="hud-meta">
           Dunia {world + 1} dari {WORLDS.length} · kualitas {quality} · {Math.round(progress * 100)}%
         </div>

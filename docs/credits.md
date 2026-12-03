@@ -83,6 +83,16 @@ Kode dipakai oleh `CONTENT.md` dan `data/worlds.json`. Lengkapi dengan judul, pe
 | R24 | Studi arsitektur Masjid Agung Demak (Pijper, Graaf dan Pigeaud, atau studi lokal) |
 | R25 | Studi naskah Jawi dan pegon (misal koleksi Perpustakaan Nasional RI) |
 | Q1 | Tanzil.net (teks Uthmani) atau Quran.com API; rujukan: QS. Al-Alaq (96) ayat 1 |
+| Q2 | Tanzil.net atau Quran.com: QS. Al-Fil (105) |
+| R26 | Sheila Blair dan Jonathan Bloom, tentang arsitektur Safawi; studi Naqsh-e Jahan |
+| R27 | Ebba Koch, *The Complete Taj Mahal* |
+| R28 | Studi miniatur Mughal dan Persia |
+| R29 | Studi sejarah percetakan Arab (Bulaq dan lainnya) |
+| R30 | Studi sejarah haji dan jalur laut dari Nusantara (Eric Tagliacozzo, *The Longest Journey*) |
+| R31 | Studi Masjid Istiqlal (arsip Kemenag RI, buku sejarah Istiqlal) |
+| R32 | Sumber resmi pengelola dua masjid dan kajian arsitektur |
+| R33 | Studi masjid kontemporer (Aga Khan Award for Architecture) |
+| R34 | Sumber resmi Nobel Prize dan Fields Medal; Pew Research (populasi) |
 
 Hasil pemeriksaan awal lewat web: lihat `VERIFICATION.md`. Tahun terbit dan ISBN dilengkapi saat riset (T0.8). Tidak ada nomor halaman yang dicatat bila belum diperiksa.
 

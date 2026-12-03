@@ -1,0 +1,49 @@
+[
+  {
+    "id": 0,
+    "slug": "makkah-awal",
+    "title": "Makkah menjelang kenabian",
+    "era": { "from": 570, "to": 610, "approx": true },
+    "labels": ["rekonstruksi interpretatif"],
+    "stops": [
+      {
+        "id": "intro",
+        "status": "draf",
+        "label": "Abad ke-6 M",
+        "heading": "Lembah di jalur dagang",
+        "body": "Makkah abad ke-6 adalah kota kecil di lembah berbatu. Kabilah-kabilah singgah di sini karena tempat suci dan jalur kafilah.",
+        "fact": "Sebagian sejarawan menilai perdagangan Makkah lebih kecil daripada anggapan tradisional.",
+        "refs": ["R1", "R2"]
+      },
+      {
+        "id": "elephant",
+        "status": "draf",
+        "label": "Sekitar 570 M",
+        "heading": "Tahun Gajah",
+        "body": "Tradisi mengisahkan pasukan Abrahah yang bergajah mendekati kota. Al-Qur'an mengabadikannya dalam Surah Al-Fil, dan Nabi Muhammad ﷺ lahir pada kurun yang sama.",
+        "fact": "Tahun pastinya diperselisihkan: sekitar 568 sampai 570 atau 571 M.",
+        "refs": ["R2", "Q2"]
+      },
+      {
+        "id": "trust",
+        "status": "draf",
+        "label": "Sebelum wahyu",
+        "heading": "Al-Amin",
+        "body": "Ia tumbuh yatim dan dikenal jujur dalam berniaga. Ketika kabilah berselisih tentang peletakan Hajar Aswad, ia dipercaya menengahi.",
+        "fact": "Gelar al-Amin berarti yang tepercaya.",
+        "refs": ["R2"]
+      }
+    ]
+  },
+  { "id": 1, "slug": "wahyu-madinah", "title": "Wahyu dan Madinah", "era": { "from": 610, "to": 632, "approx": false }, "labels": ["rekonstruksi interpretatif"], "stops": [] },
+  { "id": 2, "slug": "khulafa-umayyah", "title": "Khulafaur Rasyidin dan Umayyah", "era": { "from": 632, "to": 750, "approx": false }, "labels": [], "stops": [] },
+  { "id": 3, "slug": "baghdad", "title": "Baghdad", "era": { "from": 750, "to": 1258, "approx": false }, "labels": ["rekonstruksi interpretatif"], "stops": [] },
+  { "id": 4, "slug": "cordoba", "title": "Cordoba dan Granada", "era": { "from": 756, "to": 1492, "approx": false }, "labels": [], "stops": [] },
+  { "id": 5, "slug": "kairo-fez", "title": "Kairo dan Fez", "era": { "from": 859, "to": 1500, "approx": true }, "labels": [], "stops": [] },
+  { "id": 6, "slug": "samarkand", "title": "Samarkand", "era": { "from": 1370, "to": 1500, "approx": false }, "labels": [], "stops": [] },
+  { "id": 7, "slug": "istanbul", "title": "Istanbul", "era": { "from": 1453, "to": 1700, "approx": true }, "labels": [], "stops": [] },
+  { "id": 8, "slug": "isfahan-agra", "title": "Isfahan dan Agra", "era": { "from": 1500, "to": 1700, "approx": true }, "labels": [], "stops": [] },
+  { "id": 9, "slug": "nusantara", "title": "Nusantara", "era": { "from": 1250, "to": 1900, "approx": true }, "labels": ["rekonstruksi interpretatif"], "stops": [] },
+  { "id": 10, "slug": "pembaharuan", "title": "Pembaharuan dan Kemerdekaan", "era": { "from": 1800, "to": 1999, "approx": true }, "labels": [], "stops": [] },
+  { "id": 11, "slug": "dunia-kini", "title": "Dunia Hari Ini", "era": { "from": 2000, "to": 2026, "approx": false }, "labels": [], "stops": [] }
+]

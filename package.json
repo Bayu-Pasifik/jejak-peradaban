@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "npm run check:content && tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit",
-    "e2e": "node tools/e2e/smoke.mjs"
+    "e2e": "node tools/e2e/smoke.mjs",
+    "check:content": "node tools/check-content.mjs"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.0",
