@@ -17,6 +17,7 @@ check(s.mode === 'journey' && s.dialog === 'none' && s.muted === true && s.audio
 await page.getByRole('button', { name: 'Kualitas', exact: true }).click()
 check((await page.evaluate(() => window.__jp.state.dialog)) === 'settings', 'dialog = settings saat Kualitas dibuka')
 await page.keyboard.press('Escape')
+await page.waitForFunction(() => window.__jp.state.dialog === 'none', null, { timeout: 3000 }).catch(() => {})
 check((await page.evaluate(() => window.__jp.state.dialog)) === 'none', 'Escape mengembalikan dialog = none')
 await page.emulateMedia({ reducedMotion: 'reduce' })
 await page.waitForTimeout(300)

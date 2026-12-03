@@ -21,7 +21,8 @@
     "e2e:rail": "node tools/e2e/rail.mjs",
     "refs": "node tools/build-refs.mjs",
     "e2e:route": "node tools/e2e/route.mjs",
-    "e2e:store": "node tools/e2e/store.mjs"
+    "e2e:store": "node tools/e2e/store.mjs",
+    "e2e:all": "node tools/e2e/all.mjs"
   },
   "dependencies": {
     "@fontsource/amiri-quran": "^5.3.0",
