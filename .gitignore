@@ -1,0 +1,6 @@
+node_modules/
+dist/
+blender/export/
+blender/src/*.blend1
+comfy/out/
+*.tsbuildinfo

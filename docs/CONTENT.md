@@ -1,0 +1,178 @@
+# Jejak Peradaban — Content
+
+Naskah, garis waktu, aturan adab, dan standar akurasi. Semua isi di sini berstatus **draf yang harus diverifikasi** terhadap rujukan sebelum rilis (lihat §8 dan `credits.md`). Tanggal dan angka bertanda "±" atau "sekitar" memang diperselisihkan atau tidak pasti dan harus ditulis demikian di antarmuka.
+
+## 1. Nada dan sudut pandang
+
+- Narasi sejarah-budaya dan sains, bukan dakwah dan bukan polemik mazhab.
+- Hangat, jernih, tenang. Kalimat pendek. Hindari superlatif kosong ("terbesar sepanjang masa") tanpa sumber.
+- Seimbang: akui capaian dan juga konflik, kejatuhan, dan keterbatasan. Hindari romantisasi "zaman keemasan" tanpa konteks, dan hindari reduksi sebagai "hanya penerus Yunani". Ilmuwan Muslim menerjemahkan, mengkritik, dan menciptakan.
+- Inklusif: peradaban Islam melibatkan Muslim dan non-Muslim (Kristen, Yahudi, Sabian) sebagai penerjemah, dokter, dan pegawai; sebutkan secara akurat ketika relevan.
+- Gunakan "diperkirakan" dan "menurut" untuk hal yang diperdebatkan.
+- Tiap panel maksimal 60 kata isi, satu fakta kunci, satu rujukan.
+
+## 2. Aturan adab dan sensitivitas (wajib)
+
+1. **Tidak ada gambar sosok Nabi Muhammad ﷺ**, para nabi, malaikat, para sahabat, dan keluarga Nabi. Termasuk sebagai siluet, bayangan, wajah tertutup, atau cahaya berbentuk manusia. Dunia 0 menampilkan lingkungan dan benda saja.
+2. Disebut-sebut nama mulia dengan ucapan penghormatan yang sesuai pada teks (misal ﷺ setelah nama Nabi Muhammad), konsisten.
+3. **Teks Al-Qur'an**: hanya dari Tanzil.net atau Quran.com (teks Uthmani), dengan rujukan surah dan ayat; tidak dipotong sehingga mengubah makna; tidak dijadikan hiasan acak. Dirender dengan font Amiri Quran. Tidak boleh dihasilkan atau diubah oleh AI. Tidak dipasang di lantai atau tempat yang tidak pantas dalam adegan.
+4. **Tidak memutar lantunan Al-Qur'an atau azan sebagai musik latar atau efek**. Bila ditampilkan untuk konten edukasi, harus lewat kontrol pengguna, rekaman bersumber jelas, dan tinjauan.
+5. **Tidak ada alkohol, musik pop, atau gambar yang menyinggung** dalam adegan; kehidupan istana dan pasar digambarkan wajar tanpa sensasi.
+6. **Rekonstruksi diberi label**: setiap bangunan yang tidak lagi ada atau diubah (Kota Bundar Baghdad, Baitul Hikmah, Madinat al-Zahra, Masjid Nabawi awal, Ka'bah era awal) wajib berlabel "rekonstruksi interpretatif" dengan penjelasan dasar rekonstruksi.
+7. Ka'bah dan Masjidil Haram: digambarkan hormat, tanpa kerumunan ritual yang dibuat-buat, tanpa orang tawaf berwajah. Bila kerumunan ditampilkan sama sekali, sebagai titik jauh tak berwajah; dipertimbangkan ditiadakan.
+8. Tokoh sejarah (Al-Khwarizmi, Ibnu al-Haitham, Fatima al-Fihri, Ulugh Beg, Sinan, dan lain-lain) ditampilkan melalui karya, benda, dan tulisan, bukan potret rekaan. Bila potret historis ada dan berlisensi, dipakai sebagai gambar dokumen dengan atribusi.
+9. Tidak menyentuh isu politik kontemporer, sektarian, atau penafsiran teologis kontroversial.
+10. Peninjauan oleh orang yang berkompeten (sejarawan Islam dan ahli agama) sebelum rilis (T10.2 dan T10.3).
+
+## 3. Garis waktu inti (verifikasi sebelum rilis)
+
+| Tahun (M) | Peristiwa | Dunia | Catatan |
+|-----------|-----------|-------|---------|
+| 610 | Wahyu pertama di Gua Hira | 0 | Pendekatan; dinarasikan tanpa sosok |
+| 622 | Hijrah ke Madinah (awal kalender Hijriah, 1 H) | 0 | Kalender ditetapkan belakangan, masa Umar |
+| 632 | Wafat Nabi ﷺ | 0 | Narasi singkat dan hormat |
+| 661–750 | Kekhalifahan Umayyah, Damaskus | 1 | |
+| 691–692 | Dome of the Rock, Yerusalem | 1 | Dibangun masa Abdul Malik bin Marwan |
+| sekitar 706–715 | Masjid Umayyah Damaskus | 1 | Masa al-Walid I |
+| 750 | Abbasiyah berkuasa | 2 | |
+| 762 | Pendirian Baghdad oleh al-Mansur | 2 | Kota Bundar |
+| sekitar 813–833 | Masa al-Ma'mun, pusat penerjemahan dan Baitul Hikmah | 2 | Peran dan bentuk Baitul Hikmah diperdebatkan; tulis hati-hati |
+| sekitar 820–an | Al-Khwarizmi, al-Kitab al-Mukhtasar fi Hisab al-Jabr wa'l-Muqabala | 2 | Dasar kata "aljabar"; algoritma dari namanya |
+| 756 | Abdurrahman I mendirikan emirat di Cordoba | 3 | |
+| 785/786 | Mulai pembangunan Mezquita Cordoba | 3 | |
+| 857–859 | Masjid al-Qarawiyyin, Fez; tradisi (Rawd al-Qirtas) menyebut Fatima al-Fihri sebagai pendiri | 4 | Peran Fatima dan "universitas" pada masa itu diperdebatkan; UNESCO dan Guinness menyebutnya institusi pendidikan tertinggi tertua yang beroperasi terus |
+| 936 | Mulai Madinat al-Zahra | 3 | |
+| sekitar 936–1013 | Az-Zahrawi, at-Tasrif, ensiklopedi bedah | 3 | Tahun lahir dan wafat perkiraan |
+| 970–972 | Masjid Al-Azhar, Kairo (Fatimiyah) | 4 | Menjadi lembaga pendidikan kemudian |
+| sekitar 1011–1021 | Ibnu al-Haitham, Kitab al-Manazir (Optik) | 4 | Disusun di Kairo; tahun perkiraan |
+| 1025 | Ibnu Sina, al-Qanun fi at-Tibb | 4 atau 2 | Penyebutan perkiraan |
+| 1206 | Al-Jazari, Kitab fi Ma'rifat al-Hiyal al-Handasiyya (mesin cerdik) | 4 | |
+| 1258 | Mongol menjarah Baghdad | 2 | Tidak disensor, ditulis berimbang |
+| abad ke-13–14 | Pembangunan utama Alhambra, Granada (Nasriyah) | 3 | |
+| 1492 | Jatuhnya Granada | 3 | Penutup dunia 3, ditulis hormat |
+| 1417–1420 | Madrasah Ulugh Beg, Registan, Samarkand | 5 | |
+| 1420–1429 | Observatorium Ulugh Beg (awal 1420 atau 1424–1429, selesai sekitar 1428; diperdebatkan); Zij-i Sultani terbit 1437 (994 bintang) | 5 | Tahun pembangunan berbeda antar sumber |
+| 1453 | Konstantinopel jatuh, Hagia Sophia menjadi masjid | 6 | Tulis konteks netral |
+| 1550–1557 | Masjid Sulaymaniyah, arsitek Mimar Sinan | 6 | |
+| abad ke-13 | Kerajaan Samudra Pasai | 7 | Bukti awal Islam di Nusantara; tahun diperdebatkan |
+| akhir abad 15 | Kesultanan Demak (pendirian sekitar 1481 menurut kronogram), Masjid Agung Demak (mulai sekitar 1466, selesai sekitar 1479; keduanya tradisi) | 7 | Pembangun: Wali Songo dan Raden Patah; Sunan Kalijaga paling sering disebut |
+| 1607–1636 | Iskandar Muda, Aceh; Masjid Raya Baiturrahman awal (1612) | 7 | Bangunan sekarang dibangun Belanda mulai 1879; bangunan abad ke-17 hanya bisa direkonstruksi dan harus berlabel |
+
+## 4. Naskah per dunia (draf)
+
+Format: label era, judul, isi (≤ 60 kata), fakta kunci, rujukan (kode di `credits.md` §5).
+
+### Dunia 0 — Makkah dan Madinah, abad ke-7
+- **Pembuka.** "Di lembah berbatu ini, jalur kafilah menghubungkan Yaman dan Syam. Kota kecil menjadi titik pertemuan pedagang, penyair, dan gagasan." Fakta: Makkah berada di jalur dagang antara Yaman dan Syam. Rujukan: [R1], [R2].
+- **Perhentian 1: Wahyu.** "Pada awal abad ke-7, wahyu pertama turun: Iqra, bacalah." Teks Arab Al-Alaq (96):1 dari Tanzil, berlabel surah dan ayat. Fakta: kata pertama wahyu adalah perintah membaca. Rujukan: [Q1].
+- **Perhentian 2: Hijrah, 622.** "Perjalanan ke Yatsrib mengubah kota itu menjadi Madinah. Tahun hijrah menjadi awal kalender Hijriah." Fakta: kalender Hijriah ditetapkan pada masa Khalifah Umar. Rujukan: [R2].
+- **Perhentian 3: Masjid pertama.** "Masjid awal di Madinah berdinding tanah liat dan beratap pelepah, tempat ibadah, musyawarah, dan belajar." Label interpretatif. Rujukan: [R2], [R3].
+- **Momen emas.** Kamera naik ke langit berbintang; fajar menyala. Teks kecil: "Ilmu falak berkembang dari kebutuhan menentukan waktu dan arah."
+
+### Dunia 1 — Damaskus dan Yerusalem, abad ke-7–8
+- **Pembuka.** "Ibu kota berpindah ke Damaskus. Bahasa Arab menjadi bahasa administrasi, koin disatukan, arsitektur menemukan bahasa sendiri." Rujukan: [R4].
+- **Perhentian 1: Dome of the Rock (691–692).** "Salah satu bangunan monumental Islam paling awal yang masih berdiri." Fakta: kubah emas dan mosaik; prasasti di bagian dalam. Teks prasasti hanya dirender bila diverifikasi dari sumber. Rujukan: [R5].
+- **Perhentian 2: Masjid Umayyah (sekitar 706–715).** "Mosaik kaca emas yang menggambarkan taman dan kota tanpa sosok manusia." Rujukan: [R5].
+- **Perhentian 3: Koin dan bahasa.** "Dinar emas bertuliskan Arab menggantikan koin bergambar." Rujukan: [R4].
+- **Momen emas.** Dekat ke mosaik kaca; cahaya bergeser sepanjang dinding.
+
+### Dunia 2 — Baghdad, abad ke-8–13
+- **Pembuka.** "Dibangun 762 sebagai ibu kota baru, kota bundar di tepi Tigris menjadi pusat perdagangan dan pengetahuan." Rujukan: [R6].
+- **Perhentian 1: Penerjemahan.** "Naskah Yunani, Persia, dan India diterjemahkan, dikritik, dan dikembangkan. Penerjemah termasuk Muslim, Kristen, dan lainnya." Fakta: peran Baitul Hikmah diperdebatkan sejarawan; kegiatan penerjemahan besar nyata. Rujukan: [R6], [R7].
+- **Perhentian 2: Al-Khwarizmi.** "Dari kitabnya lahir istilah *aljabar*; dari namanya, *algoritma*." Fakta: karya dasar tentang penyelesaian persamaan. Rujukan: [R8].
+- **Perhentian 3: Langit dan astrolab.** "Astrolab menentukan waktu, arah kiblat, dan posisi bintang." Interlude: astrolab 3D. Rujukan: [R9].
+- **Momen emas.** Lampu minyak menyala satu per satu menyusuri sungai.
+- **Catatan keseimbangan.** Kejatuhan 1258 disebut singkat dan netral di penutup dunia.
+
+### Dunia 3 — Cordoba dan Granada, abad ke-8–15
+- **Pembuka.** "Di ujung barat dunia Islam, Cordoba menjadi salah satu kota terbesar Eropa dengan perpustakaan, taman, dan jalan berpenerangan." Hati-hati: angka "perpustakaan 400 ribu jilid" tidak dapat dibuktikan dan sebagian sejarawan meragukannya; jangan dipakai sebagai fakta. Klaim "jalan berpenerangan" belum diverifikasi. Rujukan: [R10].
+- **Perhentian 1: Mezquita.** "Pilar dan lengkung ganda merah-putih; dibangun dan diperluas selama lebih dari dua abad." Rujukan: [R11].
+- **Perhentian 2: Az-Zahrawi.** "Ensiklopedi at-Tasrif memuat ratusan alat bedah dengan gambar." Interlude: set alat. Rujukan: [R12].
+- **Perhentian 3: Taman dan air.** "Irigasi dan taman membawa tanaman baru ke Eropa." Fakta spesifik hanya bila diverifikasi (jeruk, padi, dll). Rujukan: [R13].
+- **Perhentian 4: Alhambra.** "Pelataran Singa, muqarnas, dan air yang mengalir." Rujukan: [R14].
+- **Momen emas.** Bayangan lengkung bergerak sepanjang lantai.
+- **Penutup.** "1492: Granada jatuh." Ditulis netral.
+
+### Dunia 4 — Kairo dan Fez, abad ke-9–13
+- **Pembuka.** "Dua kota, dua lembaga ilmu: al-Qarawiyyin (859) dan al-Azhar (970–972)." Rujukan: [R15].
+- **Perhentian 1: Fatima al-Fihri.** "Seorang perempuan mendirikan masjid dan madrasah yang menjadi universitas." Rujukan: [R15]. (Catatan terverifikasi: Wikipedia, UNESCO, dan Guinness menyebutnya institusi pendidikan tinggi tertua yang beroperasi terus, tetapi kisah bahwa Fatima al-Fihri mendirikan universitasnya bersifat tradisi dan diragukan sejarawan. Tulis: "Menurut tradisi, didirikan sebagai masjid oleh Fatima al-Fihri".)
+- **Perhentian 2: Ibnu al-Haitham.** "Melalui eksperimen dengan ruang gelap, ia menunjukkan bahwa kita melihat karena cahaya memantul ke mata." Interlude: kamera obscura. Rujukan: [R16].
+- **Perhentian 3: Al-Jazari.** "Insinyur mesin air dan jam; automata." Interlude: jam gajah (model interpretatif dari gambar naskah). Rujukan: [R17].
+- **Momen emas.** Partikel debu dalam berkas cahaya di halaman madrasah.
+
+### Dunia 5 — Samarkand, abad ke-14–15
+- **Pembuka.** "Persimpangan Jalur Sutra; di bawah Timur dan keturunannya, kota dipenuhi ubin biru." Rujukan: [R18].
+- **Perhentian 1: Registan.** "Madrasah Ulugh Beg selesai sekitar 1420." Rujukan: [R18].
+- **Perhentian 2: Ulugh Beg dan bintang.** "Sebuah observatorium dengan sextant raksasa menghasilkan katalog bintang yang akurat untuk zamannya." Rujukan: [R19].
+- **Perhentian 3: Ubin turkuaz.** "Glasir, teknik pembakaran, dan pola geometris." Interlude: rosette berpola. Rujukan: [R18].
+- **Momen emas.** Langit jam biru; pola ubin membesar menjadi portal.
+
+### Dunia 6 — Istanbul, abad ke-15–17
+- **Pembuka.** "1453: kota yang lama menjadi pusat Bizantium menjadi ibu kota Utsmani." Netral dan faktual. Rujukan: [R20].
+- **Perhentian 1: Hagia Sophia.** "Dibangun pada abad ke-6, menjadi masjid pada 1453; kubahnya memengaruhi arsitektur masjid Utsmani." Rujukan: [R20], [R21].
+- **Perhentian 2: Sinan.** "Arsitek Mimar Sinan merancang Sulaymaniyah (1550–1557) dengan kubah besar dan empat menara." Rujukan: [R21].
+- **Perhentian 3: Kaligrafi dan peta.** "Kaligrafi Utsmani dan peta Piri Reis (1513)." Rujukan: [R22].
+- **Momen emas.** Cahaya pagi dari ratusan jendela kecil di kubah.
+
+### Dunia 7 — Nusantara, abad ke-13–17
+- **Pembuka.** "Islam tiba lewat jalur dagang laut dan berakar bersama budaya setempat." Rujukan: [R23].
+- **Perhentian 1: Samudra Pasai.** "Salah satu kesultanan Islam awal di Asia Tenggara; makam dan nisan menjadi bukti tertulis." Rujukan: [R23].
+- **Perhentian 2: Masjid Agung Demak.** "Atap tumpang bersusun tiga dan tiang soko guru; perpaduan tradisi lokal dan Islam." Rujukan: [R24].
+- **Perhentian 3: Naskah.** "Aksara Jawi dan pegon menuliskan bahasa Melayu dan Jawa." Interlude: naskah (tekstur). Rujukan: [R25].
+- **Penutup.** "Warisan untuk hari ini: ilmu, seni, dan jalur perdagangan yang menghubungkan manusia."
+
+## 5. Format `data/worlds.json`
+
+```json
+{
+  "id": 2,
+  "slug": "baghdad",
+  "title": "Baghdad",
+  "era": { "from": 762, "to": 1258, "approx": false },
+  "stops": [
+    {
+      "id": "translation",
+      "label": "Abad ke-9 M · 3 H",
+      "heading": "Rumah penerjemahan",
+      "body": "…",
+      "fact": "…",
+      "refs": ["R6", "R7"],
+      "camera": { "pos": [0, 12, 40], "target": [0, 8, 0], "fov": 35 },
+      "interlude": "astrolabe"
+    }
+  ],
+  "labels": ["rekonstruksi interpretatif"]
+}
+```
+
+Aturan skema: `refs` wajib tidak kosong; `approx: true` menampilkan "sekitar"; `labels` ditampilkan di panel.
+
+## 6. Konversi tanggal
+
+Masehi ke Hijriah dengan rumus pendekatan `H ≈ (M − 622) × 33 / 32` (hanya untuk label umum). Untuk tanggal spesifik, gunakan nilai terbit dari sumber dan jangan hitung otomatis. Tampilkan format: "762 M · ±145 H" bila hanya pendekatan.
+
+## 7. Glosarium (untuk panel dan tooltip)
+
+| Istilah | Penjelasan singkat |
+|---------|--------------------|
+| Mihrab | Ceruk pada dinding yang menunjukkan arah kiblat |
+| Muqarnas | Hiasan tiga dimensi bersusun seperti sarang lebah pada kubah dan lengkung |
+| Zellij | Mozaik ubin geometris dari Maroko |
+| Astrolab | Instrumen astronomi untuk waktu, arah, dan posisi benda langit |
+| Arabesque | Pola sulur berulang |
+| Kulliye | Kompleks masjid yang mencakup madrasah, rumah sakit, dan dapur umum |
+| Soko guru | Empat tiang utama penyangga atap masjid Jawa |
+| Pegon | Aksara Arab untuk menulis bahasa Jawa dan lainnya |
+
+## 8. Proses verifikasi dan reviu
+
+1. Tiap klaim memiliki satu atau lebih rujukan di `credits.md` §5 dengan kode R/Q.
+2. Tabel pemeriksaan fakta (`credits.md` §6) mencatat: klaim, rujukan, status (belum, terverifikasi, diperdebatkan), catatan.
+3. Sumber prioritas: ensiklopedia akademik (Encyclopaedia of Islam, Oxford Islamic Studies, Britannica untuk gambaran umum), buku sejarawan (Hugh Kennedy, Jonathan Bloom dan Sheila Blair, Robert Hillenbrand, Jim al-Khalili, George Saliba, Dimitri Gutas, Azyumardi Azra, M.C. Ricklefs), dokumen UNESCO untuk situs, situs resmi lembaga. Wikipedia dipakai sebagai pintu masuk, bukan satu-satunya sumber.
+4. Reviu oleh ahli (T10.2) dengan kuesioner: akurasi, nada, adab, keseimbangan, kelengkapan, kata sensitif.
+5. Hanya klaim berstatus "terverifikasi" atau "diperdebatkan" (dengan kata hati-hati) yang lolos.
+
+## 9. Penutup dan pesan akhir (draf)
+
+"Peradaban tidak dibangun oleh satu kota, satu zaman, atau satu orang. Ia tumbuh dari rasa ingin tahu, perdagangan, dan keyakinan bahwa ilmu adalah ibadah. Terima kasih telah menelusuri jejaknya."
+Tombol: "Mulai lagi", "Rujukan", "Kredit".

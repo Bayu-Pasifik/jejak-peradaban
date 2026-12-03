@@ -1,0 +1,209 @@
+# Jejak Peradaban — Tasks
+
+Legenda: `[ ]` belum, `[~]` berjalan, `[x]` selesai, `[-]` ditunda/dibatalkan. Estimasi dalam jam kerja efektif.
+Item **(blokir)** menunggu keputusan di `PRD.md` §11. Item **(reviu)** memerlukan tinjauan konten oleh orang berkompeten (`CONTENT.md` §8).
+
+Urutan prioritas dunia untuk MVP (K2): 2 Baghdad, 3 Cordoba, 6 Istanbul, 0 Makkah-Madinah, 7 Nusantara; lalu 1, 4, 5.
+
+## Fase 0 — Persiapan
+
+- [x] T0.1 Putuskan nama final, cakupan MVP, audio, penanggalan, hosting aset (PRD §11; lihat DECISIONS D-03) — 1 jam **(blokir)**
+- [ ] T0.2 Verifikasi Blender MCP (versi, addon, `get_addon_status`) dan uji `execute_blender_code` sederhana — 0,5 jam
+- [ ] T0.3 Verifikasi ComfyUI hidup; salin `comfy/run.mjs` dan workflow txt2img dari Cosmic Zoom; tambah workflow tileable (seamless) — 2 jam
+- [ ] T0.4 Scaffold Vite + React + TS + R3F + drei + postprocessing + zustand + Lenis; salin `ScrollLayer`, loader, tier kualitas, e2e dasar dari Cosmic Zoom — 3 jam
+- [ ] T0.5 Init git, `.gitignore` (`blender/export/`, `blender/src/*.blend1`, `comfy/out/`), repo GitHub, workflow GitHub Pages, cek batas ukuran repo — 1 jam
+- [ ] T0.6 Siapkan `credits.md`, `prompts.md`, dan skema `data/worlds.json` (tahun, teks, rujukan, kamera) — 1 jam
+- [ ] T0.7 Siapkan struktur i18n sederhana (kunci teks, bahasa Indonesia) — 1 jam
+- [ ] T0.8 Kumpulkan rujukan visual dan sejarah ke `docs/references.md` (tautan, bukan salinan) — 3 jam
+
+## Fase 1 — Prototipe teknis (M0)
+
+- [ ] T1.1 `WorldController`: scroll → `worldIndex` + `t` (0..1), jalur kamera spline per dunia — 4 jam
+- [ ] T1.2 Streaming: dunia aktif ± 1 dimuat, lainnya dilepas (`dispose` geometri, material, tekstur); uji kebocoran memori — 4 jam
+- [ ] T1.3 Pemuat GLB dengan meshopt, Draco, dan KTX2; pemeriksaan kompresi — 3 jam
+- [ ] T1.4 Sistem LOD: komponen `LodModel` dengan ambang jarak per tier; histeresis agar tidak berkedip — 4 jam
+- [ ] T1.5 Uji beban: satu landmark uji 1,5 juta segitiga pada tiga tier, catat fps — 3 jam
+- [ ] T1.6 Portal shader dasar (pudar, noise) dan sambungan dua adegan placeholder — 4 jam
+- [ ] T1.7 Magnet perhentian + panel naratif placeholder — 3 jam
+- [ ] T1.8 Tier kualitas otomatis (PerformanceMonitor + deteksi GPU) dan panel pengaturan — 3 jam
+
+**Selesai bila:** dua dunia placeholder dapat dilalui maju-mundur tanpa lompatan, dunia lama dilepas dari memori, fps terukur di tiga tier.
+
+## Fase 2 — Kerangka delapan dunia (M1)
+
+- [ ] T2.1 Placeholder delapan dunia (blok kasar + HDRI + warna) dengan jalur kamera masing-masing — 6 jam
+- [ ] T2.2 Delapan portal dengan motif tema (DESIGN §5) versi awal — 8 jam
+- [ ] T2.3 Rel garis waktu (Masehi dan Hijriah), lompat dunia, tombol angka — 4 jam
+- [ ] T2.4 Panel naratif final dengan data dari `worlds.json`; tombol "Rujukan" — 4 jam
+- [ ] T2.5 Pembuka dan penutup, rute `#/dunia/N` — 3 jam
+- [ ] T2.6 Zustand store: dunia aktif, progres, mode, audio, tier, reduced-motion — 2 jam
+- [ ] T2.7 Uji Playwright: pemetaan scroll → dunia, tanpa galat konsol, deep link — 3 jam
+
+**Selesai bila:** delapan placeholder dapat dilalui dari awal sampai akhir dan sebaliknya, panel dan rel berfungsi.
+
+## Fase 3 — Dunia 2: Baghdad (hero pertama)
+
+- [ ] T3.1 Riset denah Kota Bundar al-Mansur, Baitul Hikmah, tata kota; rujukan di `CONTENT.md` — 4 jam **(reviu)**
+- [ ] T3.2 Blender: blok massa kota bundar (empat gerbang, dinding ganda, istana kubah hijau) — 8 jam
+- [ ] T3.3 Blender: modul bangunan (rumah bata, atap datar, jendela mashrabiya) dengan Geometry Nodes, penyebaran di kota — 10 jam
+- [ ] T3.4 Blender: bangunan hero (observatorium atau kompleks Baitul Hikmah interpretasi) high-poly + sculpt detail — 16 jam
+- [ ] T3.5 Blender: sungai Tigris, perahu, jembatan kapal, dermaga — 6 jam
+- [ ] T3.6 Bake normal/AO/curvature, UV, atlas, LOD0–LOD3 — 8 jam
+- [ ] T3.7 Tekstur ComfyUI: bata, plester, kayu, kain, perkamen; seamless; pasca-edit — 6 jam
+- [ ] T3.8 Cahaya senja, lampu minyak (emisif), kabut sungai, partikel asap — 5 jam
+- [ ] T3.9 Interlude: astrolab Baghdad, model kerja (dapat diputar, anotasi) — 8 jam
+- [ ] T3.10 Naskah dunia 2: pengantar, 3 perhentian, momen emas (Al-Khwarizmi, penerjemahan, Banu Musa) — 4 jam **(reviu)**
+- [ ] T3.11 Integrasi dan uji performa tier Low sampai Ultra — 6 jam
+
+**Selesai bila:** dunia 2 memenuhi anggaran segitiga dan memori, tampilan dekat tajam, naskah lolos reviu.
+
+## Fase 4 — Dunia 3: Cordoba dan Granada
+
+- [ ] T4.1 Riset Mezquita (fase Abdurrahman I, II, al-Hakam II, al-Mansur), Madinat al-Zahra, Alhambra — 5 jam **(reviu)**
+- [ ] T4.2 Blender: pilar dan lengkung ganda merah-putih modular, instansi ratusan; variasi usang — 10 jam
+- [ ] T4.3 Blender: mihrab dan kubah mihrab (relief stuko, mosaik emas Bizantium) high-poly — 14 jam
+- [ ] T4.4 Blender: Pelataran Singa Alhambra (muqarnas, 12 singa, pancuran) — 16 jam
+- [ ] T4.5 Blender: taman, kolam, pohon jeruk, irigasi (noria) — 6 jam
+- [ ] T4.6 Bake, LOD, KTX2 untuk dunia 3 — 8 jam
+- [ ] T4.7 ComfyUI: tekstur stuko, batu bergaris, ubin, tembaga; pola arabesque tileable — 6 jam
+- [ ] T4.8 Cahaya sore, bayangan lengkung, pantulan air, debu di berkas cahaya — 5 jam
+- [ ] T4.9 Interlude: set alat bedah az-Zahrawi; penerbangan Ibnu Firnas hanya sebagai "kisah tradisi" berlabel atau ditiadakan (VERIFICATION V-42) — 8 jam
+- [ ] T4.10 Naskah dunia 3 (Ibnu Rusyd, az-Zahrawi, taman, toleransi dan polemik sejarah secara berimbang) — 4 jam **(reviu)**
+- [ ] T4.11 Integrasi dan uji performa — 6 jam
+
+## Fase 5 — Dunia 6: Istanbul
+
+- [ ] T5.1 Riset Hagia Sophia, Sulaymaniyah, kronologi 1453 dan 1550–1557, Sinan — 4 jam **(reviu)**
+- [ ] T5.2 Blender: Hagia Sophia (kubah utama, semi-kubah, menara) high-poly, interior dengan pantulan cahaya — 18 jam
+- [ ] T5.3 Blender: Sulaymaniyah (halaman, kompleks kulliye, menara empat) — 14 jam
+- [ ] T5.4 Blender: lanskap Tanduk Emas dan Bosphorus, rumah kayu, kapal — 8 jam
+- [ ] T5.5 Bake, LOD, KTX2 — 8 jam
+- [ ] T5.6 ComfyUI: tekstur timah, marmer, ubin Iznik, kayu — 5 jam
+- [ ] T5.7 Cahaya kabut pagi dan senja ungu, camar — 5 jam
+- [ ] T5.8 Interlude: model astrolab dan peta Piri Reis (sebagai tekstur bidang) — 6 jam
+- [ ] T5.9 Naskah dunia 6 — 3 jam **(reviu)**
+- [ ] T5.10 Integrasi dan uji — 6 jam
+
+## Fase 6 — Dunia 0 dan 7
+
+- [ ] T6.1 Riset Makkah dan Madinah abad ke-7: lanskap, material bangunan, jalur kafilah; tanpa spekulasi berlebihan — 5 jam **(reviu)**
+- [ ] T6.2 Blender: lembah dan gunung (terrain dari data tinggi bebas lisensi atau prosedural), Ka'bah dan area tawaf periode awal berlabel interpretatif — 12 jam
+- [ ] T6.3 Blender: Masjid Nabawi awal (batang kurma, atap pelepah, tanah liat) — 6 jam
+- [ ] T6.4 Langit berbintang nyata (katalog bintang domain publik) dan fajar — 4 jam
+- [ ] T6.5 Naskah dunia 0, hanya narasi dan lingkungan, tanpa sosok — 3 jam **(reviu)**
+- [ ] T6.6 Riset Nusantara: Samudra Pasai, Demak, Aceh, naskah Jawi dan pegon; kapal jung dan pinisi — 5 jam **(reviu)**
+- [ ] T6.7 Blender: Masjid Agung Demak (atap tumpang tiga, soko guru), rincian ukiran jati — 14 jam
+- [ ] T6.8 Blender: pelabuhan, kapal dagang, rumah panggung, hutan tropis (scatter) — 10 jam
+- [ ] T6.9 Bake, LOD, KTX2, tekstur ComfyUI (jati, sirap, kain batik tanpa motif sakral yang keliru) — 10 jam
+- [ ] T6.10 Naskah dunia 7 dan penutup "Warisan untuk hari ini" — 4 jam **(reviu)**
+- [ ] T6.11 Integrasi dan uji — 8 jam
+
+**Selesai bila (MVP, M3):** dunia 0, 2, 3, 6, 7 dapat dilalui sebagai satu perjalanan terkurasi lima dunia; rilis beta.
+
+## Fase 7 — Dunia 1, 4, 5
+
+- [ ] T7.1 Dunia 1: Dome of the Rock dan Masjid Umayyah Damaskus (mosaik emas, kubah) — 30 jam
+- [ ] T7.2 Dunia 4: Al-Azhar, al-Qarawiyyin (halaman dan perpustakaan), menara Mamluk, zellij — 34 jam
+- [ ] T7.3 Dunia 5: Registan, observatorium Ulugh Beg (sextant raksasa), Gur-e-Amir — 34 jam
+- [ ] T7.4 Interlude: kamera obscura Ibnu al-Haitham, jam gajah al-Jazari, kompas laut, naskah — 20 jam
+- [ ] T7.5 Naskah dunia 1, 4, 5 — 8 jam **(reviu)**
+- [ ] T7.6 Integrasi dan uji ketiga dunia — 12 jam
+
+## Fase 8 — Suara, interaksi, mode Jelajah
+
+- [ ] T8.1 Mixer audio: ambient per dunia, crossfade, kontrol bisu — 4 jam
+- [ ] T8.2 Sumber audio CC0 atau buatan sendiri; log di `credits.md` — 6 jam
+- [ ] T8.3 Mode Jelajah: orbit terbatas, hotspot, kartu detail — 8 jam
+- [ ] T8.4 Kartu tokoh dan karya (tanpa potret) — 4 jam
+- [ ] T8.5 Kartu bagikan dan tangkapan layar beratribusi — 3 jam
+- [ ] T8.6 Penyesuaian portal dan kamera (polesan) — 8 jam
+
+## Fase 9 — Aksesibilitas, performa, fallback
+
+- [ ] T9.1 Mode gerak berkurang, peringatan sensitivitas gerak — 3 jam
+- [ ] T9.2 Fallback statis (render Cycles per dunia sebagai gambar) dan error boundary — 5 jam
+- [ ] T9.3 Konten semantik tersembunyi, wilayah live, fokus papan ketik, lewati ke konten — 4 jam
+- [ ] T9.4 Audit kontras dan ukuran target — 2 jam
+- [ ] T9.5 Optimasi: audit bundel, lazy chunk per dunia, preload cerdas, kompresi Brotli — 6 jam
+- [ ] T9.6 Uji memori Safari iOS dan Android kelas menengah, sesuaikan tier Low — 6 jam
+- [ ] T9.7 Lighthouse desktop dan seluler, perbaikan — 4 jam
+
+## Fase 10 — Tinjauan konten dan rilis
+
+- [ ] T10.1 Lengkapi tabel pemeriksaan fakta di `credits.md` (tiap tahun, nama, klaim) — 6 jam
+- [ ] T10.2 Tinjauan oleh sejarawan atau ahli (K5); catat temuan dan perbaikan — 8 jam **(reviu)**
+- [ ] T10.3 Audit adab visual: tidak ada sosok terlarang, tidak ada Arab hasil AI, audio sesuai aturan — 2 jam **(reviu)**
+- [ ] T10.4 Uji e2e lengkap: delapan dunia, mode, deep link, fallback, dua peramban tambahan — 6 jam
+- [ ] T10.5 Uji situs hidup (live smoke test) di GitHub Pages — 2 jam
+- [ ] T10.6 README, kredit akhir, SEO, Open Graph, favicon — 3 jam
+- [ ] T10.7 Rilis 1.0 dan tag versi — 1 jam
+
+## Pelacakan
+
+| Fase | Estimasi jam | Milestone |
+|------|--------------|-----------|
+| 0 | 12,5 | — |
+| 1 | 28 | M0 |
+| 2 | 30 | M1 |
+| 3 | 81 | M2 (bagian) |
+| 4 | 88 | M2 |
+| 5 | 77 | M3 (bagian) |
+| 6 | 81 | M3 |
+| 7 | 138 | M4 |
+| 8 | 33 | M4 |
+| 9 | 30 | M5 |
+| 10 | 28 | M5 |
+| **Total** | **≈ 627** | |
+
+Catatan: estimasi pemodelan realistik berpoligon tinggi sengaja besar. Mengurangi risiko: gunakan modul Geometry Nodes yang dipakai ulang, aset CC0 untuk vegetasi dan prop, dan rilis MVP lima dunia dahulu.
+
+## Fase 11 — Penyesuaian scope v2 (lihat `SCOPE-V2.md`)
+
+- [ ] T11.1 Selaraskan PRD, DESIGN, CONTENT, ARCHITECTURE, ASSET-PIPELINE, `worlds.json` dengan 12 dunia dan penomoran v2 — 4 jam
+- [ ] T11.2 Perbarui rel garis waktu: 12 titik, tiga era (Awal, Klasik, Modern), tombol navigasi, mode ringkas — 4 jam
+- [ ] T11.3 Perbarui anggaran aset (Ultra ≤ 500 MB), putuskan CDN (K6) — 2 jam **(blokir)**
+- [ ] T11.4 Tambah rujukan R26–R34 dan baris pemeriksaan fakta baru di `credits.md` — 3 jam
+
+## Fase 12 — Dunia 0 dan perluasan dunia 1–2
+
+- [ ] T12.1 Riset Makkah abad ke-6: lanskap, pasar, jalur kafilah, Tahun Gajah (QS. Al-Fil) — 5 jam **(reviu)**
+- [ ] T12.2 Blender: lembah Makkah, Ka'bah era sebelum wahyu (interpretatif), pasar, kafilah (unta, kain, timbangan) tanpa sosok — 16 jam
+- [ ] T12.3 Blender: adegan siluet gajah jauh (Tahun Gajah) sebagai elemen lingkungan, bukan adegan perang — 6 jam
+- [ ] T12.4 Naskah dunia 0: pembuka, Tahun Gajah, yatim dan perniagaan, al-Amin dan Hajar Aswad — 3 jam **(reviu)**
+- [ ] T12.5 Perluas dunia 1: Piagam Madinah, Hudaibiyah, Fathu Makkah, Haji Wada, wafat; narasi tanpa adegan perang grafis — 4 jam **(reviu)**
+- [ ] T12.6 Perluas dunia 2: Khulafaur Rasyidin, pembukuan mushaf, jalur peta ekspansi, narasi netral — 5 jam **(reviu)**
+- [ ] T12.7 Integrasi dan uji performa dunia 0 — 6 jam
+
+## Fase 13 — Dunia 8, 10, 11
+
+- [ ] T13.1 Riset Isfahan dan Agra (Masjid Imam, Naqsh-e Jahan, Taj Mahal) — 4 jam **(reviu)**
+- [ ] T13.2 Blender: Naqsh-e Jahan dan Masjid Imam (ubin haft-rangi, kubah ganda) — 18 jam
+- [ ] T13.3 Blender: Taj Mahal, charbagh, kolam, pietra dura — 18 jam
+- [ ] T13.4 Interlude: miniatur dan kertas Persia dan Mughal sebagai tekstur bidang — 6 jam
+- [ ] T13.5 Naskah dunia 8 — 3 jam **(reviu)**
+- [ ] T13.6 Riset era modern: percetakan, sekolah, haji, kemerdekaan, Istiqlal — 6 jam **(reviu)**
+- [ ] T13.7 Blender dan arsip: mesin cetak, kapal uap, kereta, radio sebagai prop; Istiqlal dalam pembangunan (interpretatif dari arsip) — 16 jam
+- [ ] T13.8 Naskah dunia 10 netral — 4 jam **(reviu)**
+- [ ] T13.9 Riset dunia hari ini: dua Tanah Suci, masjid kontemporer, ilmuwan, data populasi (tahun jelas) — 5 jam **(reviu)**
+- [ ] T13.10 Blender dan foto bidang berlisensi: masjid kontemporer, kota; Masjidil Haram dan Masjid Nabawi hanya tampak luar dan ruang — 20 jam
+- [ ] T13.11 Naskah dunia 11 dan loop penutup ke dunia 0 — 4 jam **(reviu)**
+- [ ] T13.12 Integrasi, mode ringkas, uji performa — 10 jam
+- [ ] T13.13 Tinjauan konten tambahan (era modern dan Nabi ﷺ) oleh ahli — 6 jam **(reviu)**
+
+### Pelacakan tambahan
+
+| Fase | Jam | Milestone |
+|------|-----|-----------|
+| 11 | 13 | — |
+| 12 | 45 | Beta 2 |
+| 13 | 120 | 1.0 |
+| **Total tambahan** | **≈ 178** | Total keseluruhan ≈ 805 jam |
+
+## Tugas tambahan hasil verifikasi
+
+- [x] T0.9 Putuskan font Al-Qur'an: Amiri Quran (OFL 1.1); KFGQPC tidak dipakai (DECISIONS D-01) — selesai. Sisa: uji render teks Tanzil dengan Amiri Quran (T0.12)
+- [x] T0.10 Putuskan katalog bintang: Hipparcos ESA langsung, situs non-komersial (DECISIONS D-02) — selesai
+- [ ] T0.11 Unduh teks Al-Qur'an dari Tanzil, catat tanggal dan versi, tampilkan atribusi CC BY 3.0 — 1 jam
+- [ ] T0.12 Uji render teks Tanzil (Al-Alaq 96:1–5, Al-Fil 105:1–5) dengan Amiri Quran dan cadangan Scheherazade New; periksa harakat, tanda waqf, dan ligatur; bandingkan dengan Mushaf Madinah — 2 jam
+- [ ] T0.13 Siapkan skrip `tools/stars/build-sky.mjs`: unduh Hipparcos dari ESA (atau VizieR I/239), pilih bintang V ≤ 6,5, terapkan gerak diri dan presesi ke epos sekitar 600 M dan 2026, keluarkan `.bin` — 4 jam
+- [ ] T0.14 Tambahkan atribusi ESA dan CC BY 3.0 (Tanzil) di halaman kredit dan pernyataan "situs non-komersial" di footer — 0,5 jam
