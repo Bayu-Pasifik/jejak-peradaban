@@ -78,3 +78,8 @@ canvas { position: fixed !important; inset: 0; }
 .rail-hijri { color: var(--gold); }
 @media (max-width: 700px) { .rail { left: 10px; top: 60px; transform: none; } .rail-era { display: none; } }
 @media (prefers-reduced-motion: reduce) { .rail-dot, .rail-name { transition: none; } }
+.stop-foot { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin-top: 12px; }
+.stop-status { padding: 2px 10px; border: 1px solid var(--gold-dim); border-radius: 999px; font: 400 11px Inter, sans-serif; color: var(--gold-dim); }
+.stop-refs-btn { pointer-events: auto; padding: 5px 14px; border: 1px solid var(--gold); border-radius: 999px; background: transparent; color: var(--gold); font: 600 12px Inter, sans-serif; cursor: pointer; }
+.stop-refs-btn:hover, .stop-refs-btn:focus-visible { background: var(--gold); color: var(--ink); outline: none; }
+.refs-list { margin: 0 0 12px; padding-left: 18px; display: grid; gap: 6px; }

@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit",
     "e2e": "node tools/e2e/smoke.mjs",
-    "check:content": "node tools/check-content.mjs",
+    "check:content": "node tools/check-content.mjs && node tools/build-refs.mjs --check",
     "build:sky": "node tools/stars/build-sky.mjs",
     "assets:test": "node tools/assets/make-test-glb.mjs",
     "assets:optimize": "node tools/assets/optimize-glb.mjs",
@@ -18,7 +18,8 @@
     "e2e:portal": "node tools/e2e/portal.mjs",
     "e2e:stops": "node tools/e2e/stops.mjs",
     "e2e:tier": "node tools/e2e/tier.mjs",
-    "e2e:rail": "node tools/e2e/rail.mjs"
+    "e2e:rail": "node tools/e2e/rail.mjs",
+    "refs": "node tools/build-refs.mjs"
   },
   "dependencies": {
     "@fontsource/amiri-quran": "^5.3.0",

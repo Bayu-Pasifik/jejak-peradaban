@@ -34,7 +34,7 @@ Urutan prioritas dunia untuk MVP (K2): 2 Baghdad, 3 Cordoba, 6 Istanbul, 0 Makka
 - [x] T2.1 Placeholder 12 dunia (SCOPE-V2): blok kasar per dunia (`world/layouts.ts`, tanpa sosok), cahaya matahari/kabut/langit per dunia yang berubah halus, peta lingkungan prosedural (tanpa HDRI unduhan, tanpa CDN), jalur kamera khas tiap dunia dengan pose gerbang bersama; lembar kontak `tools/e2e/worlds-sheet.mjs` diperiksa — 6 jam
 - [x] T2.2 Portal bermotif: 11 motif shader menurut dunia tujuan (fajar berbintang, debu, kabut senja, lengkung merah-putih, riak, ubin turkuaz, kabut selat, mozaik, ombak, butiran sepia, kisi digital), tanpa teks/kaligrafi/sosok; pemetaan baru di DESIGN §5; lembar kontak `tools/e2e/portals-sheet.mjs` diperiksa; versi awal — 8 jam
 - [x] T2.3 Rel garis waktu (`TimelineRail`): 12 tombol dunia dengan label aksesibel, era Masehi + perkiraan Hijriah (`lib/hijri.ts`, diuji pada 632/750/1258/1453/1492 M), lompat dengan klik dan pintasan 1–9, 0, -, =, [ ], PageUp/Down, Home, End (ditahan saat dialog terbuka); `npm run e2e:rail` lulus — 4 jam
-- [ ] T2.4 Panel naratif final dengan data dari `worlds.json`; tombol "Rujukan" — 4 jam
+- [x] T2.4 Panel naratif final (label era, judul, isi, fakta kunci, status tinjauan) dari worlds.json; tombol "Rujukan" membuka dialog daftar rujukan (`src/data/refs.json` dibangun dari credits.md §5 oleh `npm run refs`, sinkronisasi diperiksa saat build); panel nonaktif `inert`; `npm run e2e:stops` lulus — 4 jam
 - [ ] T2.5 Pembuka dan penutup, rute `#/dunia/N` — 3 jam
 - [ ] T2.6 Zustand store: dunia aktif, progres, mode, audio, tier, reduced-motion — 2 jam
 - [ ] T2.7 Uji Playwright: pemetaan scroll → dunia, tanpa galat konsol, deep link — 3 jam

@@ -33,12 +33,24 @@ check(Math.abs(tOf(s.p) - 0.5) < 0.004, `magnet menarik 0,55 -> 0,5 (dapat ${tOf
 check(s.panel === 'true' && s.heading === 'Tahun Gajah', `panel tampil di perhentian: "${s.heading}"`)
 if (shots) await page.screenshot({ path: '.scratch/t17-stop.png' })
 
+// 1b. tombol Rujukan, status, dan dialog
+const refs = await page.evaluate(() => ({ status: document.querySelector('.stop-status')?.textContent, btn: !!document.querySelector('.stop-refs-btn'), inert: document.querySelector('.stop-panel').inert }))
+check(refs.btn && !refs.inert && /Draf/.test(refs.status ?? ''), `tombol Rujukan aktif, status: "${refs.status}"`)
+await page.getByRole('button', { name: 'Rujukan', exact: true }).click()
+await page.waitForSelector('dialog[open] .refs-list')
+const list = await page.evaluate(() => [...document.querySelectorAll('.refs-list li')].map((li) => li.textContent))
+check(list.length === 2 && list[0].startsWith('R2') && list[1].startsWith('Q2') && list.every((x) => x.length > 8), `dialog memuat R2 dan Q2: ${JSON.stringify(list).slice(0, 140)}`)
+if (shots) await page.screenshot({ path: '.scratch/t24-refs.png' })
+await page.keyboard.press('Escape')
+check(!(await page.evaluate(() => document.querySelector('dialog[open]'))), 'Escape menutup dialog rujukan')
+
 // 2. jauh dari perhentian (t=0,35, jarak 0,15 > 0,07): tidak ditarik
 await scrollToT(0, 0.35)
 await page.waitForTimeout(1500)
 s = await state()
 check(Math.abs(tOf(s.p) - 0.35) < 0.004, `tidak ditarik di luar radius (t=${tOf(s.p).toFixed(4)})`)
 check(s.panel === 'false', 'panel tersembunyi di luar jendela panel')
+check(await page.evaluate(() => document.querySelector('.stop-panel').inert), 'panel nonaktif tidak dapat difokus (inert)')
 
 // 3. perhentian pertama dan ketiga
 for (const [t0, name] of [[0.17, 'Lembah di jalur dagang'], [0.84, 'Al-Amin']]) {

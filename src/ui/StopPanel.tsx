@@ -1,22 +1,56 @@
+import { useEffect, useRef, useState } from 'react'
 import { WORLDS } from '../lib/worlds'
 import { useJejak } from '../store/useJejak'
 import { activeStopKey } from '../world/stops'
+import refsData from '../data/refs.json'
+import { t, type MessageKey } from '../i18n'
 
-/** Panel naratif perhentian. Placeholder T1.7; panel final dengan tombol Rujukan di T2.4. */
+const REFS = new Map((refsData as { code: string; text: string }[]).map((r) => [r.code, r.text]))
+
+/** Panel naratif perhentian: label era, judul, isi, fakta kunci, status tinjauan, dan tombol Rujukan. */
 export function StopPanel() {
   const key = useJejak((s) => activeStopKey(s.progress))
   const [w, i] = key ? key.split(':').map(Number) : [-1, -1]
   const stop = key ? WORLDS[w].data.stops[i] : null
+  const [openKey, setOpenKey] = useState('')
+  const dlg = useRef<HTMLDialogElement>(null)
+
+  useEffect(() => {
+    const d = dlg.current
+    if (!d) return
+    if (openKey && !d.open) d.showModal()
+    if (!openKey && d.open) d.close()
+  }, [openKey])
+
+  const shown = openKey ? WORLDS[Number(openKey.split(':')[0])].data.stops[Number(openKey.split(':')[1])] : null
   return (
-    <aside className="stop-panel" data-active={stop ? 'true' : 'false'} aria-live="polite" aria-hidden={stop ? undefined : true}>
-      {stop && (
-        <>
-          <div className="stop-label">{stop.label}</div>
-          <h2 className="stop-heading">{stop.heading}</h2>
-          <p className="stop-body">{stop.body}</p>
-          <p className="stop-fact">{stop.fact}</p>
-        </>
-      )}
-    </aside>
+    <>
+      <aside className="stop-panel" data-active={stop ? 'true' : 'false'} aria-live="polite" inert={!stop}>
+        {stop && (
+          <>
+            <div className="stop-label">{stop.label}</div>
+            <h2 className="stop-heading">{stop.heading}</h2>
+            <p className="stop-body">{stop.body}</p>
+            <p className="stop-fact">{stop.fact}</p>
+            <div className="stop-foot">
+              {stop.status !== 'ditinjau' && <span className="stop-status">{t(`stop.status.${stop.status}` as MessageKey)}</span>}
+              <button type="button" className="stop-refs-btn" onClick={() => setOpenKey(key)}>{t('stop.refs')}</button>
+            </div>
+          </>
+        )}
+      </aside>
+      <dialog ref={dlg} className="credits" onClose={() => setOpenKey('')} aria-labelledby="refs-title">
+        <h2 id="refs-title">{t('refs.title')}{shown ? `: ${shown.heading}` : ''}</h2>
+        <ul className="refs-list">
+          {shown?.refs.map((code) => (
+            <li key={code}>
+              <strong>{code}</strong> {REFS.get(code) ?? '—'}
+            </li>
+          ))}
+        </ul>
+        <p className="credits-note">{t('refs.note')}</p>
+        <button type="button" className="credits-close" onClick={() => setOpenKey('')}>{t('credits.close')}</button>
+      </dialog>
+    </>
   )
 }
