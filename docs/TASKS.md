@@ -171,7 +171,7 @@ Catatan: estimasi pemodelan realistik berpoligon tinggi sengaja besar. Mengurang
 - [ ] T12.3 DITUNDA: siluet gajah adalah gambar makhluk bernyawa dan bertentangan dengan aturan tanpa sosok bernyawa proyek (audit adab menandainya); perlu keputusan pemilik sebelum dikerjakan — 6 jam
 - [~] T12.4 Naskah dunia 0 dipisah sesuai v2: tiga perhentian (Lembah di jalur dagang, Tahun Gajah, Al-Amin; era 570–610 M); jalur kamera baru melewati pasar kafilah, bukit, dan Ka'bah. BELUM ditinjau ahli — 3 jam **(reviu)**
 - [~] T12.5 Dunia 1 (Wahyu dan Madinah) kini berisi tujuh perhentian: Iqra, Hijrah, Masjid pertama, Piagam Madinah, Hudaibiyah, Fathu Makkah, Haji perpisahan dan wafat; memakai satu adegan Makkah bersama dunia 0 (Streamer memuat satu salinan), jalur kamera dan tema fajar-ke-pagi sendiri, tanpa adegan perang atau sosok. BATAS: isi perjanjian dan khutbah tidak dirinci (belum terverifikasi); belum ditinjau ahli; adegan sama dengan dunia 0 — 4 jam **(reviu)**
-- [ ] T12.6 Perluas dunia 2: Khulafaur Rasyidin, pembukuan mushaf, jalur peta ekspansi, narasi netral — 5 jam **(reviu)**
+- [~] T12.6 Dunia 2 kini empat perhentian: Para khalifah pertama (632–661, V-35), Penyatuan mushaf (sekitar 650, diperdebatkan V-28), Kubah Shakhrah, Masjid Umayyah; jalur kamera diubah agar tiap perhentian punya pandangan sendiri; narasi netral atas perselisihan politik. BELUM: peta ekspansi tidak dibuat (tidak ada data peta berlisensi); teks mushaf tanpa kutipan Arab; belum ditinjau ahli — 5 jam **(reviu)**
 - [ ] T12.7 Integrasi dan uji performa dunia 0 — 6 jam
 
 ## Fase 13 — Dunia 8, 10, 11

@@ -1,8 +1,10 @@
 /**
- * Mixer ambient prosedural (T8.1, T8.2). Semua bunyi disintesis di peramban dari derau dan osilator (karya sendiri, tanpa berkas audio,
- * tanpa suara manusia, tanpa musik, tanpa lantunan atau azan; DECISIONS K3). Satu graf berisi lapisan tetap (angin, air, ombak, dengung ruang,
+ * Mixer ambient prosedural (T8.1, T8.2): lapisan alam disintesis di peramban dari derau dan osilator; backsound instrumental per dunia
+ * ada di music.ts (berkas hasil ACE-Step). Tanpa suara manusia, lantunan, atau azan; DECISIONS K3. Satu graf berisi lapisan tetap (angin, air, ombak, dengung ruang,
  * kicau, kerlip bintang) yang levelnya digeser per dunia dengan crossfade sekitar tiga detik.
  */
+import { musicDebug, updateMusic } from './music'
+
 export type Layer = 'wind' | 'water' | 'sea' | 'room' | 'birds' | 'stars'
 export const LAYERS: Layer[] = ['wind', 'water', 'sea', 'room', 'birds', 'stars']
 type Profile = Partial<Record<Layer, number>>
@@ -177,6 +179,7 @@ function apply(instant = false) {
   const tau = instant ? 0.01 : FADE_TAU
   for (const l of LAYERS) g.layers[l].gain.setTargetAtTime(prof[l] ?? 0, t, tau)
   g.master.gain.setTargetAtTime(muted ? 0 : volume * 0.6, t, instant ? 0.01 : 0.25)
+  updateMusic(world, !muted, volume)
 }
 
 /** Dipanggil dari gerak pengguna: membuat atau melanjutkan AudioContext. Mengembalikan true bila graf siap. */
@@ -211,6 +214,6 @@ export function suspend(hidden: boolean) {
 /** Untuk uji: keadaan mixer. */
 export function debug() {
   return g
-    ? { state: g.ctx.state, world, muted, volume, master: g.master.gain.value, layers: Object.fromEntries(LAYERS.map((l) => [l, +g!.layers[l].gain.value.toFixed(3)])) }
-    : { state: 'none', world, muted, volume, master: 0, layers: {} }
+    ? { state: g.ctx.state, world, muted, volume, master: g.master.gain.value, layers: Object.fromEntries(LAYERS.map((l) => [l, +g!.layers[l].gain.value.toFixed(3)])), music: musicDebug() }
+    : { state: 'none', world, muted, volume, master: 0, layers: {}, music: musicDebug() }
 }

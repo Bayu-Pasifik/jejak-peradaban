@@ -157,6 +157,28 @@
     ],
     "stops": [
       {
+        "id": "khulafa",
+        "status": "draf",
+        "label": "632–661 M",
+        "heading": "Para khalifah pertama",
+        "body": "Setelah wafatnya Nabi ﷺ pada 632, kepemimpinan umat dipegang oleh Khulafaur Rasyidin: Abu Bakar (632–634), Umar (634–644), Utsman (644–656), dan Ali (656–661). Wilayah Islam meluas jauh pada masa ini. Perselisihan politik di akhir periode berdampak panjang dan dinilai beragam oleh para sejarawan. Dunia ini hanya memperlihatkan bangunan; peta ekspansi belum dibuat.",
+        "fact": "Masa jabatan menurut ringkasan sumber umum (V-35); penilaian atas perselisihan politik tidak dibahas.",
+        "refs": [
+          "R2"
+        ]
+      },
+      {
+        "id": "mushaf",
+        "status": "draf",
+        "label": "Sekitar 650 M",
+        "heading": "Penyatuan mushaf",
+        "body": "Menurut tradisi Islam, pada masa Utsman (644–656) naskah Al-Qur'an disalin dan disatukan dalam satu mushaf standar, lalu dikirim ke kota-kota utama. Sebagian sarjana mengusulkan waktu yang lebih akhir, maka tahunnya ditulis sebagai perkiraan. Tidak ada teks atau tulisan Arab ditampilkan di sini.",
+        "fact": "Sekitar 650 menurut tradisi; sebagian sarjana mengusulkan masa Abdul Malik (685–705) atau abad ke-8 (V-28).",
+        "refs": [
+          "R2"
+        ]
+      },
+      {
         "id": "dome-rock",
         "status": "draf",
         "label": "691/692 M",

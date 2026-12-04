@@ -28,7 +28,7 @@ const at = async (w, t, wait = 3500) => {
 const heading = () => page.evaluate(() => document.querySelector('.stop-heading')?.textContent ?? '')
 
 const plan = [
-  [2, 'levant', [[0.2, 'Kubah Shakhrah di Yerusalem'], [0.8, 'Masjid Umayyah Damaskus']], ['dome_LOD0.glb', 'umayyad_LOD0.glb']],
+  [2, 'levant', [[0.2, 'Para khalifah pertama'], [0.4, 'Penyatuan mushaf'], [0.6, 'Kubah Shakhrah di Yerusalem'], [0.8, 'Masjid Umayyah Damaskus']], ['dome_LOD0.glb', 'umayyad_LOD0.glb']],
   [5, 'cairo', [[0.2, 'Al-Azhar di Kairo'], [0.5, 'Al-Qarawiyyin di Fez'], [0.8, 'Ibnu al-Haitham dan ruang gelap']], ['azhar_LOD0.glb', 'qarawiyyin_LOD0.glb', 'minaret_LOD0.glb']],
   [6, 'samarkand', [[0.2, 'Madrasah Ulugh Beg di Registan'], [0.5, 'Observatorium Ulugh Beg'], [0.8, 'Gur-e-Amir']], ['registan_LOD0.glb', 'observatory_LOD0.glb', 'guremir_LOD0.glb']],
 ]

@@ -116,7 +116,7 @@ export const id = {
   'sound.label.on': 'Suara: nyala',
   'sound.label.off': 'Suara: mati',
   'sound.volume': 'Volume suara',
-  'sound.note': 'Suara ambient dibuat sendiri di peramban (angin, air, ombak, dengung ruang), tanpa musik, suara manusia, lantunan, atau azan. Mulai senyap.',
+  'sound.note': 'Suara alam disintesis di peramban dan backsound instrumental dibuat sendiri dengan model ACE-Step lewat ComfyUI, berganti per dunia. Tanpa suara manusia, lantunan, atau azan. Mulai senyap.',
   'explore.on': 'Mode Jelajah',
   'explore.off': 'Kembali ke Perjalanan',
   'explore.hint': 'Seret untuk memutar sudut pandang, gulir untuk mendekat atau menjauh, dan pilih penanda bernomor untuk membuka kartu perhentian.',

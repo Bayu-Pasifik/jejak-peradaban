@@ -33,10 +33,10 @@ const MOVES: Record<number, Move> = {
     pos: [v(10, 6, 16), v(40, 3, 18), v(34, 9, 28), v(80, 10, 22), v(84, 6, 6), v(46, 7, 26), v(14, 4, 14), v(-7, 2.5, 7), v(-12, 5, -6)],
     target: [v(0, 3, 0), v(30, 26, -40), v(63, 1.5, 0), v(63, 1.5, 0), v(63, 1.5, 0), v(46, 1, 10), v(0, 3, 0), v(0, 2.5, 0), v(0, 3, 0)],
   },
-  // 2 Yerusalem dan Damaskus: sembilan titik antara; t 0,2 di Kubah Shakhrah (pusat), t 0,8 di Masjid Umayyah (x = 32)
+  // 2 Khulafaur Rasyidin dan Umayyah: empat perhentian (t 0,2 / 0,4 / 0,6 / 0,8 = indeks 1 / 3 / 5 / 7): pandangan lebar, Kubah Shakhrah dari barat, dari dekat, lalu Masjid Umayyah (x = 32)
   2: {
-    pos: [v(14, 6, 24), v(14, 5, 16), v(-6, 6, 16), v(-16, 7, -2), v(2, 8, -18), v(22, 8, -16), v(50, 9, 12), v(32, 9, 30), v(14, 6, 28)],
-    target: [v(0, 3, 0), v(0, 4, 0), v(0, 4, 0), v(0, 4, 0), v(10, 3, -2), v(32, 3, 0), v(32, 3, 0), v(32, 3, 0), v(10, 3, 4)],
+    pos: [v(30, 14, 44), v(26, 10, 40), v(4, 8, 28), v(-16, 7, -2), v(-6, 6, 16), v(14, 5, 16), v(50, 9, 12), v(32, 9, 30), v(14, 6, 28)],
+    target: [v(16, 3, 0), v(16, 3, 0), v(0, 4, 0), v(0, 4, 0), v(0, 4, 0), v(0, 4, 0), v(32, 3, 0), v(32, 3, 0), v(10, 3, 4)],
   },
   3: { pos: [o(16, -30, 9), o(7, -75, 2.6), o(2.4, -120, 0.9)], target: [v(0, 1.2, 0), v(0, 0.5, 0), v(0, 0.3, -4), v(0, 0.6, -9)] }, // menyapu kota bundar, turun mendekati istana, lalu menatap kota ke arah sungai
   // 4 Cordoba: sembilan titik antara, dua per sepuluh posisi (t = 0,1 ... 0,9) agar tiap perhentian (t 0,2 ... 0,8) jatuh tepat di satu titik:

@@ -19,11 +19,17 @@ const textFiles = ['src', 'public/data', 'docs', 'tools', 'index.html'].flatMap(
 const hits = textFiles.filter((f) => !f.endsWith("audit-adab.mjs")).filter((f) => arabic.test(fs.readFileSync(f, 'utf8')))
 check(hits.length === 0, `tanpa aksara Arab di teks/kode/data (${hits.map(rel).join(', ') || 'bersih'})`)
 
-// 2. audio: tanpa berkas audio dan tanpa elemen audio; hanya sintesis Web Audio
-const audioFiles = walk(path.join(root, 'public')).filter((f) => /\.(mp3|ogg|wav|m4a|flac|aac|opus|webm)$/i.test(f))
-check(audioFiles.length === 0, `tanpa berkas audio (${audioFiles.map(rel).join(', ') || 'nol'})`)
-const src = walk(path.join(root, 'src')).filter((f) => /\.(ts|tsx)$/.test(f)).map((f) => [f, fs.readFileSync(f, 'utf8')])
-check(!src.some(([, s]) => /new Audio\(|<audio|createMediaElementSource|decodeAudioData/.test(s)), 'tanpa pemutar/dekoder audio (hanya osilator dan derau)')
+// 2. audio: hanya trek instrumental buatan sendiri (comfy/music.mjs) di public/audio yang tercantum di music.ts; pemutar hanya di music.ts
+const audioFiles = walk(path.join(root, 'public')).filter((f) => /.(mp3|ogg|wav|m4a|flac|aac|opus|webm)$/i.test(f))
+const src = walk(path.join(root, 'src')).filter((f) => /.(ts|tsx)$/.test(f)).map((f) => [f, fs.readFileSync(f, 'utf8')])
+const musicSrc = src.find(([f]) => rel(f) === 'src/audio/music.ts')?.[1] ?? ''
+const allowed = new Set([...musicSrc.matchAll(/'([a-z]+)'/g)].map((m) => m[1]))
+const stray = audioFiles.filter((f) => !rel(f).startsWith('public/audio/') || !allowed.has(path.basename(f, path.extname(f))))
+check(stray.length === 0, `berkas audio hanya trek music.ts di public/audio (${audioFiles.length} berkas, asing: ${stray.map(rel).join(', ') || 'nol'})`)
+const players = src.filter(([f, s]) => /new Audio\(|<audio|createMediaElementSource|decodeAudioData/.test(s) && rel(f) !== 'src/audio/music.ts')
+check(players.length === 0, `pemutar audio hanya di music.ts (${players.map(([f]) => rel(f)).join(', ') || 'bersih'})`)
+const promptSrc = fs.readFileSync(path.join(root, 'comfy/music.mjs'), 'utf8')
+check(/no vocals/.test(promptSrc) && !/(quran|azan|adhan|recit|nasheed)w*,/i.test(promptSrc.replace(/no [a-z ,'/-]+/g, '')), 'prompt musik menuntut tanpa vokal dan tanpa kata terlarang')
 
 // 3. kata terlarang pada naskah dan kartu
 const bannedWords = /\b(azan|adzan|adhan|lantunan|tilawah|musik latar|potret|lukisan wajah|gambar nabi|wajah nabi)\b/i
