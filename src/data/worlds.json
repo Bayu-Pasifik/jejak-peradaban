@@ -5,7 +5,7 @@
     "title": "Makkah menjelang kenabian",
     "era": {
       "from": 570,
-      "to": 610,
+      "to": 622,
       "approx": true
     },
     "labels": [
@@ -45,6 +45,41 @@
         "fact": "Gelar al-Amin berarti yang tepercaya.",
         "refs": [
           "R2"
+        ]
+      },
+      {
+        "id": "iqra",
+        "status": "draf",
+        "label": "Sekitar 610 M",
+        "heading": "Iqra, bacalah",
+        "body": "Sekitar 610, pada usia sekitar empat puluh tahun, Muhammad ﷺ menerima wahyu pertama di Gua Hira, di pegunungan sekitar Makkah. Kata pertamanya adalah perintah membaca: Iqra. Adegan ini hanya memperlihatkan lembah dan langit malam; tidak ada sosok yang digambarkan.",
+        "fact": "Kata pertama wahyu adalah Iqra (QS. Al-Alaq 96:1); tahun dan usia pada saat itu berupa perkiraan.",
+        "refs": [
+          "R2",
+          "Q1"
+        ]
+      },
+      {
+        "id": "hijrah",
+        "status": "draf",
+        "label": "622 M",
+        "heading": "Hijrah ke Madinah",
+        "body": "Pada 622, setelah tekanan di Makkah, Muhammad ﷺ dan para pengikutnya berhijrah ke Yatsrib, yang kemudian disebut Madinah. Jarak antara kedua kota sekitar beberapa ratus kilometer, jauh lebih jauh daripada yang tampak di diorama ini. Tahun hijrah kelak menjadi awal kalender Hijriah.",
+        "fact": "Kalender Hijriah ditetapkan pada masa Khalifah Umar, bukan pada 622 itu sendiri (V-27).",
+        "refs": [
+          "R2"
+        ]
+      },
+      {
+        "id": "masjid",
+        "status": "draf",
+        "label": "622 M",
+        "heading": "Masjid pertama di Madinah",
+        "body": "Masjid awal di Madinah sederhana: dinding bata lumpur di atas pondasi batu, tiang dari batang kurma, dan atap daun kurma dengan tanah liat. Ukurannya sekitar 30 kali 35 meter. Ia menjadi tempat salat, musyawarah, dan belajar. Gambar ini rekonstruksi interpretatif; jumlah tiang dan pintunya perkiraan.",
+        "fact": "Sumber berbeda menyebut 622 atau 623 untuk pembangunan; ukuran \"70 hasta\" belum terkonfirmasi.",
+        "refs": [
+          "R2",
+          "R3"
         ]
       }
     ]
