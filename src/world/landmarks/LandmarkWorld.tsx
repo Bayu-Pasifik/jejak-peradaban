@@ -50,6 +50,14 @@ export const LANDMARKS: Record<number, Cfg> = {
       { base: 'minaret', tris: [668, 223, 58], at: [0, -22], radius: 4 },
     ],
   },
+  8: {
+    dir: 'isfahan',
+    scale: 0.2,
+    pieces: [
+      { base: 'taj', tris: [4148, 1351, 334], at: [0, 0], radius: 25 },
+      { base: 'imam', tris: [2452, 710, 143], at: [90, 0], radius: 20 },
+    ],
+  },
   6: {
     dir: 'samarkand',
     scale: 0.2,

@@ -29,7 +29,7 @@ export function Streamer() {
   return (
     <Suspense fallback={null}>
       {ids.map((id) => (
-        id === 1 && ids.includes(0) ? null : id === 2 || id === 5 || id === 6 ? (
+        id === 1 && ids.includes(0) ? null : id === 2 || id === 5 || id === 6 || id === 8 ? (
           <LandmarkWorld key={id} id={id} active={id === world} />
         ) : id === 9 ? (
           <NusantaraWorld key={id} active={id === world} />

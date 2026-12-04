@@ -581,8 +581,45 @@
       "to": 1700,
       "approx": true
     },
-    "labels": [],
-    "stops": []
+    "labels": [
+      "rekonstruksi interpretatif"
+    ],
+    "stops": [
+      {
+        "id": "dua-kekaisaran",
+        "status": "draf",
+        "label": "1501–1736 M dan 1526–1857 M",
+        "heading": "Dua kekaisaran",
+        "body": "Di Iran, dinasti Safawi (1501–1736) menjadikan Isfahan ibu kota yang dibangun megah; di India, Kekaisaran Mughal (1526–1857) membangun Agra dan kota lain. Dua pusat ini berbeda bahasa dan tradisi, tetapi sama-sama membangun monumen berkubah dengan lapangan atau taman. Kedua bangunan di dunia ini disederhanakan.",
+        "fact": "Rentang dinasti menurut ringkasan sumber umum (V-38); ukuran model ilustratif.",
+        "refs": [
+          "R26",
+          "R27"
+        ]
+      },
+      {
+        "id": "imam",
+        "status": "draf",
+        "label": "1611–1629 M",
+        "heading": "Masjid Imam di Naqsh-e Jahan",
+        "body": "Di Isfahan, lapangan Naqsh-e Jahan dikelilingi arkade dan masjid. Masjid Imam dimulai pada 1611 dan kubahnya selesai sekitar 1629; portal besarnya menghadap lapangan, sedangkan ruang salat di belakangnya diputar agar menghadap kiblat. Ubin berwarna dan tulisan tidak dimodelkan di sini.",
+        "fact": "Tarikh menurut ringkasan sumber umum; rinciannya diperdebatkan (V-36).",
+        "refs": [
+          "R26"
+        ]
+      },
+      {
+        "id": "taj",
+        "status": "draf",
+        "label": "Sekitar 1632–1653 M",
+        "heading": "Taj Mahal di Agra",
+        "body": "Taj Mahal di Agra dibangun pada masa Shah Jahan, mulai sekitar 1632; mausoleum utamanya selesai sekitar 1648 dan kompleksnya sekitar 1653. Mausoleum marmer berdiri di ujung taman charbagh dengan kolam di sumbu tengah, diapit empat menara. Pietra dura dan kaligrafi tidak dimodelkan.",
+        "fact": "Tahun menurut situs resmi dan ringkasan sumber umum (V-25); ada perbedaan hitungan antar sumber.",
+        "refs": [
+          "R27"
+        ]
+      }
+    ]
   },
   {
     "id": 9,

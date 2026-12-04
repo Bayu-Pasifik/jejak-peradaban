@@ -176,11 +176,11 @@ Catatan: estimasi pemodelan realistik berpoligon tinggi sengaja besar. Mengurang
 
 ## Fase 13 — Dunia 8, 10, 11
 
-- [ ] T13.1 Riset Isfahan dan Agra (Masjid Imam, Naqsh-e Jahan, Taj Mahal) — 4 jam **(reviu)**
-- [ ] T13.2 Blender: Naqsh-e Jahan dan Masjid Imam (ubin haft-rangi, kubah ganda) — 18 jam
-- [ ] T13.3 Blender: Taj Mahal, charbagh, kolam, pietra dura — 18 jam
+- [~] T13.1 Riset Isfahan dan Agra memakai log verifikasi yang ada (V-25 Taj Mahal, V-26/V-36 Masjid Imam, V-38 dinasti, V-46/V-47 belum untuk Fatehpur Sikri dan Jama Masjid). BELUM: sumber akademik R26/R27 belum dibuka; tinjauan ahli belum — 4 jam **(reviu)**
+- [~] T13.2 Masjid Imam di Naqsh-e Jahan (`tools/blender/isfahan_agra.py` `build_imam`): lapangan beraarkade, portal beriwan, dua menara, kubah biru berdrum diputar 45° ke kiblat; 2.452/710/143 segitiga, 15–46 KB. SANGAT disederhanakan: ubin haft-rangi, muqarnas, dan kubah ganda sejati TIDAK dimodelkan (hanya satu kubah), tanpa tekstur khusus — 18 jam
+- [~] T13.3 Taj Mahal (`build_taj`): alas marmer, mausoleum berpojok miring, kubah bawang berdrum, empat chhatri, empat menara, taman charbagh dengan kolam sumbu, dua bangunan batu merah; 4.148/1.351/334 segitiga, 19–74 KB. BELUM: pietra dura, jali, dan kaligrafi tidak dimodelkan; proporsi dan iwan ILUSTRATIF; kolam hanya bidang polos — 18 jam
 - [ ] T13.4 Interlude: miniatur dan kertas Persia dan Mughal sebagai tekstur bidang — 6 jam
-- [ ] T13.5 Naskah dunia 8 — 3 jam **(reviu)**
+- [~] T13.5 Naskah dunia 8 (id 8): tiga perhentian (Dua kekaisaran, Masjid Imam, Taj Mahal) dengan fakta dari V-25/V-36/V-38; dunia 8 terintegrasi lewat `LandmarkWorld` dan jalur kamera sendiri, dicek tangkapan layar, uji `phase7.mjs` memuat dunia 8. BELUM ditinjau ahli; Fatehpur Sikri dan Jama Masjid tidak dimasukkan (V-47 BELUM) — 3 jam **(reviu)**
 - [ ] T13.6 Riset era modern: percetakan, sekolah, haji, kemerdekaan, Istiqlal — 6 jam **(reviu)**
 - [ ] T13.7 Blender dan arsip: mesin cetak, kapal uap, kereta, radio sebagai prop; Istiqlal dalam pembangunan (interpretatif dari arsip) — 16 jam
 - [ ] T13.8 Naskah dunia 10 netral — 4 jam **(reviu)**

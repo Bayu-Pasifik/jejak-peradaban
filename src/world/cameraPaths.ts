@@ -61,7 +61,11 @@ const MOVES: Record<number, Move> = {
     pos: [v(9, 5.5, 13), v(7, 3.2, 6), v(4, 2.4, -6.5), v(-6, 5, -8), v(-12, 5.5, 6), v(-15, 3.5, 26), v(-30, 15, 36), v(-22, 11, 30), v(-4, 8, 22)],
     target: [v(0, 3, 0), v(0, 3.5, 0), v(0, 3.2, 0), v(-3, 3, 0), v(-23, 4, 16), v(-23, 4, 16), v(-8, 0, 8), v(-10, 2, 6), v(0, 3, 2)],
   },
-  8: { pos: [o(14, 5, 1.8), o(10, 0, 2.2)], target: v(0, 3, -4) }, // rendah menyusuri kolam
+  // 8 Isfahan dan Agra: tiga perhentian (t 0,2 / 0,5 / 0,8 = indeks 1 / 4 / 7): pandangan lebar kedua bangunan, Masjid Imam dari lapangan, Taj Mahal dari taman
+  8: {
+    pos: [v(20, 12, 70), v(45, 14, 60), v(60, 12, 50), v(80, 7, 10), v(90, 6, -12), v(92, 8, -4), v(50, 10, 30), v(4, 7, 34), v(-18, 10, 40)],
+    target: [v(45, 4, 0), v(45, 4, 0), v(90, 5, 0), v(90, 6, 6), v(90, 7, 8), v(90, 8, 10), v(0, 6, 0), v(0, 7, 0), v(0, 5, 0)],
+  },
   // 9 Nusantara: sembilan titik antara (t = 0,1 ... 0,9): dari laut mendekati pelabuhan dan jong, naik ke Demak (di tengah), mengitari atap tumpang, lalu naik ke pemandangan luas
   9: {
     pos: [v(-14, 7, -30), v(-6, 4, -20), v(-12, 3.5, -8), v(-14, 6, 8), v(-10, 5.5, 12), v(-4, 4.5, 14), v(8, 5, 12), v(14, 8, -2), v(0, 16, 24)],

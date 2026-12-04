@@ -142,33 +142,33 @@ Status: `belum` | `terverifikasi` | `diperdebatkan` (ditulis dengan kata hati-ha
 | FC-034 | Peta dan astrolab (1513 M): Peta yang ditampilkan adalah foto dokumen asli; astrolabnya model ilustratif tanpa tulisan. | 7 | R22, R38 | terverifikasi (V-24, V-66) | perhentian `peta`; naskah berstatus draf |
 | FC-035 | Kota di tepi selat (abad ke-16–17 M): Skala lanskap dan jarak antar bangunan disederhanakan; Hagia Sophia dan Sulaymaniyah sebenarnya berjarak sekitar satu kilometer. | 7 | R20 | tafsir visual ((skala disederhanakan)) | perhentian `kota`; naskah berstatus draf |
 | FC-036 | Dua kubah, satu kota (senja): Tafsir penutup ini bersifat naratif, bukan klaim sejarah tersendiri; ditinjau ahli sebelum rilis. | 7 | R20, R21 | terverifikasi (korban tidak disebut) (V-39) | perhentian `penutup`; naskah berstatus draf |
-| FC-037 | Islam tiba lewat jalur laut (Abad ke-13–15 M): Kapal layar Jawa (jong) sudah dikenal sejak abad ke-11 (prasasti Sembiran) dan dipakai luas pada abad ke-15; rujukan abad ke-15 sebagian dari sumber sekunder (V-71). | 9 | R23, R30 | BELUM/LEMAH (V-71) | perhentian `jalur`; naskah berstatus draf |
-| FC-038 | Samudra Pasai (1297 M): Satu kajian menyebut nisan itu mungkin pengganti makam yang lebih tua; tahun berdirinya 1267 belum dicek ke karya akademik (V-69). | 9 | R23 | diperdebatkan (V-06, V-69) | perhentian `pasai`; naskah berstatus draf |
-| FC-039 | Masjid Agung Demak (Sekitar 1466–1479 M): Tahun pembangunan berbeda antar sumber (1466 atau sekitar 1478–1479); tiang aslinya diganti pada 1983 (V-70). | 9 | R24 | diperdebatkan (V-05, V-70) | perhentian `demak`; naskah berstatus draf |
-| FC-040 | Aksara dan naskah (Abad ke-13–17 M): Asal-usul dan sebaran Jawi dan pegon belum terkonfirmasi di sumber yang kami baca (V-71); perlu reviu ahli filologi. | 9 | R25 | BELUM (V-71) | perhentian `naskah`; naskah berstatus draf |
-| FC-041 | Warisan untuk hari ini (Hari ini): Tafsir penutup ini bersifat naratif, bukan klaim sejarah tunggal; perlu ditinjau ahli sebelum rilis. | 9 | R23, R30 | perlu reviu ahli ((tafsir penutup)) | perhentian `warisan`; naskah berstatus draf |
-| FC-042 | Piagam Madinah: naskah kesepakatan antar kelompok di Madinah; waktu dan bentuk diperdebatkan | 1 | R2 | diperdebatkan (V-34) | perhentian `piagam`; naskah berstatus draf |
-| FC-043 | Perjanjian Hudaibiyah, Maret 628; Badr 624 disebut sekilas | 1 | R2 | terverifikasi sebagian (V-04), isi rinci BELUM | perhentian `hudaibiyah`; naskah berstatus draf |
-| FC-044 | Fathu Makkah 630 | 1 | R2 | terverifikasi (V-04) | perhentian `fathu`; naskah berstatus draf |
-| FC-045 | Haji Wada dan wafat 632 M (11 H); isi khutbah tidak dimuat | 1 | R2 | terverifikasi sebagian (V-04), khutbah BELUM | perhentian `wada`; naskah berstatus draf |
-| FC-046 | Kartu tokoh Al-Khwarizmi (aktif awal abad ke-9): Tahun penulisan kitabnya umumnya sekitar 820, dengan rentang usulan 813–833. | 3 | R8 | lihat V-15 | kartu `khwarizmi`; draf |
-| FC-047 | Kartu tokoh Banu Musa (abad ke-9): Salinan yang paling andal tersimpan di Istanbul (Topkapı). | 3 | R35 | lihat V-41 | kartu `banu-musa`; draf |
-| FC-048 | Kartu tokoh Al-Jazari (menulis 1206): Jam air di dunia ini hanya mekanisme abstrak; jam aslinya berbentuk gajah dengan sosok manusia dan tidak ditiru. | 3 | R17 | lihat V-20 | kartu `jazari`; draf |
-| FC-049 | Kartu tokoh Az-Zahrawi (wafat sekitar 1013): Tahun lahirnya tidak diketahui pasti; ia lahir setelah 936. | 4 | R12 | lihat V-17 | kartu `zahrawi`; draf |
-| FC-050 | Kartu karya At-Tasrif (sekitar 1000): Jumlah alat sekitar 200 menurut ringkasan sumber; belum dihitung dari naskah. | 4 | R12 | lihat V-17 | kartu `tasrif`; draf |
-| FC-051 | Kartu tokoh Ibnu Rusyd (1126–1198): Istilah "convivencia" diperdebatkan: sebagian sejarawan menilainya idealisasi. | 4 | R10, R36 | lihat V-48 | kartu `rusyd`; draf |
-| FC-052 | Kartu tokoh Fatima al-Fihri (abad ke-9 (menurut tradisi)): Peran pendirian bersifat tradisi; bukti pengajaran yang jelas tercatat jauh kemudian. | 5 | R15 | lihat V-11, V-75 | kartu `fihri`; draf |
-| FC-053 | Kartu tokoh Ibnu al-Haitham (sekitar 965–1040 (belum diverifikasi)): Tahun hidup dan tempat ia bekerja belum diverifikasi di riset ini. | 5 | R16 | lihat V-19 | kartu `haitham`; draf |
-| FC-054 | Kartu karya Kitab al-Manazir (awal abad ke-11): Tarikh tepat belum diverifikasi di riset ini. | 5 | R16 | lihat V-19 | kartu `manazir`; draf |
-| FC-055 | Kartu tokoh Ulugh Beg (abad ke-15): Instrumen besarnya, sextant Fakhri, hanya menyisakan parit dan dua rel marmer. | 6 | R18, R19 | lihat V-21 | kartu `ulugh`; draf |
-| FC-056 | Kartu karya Zij-i Sultani (abad ke-15): Rincian isi dan tahun penyelesaian belum diverifikasi di riset ini. | 6 | R19 | lihat V-21 | kartu `zij`; draf |
-| FC-057 | Kartu tokoh Piri Reis (peta 1513): Peta yang ditampilkan adalah foto dokumen asli (domain publik). | 7 | R22, R38 | lihat V-24, V-66 | kartu `piri`; draf |
-| FC-058 | Nabi lahir sekitar 570 M (Tahun Gajah), menikah dengan Khadijah sekitar 595 | 0 | R1, R2 | diperdebatkan (V-01, V-02) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
-| FC-059 | Peristiwa Hajar Aswad dan gelar al-Amin; Ka'bah dibangun ulang Quraisy sekitar 605/608 | 0 | R2 | terverifikasi sebagian (V-03, V-68) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
-| FC-060 | Perdagangan Quraisy: koridor Yaman–Syam, ilaf, kafilah | 0 | R1 | diperdebatkan (V-51, V-67) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
-| FC-061 | Safawi 1501–1736; Mughal 1526–1857 | 8 | R26, R27 | terverifikasi dengan catatan (V-38) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
-| FC-062 | Masjid Imam Isfahan dan Naqsh-e Jahan | 8 | R26 | diperdebatkan (V-26, V-36) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
-| FC-063 | Taj Mahal (Shah Jahan) | 8 | R27 | terverifikasi dengan catatan (V-25) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-037 | Safawi 1501–1736 dan Mughal 1526–1857 | 8 | R26, R27 | terverifikasi dengan catatan (V-38) | perhentian `dua-kekaisaran`; naskah berstatus draf |
+| FC-038 | Masjid Imam: mulai 1611, kubah 1629 | 8 | R26 | diperdebatkan (V-36) | perhentian `imam`; naskah berstatus draf |
+| FC-039 | Taj Mahal: mulai sekitar 1632, mausoleum 1648, kompleks 1653 | 8 | R27 | terverifikasi dengan catatan (V-25) | perhentian `taj`; naskah berstatus draf |
+| FC-040 | Islam tiba lewat jalur laut (Abad ke-13–15 M): Kapal layar Jawa (jong) sudah dikenal sejak abad ke-11 (prasasti Sembiran) dan dipakai luas pada abad ke-15; rujukan abad ke-15 sebagian dari sumber sekunder (V-71). | 9 | R23, R30 | BELUM/LEMAH (V-71) | perhentian `jalur`; naskah berstatus draf |
+| FC-041 | Samudra Pasai (1297 M): Satu kajian menyebut nisan itu mungkin pengganti makam yang lebih tua; tahun berdirinya 1267 belum dicek ke karya akademik (V-69). | 9 | R23 | diperdebatkan (V-06, V-69) | perhentian `pasai`; naskah berstatus draf |
+| FC-042 | Masjid Agung Demak (Sekitar 1466–1479 M): Tahun pembangunan berbeda antar sumber (1466 atau sekitar 1478–1479); tiang aslinya diganti pada 1983 (V-70). | 9 | R24 | diperdebatkan (V-05, V-70) | perhentian `demak`; naskah berstatus draf |
+| FC-043 | Aksara dan naskah (Abad ke-13–17 M): Asal-usul dan sebaran Jawi dan pegon belum terkonfirmasi di sumber yang kami baca (V-71); perlu reviu ahli filologi. | 9 | R25 | BELUM (V-71) | perhentian `naskah`; naskah berstatus draf |
+| FC-044 | Warisan untuk hari ini (Hari ini): Tafsir penutup ini bersifat naratif, bukan klaim sejarah tunggal; perlu ditinjau ahli sebelum rilis. | 9 | R23, R30 | perlu reviu ahli ((tafsir penutup)) | perhentian `warisan`; naskah berstatus draf |
+| FC-045 | Piagam Madinah: naskah kesepakatan antar kelompok di Madinah; waktu dan bentuk diperdebatkan | 1 | R2 | diperdebatkan (V-34) | perhentian `piagam`; naskah berstatus draf |
+| FC-046 | Perjanjian Hudaibiyah, Maret 628; Badr 624 disebut sekilas | 1 | R2 | terverifikasi sebagian (V-04), isi rinci BELUM | perhentian `hudaibiyah`; naskah berstatus draf |
+| FC-047 | Fathu Makkah 630 | 1 | R2 | terverifikasi (V-04) | perhentian `fathu`; naskah berstatus draf |
+| FC-048 | Haji Wada dan wafat 632 M (11 H); isi khutbah tidak dimuat | 1 | R2 | terverifikasi sebagian (V-04), khutbah BELUM | perhentian `wada`; naskah berstatus draf |
+| FC-049 | Kartu tokoh Al-Khwarizmi (aktif awal abad ke-9): Tahun penulisan kitabnya umumnya sekitar 820, dengan rentang usulan 813–833. | 3 | R8 | lihat V-15 | kartu `khwarizmi`; draf |
+| FC-050 | Kartu tokoh Banu Musa (abad ke-9): Salinan yang paling andal tersimpan di Istanbul (Topkapı). | 3 | R35 | lihat V-41 | kartu `banu-musa`; draf |
+| FC-051 | Kartu tokoh Al-Jazari (menulis 1206): Jam air di dunia ini hanya mekanisme abstrak; jam aslinya berbentuk gajah dengan sosok manusia dan tidak ditiru. | 3 | R17 | lihat V-20 | kartu `jazari`; draf |
+| FC-052 | Kartu tokoh Az-Zahrawi (wafat sekitar 1013): Tahun lahirnya tidak diketahui pasti; ia lahir setelah 936. | 4 | R12 | lihat V-17 | kartu `zahrawi`; draf |
+| FC-053 | Kartu karya At-Tasrif (sekitar 1000): Jumlah alat sekitar 200 menurut ringkasan sumber; belum dihitung dari naskah. | 4 | R12 | lihat V-17 | kartu `tasrif`; draf |
+| FC-054 | Kartu tokoh Ibnu Rusyd (1126–1198): Istilah "convivencia" diperdebatkan: sebagian sejarawan menilainya idealisasi. | 4 | R10, R36 | lihat V-48 | kartu `rusyd`; draf |
+| FC-055 | Kartu tokoh Fatima al-Fihri (abad ke-9 (menurut tradisi)): Peran pendirian bersifat tradisi; bukti pengajaran yang jelas tercatat jauh kemudian. | 5 | R15 | lihat V-11, V-75 | kartu `fihri`; draf |
+| FC-056 | Kartu tokoh Ibnu al-Haitham (sekitar 965–1040 (belum diverifikasi)): Tahun hidup dan tempat ia bekerja belum diverifikasi di riset ini. | 5 | R16 | lihat V-19 | kartu `haitham`; draf |
+| FC-057 | Kartu karya Kitab al-Manazir (awal abad ke-11): Tarikh tepat belum diverifikasi di riset ini. | 5 | R16 | lihat V-19 | kartu `manazir`; draf |
+| FC-058 | Kartu tokoh Ulugh Beg (abad ke-15): Instrumen besarnya, sextant Fakhri, hanya menyisakan parit dan dua rel marmer. | 6 | R18, R19 | lihat V-21 | kartu `ulugh`; draf |
+| FC-059 | Kartu karya Zij-i Sultani (abad ke-15): Rincian isi dan tahun penyelesaian belum diverifikasi di riset ini. | 6 | R19 | lihat V-21 | kartu `zij`; draf |
+| FC-060 | Kartu tokoh Piri Reis (peta 1513): Peta yang ditampilkan adalah foto dokumen asli (domain publik). | 7 | R22, R38 | lihat V-24, V-66 | kartu `piri`; draf |
+| FC-061 | Nabi lahir sekitar 570 M (Tahun Gajah), menikah dengan Khadijah sekitar 595 | 0 | R1, R2 | diperdebatkan (V-01, V-02) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-062 | Peristiwa Hajar Aswad dan gelar al-Amin; Ka'bah dibangun ulang Quraisy sekitar 605/608 | 0 | R2 | terverifikasi sebagian (V-03, V-68) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-063 | Perdagangan Quraisy: koridor Yaman–Syam, ilaf, kafilah | 0 | R1 | diperdebatkan (V-51, V-67) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
 | FC-064 | Fatehpur Sikri (Akbar) | 8 | R27 | terverifikasi (V-46) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
 | FC-065 | Jama Masjid Delhi (Shah Jahan) | 8 | R27 | BELUM (V-47) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
 | FC-066 | Percetakan Bulaq | 10 | R29 | terverifikasi (V-29) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |

@@ -11,7 +11,7 @@ const check = (ok, msg) => {
 }
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=d3d11', '--ignore-gpu-blocklist'] })
 const errors = []
-for (const [world, wname] of [[3, 'Baghdad'], [4, 'Cordoba'], [7, 'Istanbul'], [0, 'Makkah'], [9, 'Nusantara'], [2, 'Yerusalem dan Damaskus'], [5, 'Kairo dan Fez'], [6, 'Samarkand']])
+for (const [world, wname] of [[3, 'Baghdad'], [4, 'Cordoba'], [7, 'Istanbul'], [0, 'Makkah'], [9, 'Nusantara'], [2, 'Yerusalem dan Damaskus'], [5, 'Kairo dan Fez'], [6, 'Samarkand'], [8, 'Isfahan dan Agra']])
 for (const tier of ['ultra', 'high', 'medium', 'low']) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } })
   await ctx.addInitScript((t) => localStorage.setItem('jp.quality', t), tier)
