@@ -172,7 +172,7 @@ Catatan: estimasi pemodelan realistik berpoligon tinggi sengaja besar. Mengurang
 - [~] T12.4 Naskah dunia 0 dipisah sesuai v2: tiga perhentian (Lembah di jalur dagang, Tahun Gajah, Al-Amin; era 570–610 M); jalur kamera baru melewati pasar kafilah, bukit, dan Ka'bah. BELUM ditinjau ahli — 3 jam **(reviu)**
 - [~] T12.5 Dunia 1 (Wahyu dan Madinah) kini berisi tujuh perhentian: Iqra, Hijrah, Masjid pertama, Piagam Madinah, Hudaibiyah, Fathu Makkah, Haji perpisahan dan wafat; memakai satu adegan Makkah bersama dunia 0 (Streamer memuat satu salinan), jalur kamera dan tema fajar-ke-pagi sendiri, tanpa adegan perang atau sosok. BATAS: isi perjanjian dan khutbah tidak dirinci (belum terverifikasi); belum ditinjau ahli; adegan sama dengan dunia 0 — 4 jam **(reviu)**
 - [~] T12.6 Dunia 2 kini empat perhentian: Para khalifah pertama (632–661, V-35), Penyatuan mushaf (sekitar 650, diperdebatkan V-28), Kubah Shakhrah, Masjid Umayyah; jalur kamera diubah agar tiap perhentian punya pandangan sendiri; narasi netral atas perselisihan politik. BELUM: peta ekspansi tidak dibuat (tidak ada data peta berlisensi); teks mushaf tanpa kutipan Arab; belum ditinjau ahli — 5 jam **(reviu)**
-- [ ] T12.7 Integrasi dan uji performa dunia 0 — 6 jam
+- [~] T12.7 Integrasi dunia 0 dan 1: satu salinan adegan Makkah dipakai dua dunia, langit malam→fajar dunia 0 dan malam→pagi dunia 1, uji `phase6.mjs` memeriksa 3 + 7 perhentian; perf.mjs lulus. BATAS: perf hanya di GPU desktop; tidak diuji ponsel nyata — 6 jam
 
 ## Fase 13 — Dunia 8, 10, 11
 
@@ -187,8 +187,8 @@ Catatan: estimasi pemodelan realistik berpoligon tinggi sengaja besar. Mengurang
 - [~] T13.9 Riset dunia hari ini dari log (V-09 Pew, V-30 ilmuwan, V-55 Aga Khan); dua Tanah Suci TIDAK dicakup (V-49/V-50, tanpa model). BELUM: ahli — 5 jam **(reviu)**
 - [~] T13.10 Dunia 11 memakai model masjid bergaya modern yang sama (salinan berkas terpisah karena satu adegan glTF tidak boleh punya dua induk saat dunia 10 dan 11 termuat bersama). BELUM: foto bidang berlisensi, masjid kontemporer nyata, kota, Masjidil Haram dan Masjid Nabawi tidak dibuat — 20 jam
 - [~] T13.11 Naskah dunia 11: tiga perhentian (Masjid masa kini, Ilmu pengetahuan hari ini, Umat yang beragam). BELUM: loop penutup ke dunia 0 tidak dibuat; belum ditinjau ahli — 4 jam **(reviu)**
-- [ ] T13.12 Integrasi, mode ringkas, uji performa — 10 jam
-- [ ] T13.13 Tinjauan konten tambahan (era modern dan Nabi ﷺ) oleh ahli — 6 jam **(reviu)**
+- [~] T13.12 Dunia 8, 10, 11 terintegrasi (LandmarkWorld, jalur kamera, perhentian, uji phase7 dan perf 9 dunia), suite e2e penuh 22 rangkaian lulus. BELUM: mode ringkas khusus dan uji ponsel nyata — 10 jam
+- [~] T13.13 Tinjauan ahli era modern dan Nabi ﷺ: BELUM terjadi (K5 belum ditetapkan); `docs/REVIEW-PACKET.md` perlu dibangun ulang dari `worlds.json` terbaru sebelum dikirim — 6 jam **(reviu)**
 
 ### Pelacakan tambahan
 
