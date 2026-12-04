@@ -151,3 +151,28 @@ dialog.cards::backdrop { background: rgba(0, 0, 0, 0.6); }
 .card-refs { font-size: 11px; color: var(--gold-dim); }
 
 .stop-share-msg { min-height: 1em; margin: 6px 0 0; font-size: 11px; color: var(--gold-dim); }
+@media (max-height: 700px) { .rail-era { display: none; } }
+/* Polesan tata letak layar kecil (T8.6): kontrol kanan atas ringkas, panel tidak menutupi kontrol, HUD lebih kecil */
+@media (max-width: 900px), (max-height: 640px) {
+  .sound-btn, .explore-btn, .cards-btn { padding: 6px 10px; font-size: 11px; right: 12px; }
+  .sound-btn { top: 12px; }
+  .explore-btn { top: 46px; }
+  .cards-btn { top: 80px; }
+  .explore-hint { top: 114px; right: 12px; max-width: 200px; font-size: 11px; }
+  .stop-panel { top: 150px; transform: none; max-height: calc(100vh - 250px); overflow: auto; right: 12px; width: min(340px, calc(100vw - 80px)); }
+}
+@media (max-width: 700px) {
+  .stop-panel { top: auto; bottom: 150px; left: 12px; right: 12px; width: auto; max-height: calc(100vh - 330px); }
+  .hud { left: 12px; bottom: 12px; padding: 8px 12px; max-width: 240px; }
+  .hud-name { font-size: 20px; }
+  .hud-meta { display: none; }
+  .astro-open { left: auto; right: 12px; transform: none; bottom: 60px; padding: 7px 14px; font-size: 12px; }
+  .astro-open[data-interlude] { bottom: 100px; }
+  .sound-btn span { display: none; }
+}
+@media (max-width: 700px) {
+  .hud { bottom: 56px; }
+  .stop-panel { bottom: 190px; max-height: calc(100vh - 370px); }
+  .astro-open { bottom: 104px; }
+  .astro-open[data-interlude] { bottom: 144px; }
+}
