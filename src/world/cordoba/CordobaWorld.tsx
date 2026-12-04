@@ -1,9 +1,10 @@
 import { Suspense, useEffect, useMemo } from 'react'
 import { useThree } from '@react-three/fiber'
-import { Color, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, PlaneGeometry, type Material, type WebGLRenderer } from 'three'
+import { InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, PlaneGeometry, type Material, type WebGLRenderer } from 'three'
 import { LodModel } from '../LodModel'
 import { useDisposableModel } from '../loaders'
 import { track } from '../resources'
+import { groundMaterial } from '../groundMat'
 import { WORLDS } from '../../lib/worlds'
 import { CordobaAtmosphere } from './Atmosphere'
 import { applyTriplanar } from './triplanar'
@@ -100,7 +101,7 @@ function Hall() {
 export function CordobaWorld({ active }: { active: boolean }) {
   const ground = useMemo(() => {
     const geo = track(new PlaneGeometry(4000, 4000).rotateX(-Math.PI / 2))
-    const mat = track(new MeshStandardMaterial({ color: new Color(WORLDS[4].ground), roughness: 1 }))
+    const mat = groundMaterial(WORLDS[4].ground)
     return { geo, mat }
   }, [])
   useEffect(() => () => { ground.geo.dispose(); ground.mat.dispose() }, [ground])

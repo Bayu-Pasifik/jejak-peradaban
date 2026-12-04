@@ -188,15 +188,25 @@ export function fbm(x: number, z: number, oct = 4) {
 
 const smooth = (t: number) => t * t * (3 - 2 * t)
 
-/** Tinggi medan di (x, z); nol di dalam `inner`. */
+/** Medan mulai bergelombang halus di sini (sebagian dari `inner`), agar tanah di sekeliling isi dunia tidak serata papan. */
+export const startOf = (s: Surround) => s.inner * 0.68
+
+/** Tinggi medan di (x, z): datar di dalam startOf, gelombang halus sampai `inner`, lalu naik menjadi bukit atau gunung sampai `outer`. */
 export function heightAt(s: Surround, x: number, z: number): number {
   const r = Math.hypot(x - s.center[0], z - s.center[1])
+  const start = startOf(s)
+  if (r <= start) return 0
+  // gelombang halus: bukit rendah, selalu >= 0 agar tidak menembus bidang tanah
+  const roll = smooth(Math.min(1, (r - start) / Math.max(1, s.inner - start)))
+  const swell = roll * (0.25 + 1.6 * fbm(x * 0.045 + 2, z * 0.045 + 9, 4) + 0.35 * fbm(x * 0.21, z * 0.21 + 4, 3)) * (s.height / 30)
   const t = Math.min(1, Math.max(0, (r - s.inner) / (s.outer - s.inner)))
-  if (t <= 0) return 0
+  if (t <= 0) return swell
   const ramp = smooth(t)
+  const detail = ramp * s.height * (0.045 * fbm(x * 0.11 + 5, z * 0.11, 4) + 0.012 * fbm(x * 0.45, z * 0.45 + 1, 3))
   if (s.style === 'mountain') {
     const n = 1 - Math.abs(2 * fbm(x * 0.017 + 11, z * 0.017 + 7, 5) - 1)
-    return s.height * ramp * (0.22 + 0.95 * n * n) + s.height * 0.07 * ramp * fbm(x * 0.06, z * 0.06, 3)
+    const n2 = 1 - Math.abs(2 * fbm(x * 0.05 + 3, z * 0.05 + 21, 4) - 1)
+    return swell + s.height * ramp * (0.22 + 0.95 * n * n) * (0.88 + 0.24 * n2) + s.height * 0.07 * ramp * fbm(x * 0.06, z * 0.06, 3) + detail
   }
-  return s.height * ramp * (0.25 + 0.85 * fbm(x * 0.012 + 3, z * 0.012 + 5, 4))
+  return swell + s.height * ramp * (0.25 + 0.85 * fbm(x * 0.012 + 3, z * 0.012 + 5, 4)) + detail
 }

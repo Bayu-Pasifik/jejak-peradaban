@@ -1,9 +1,10 @@
 import { Suspense, useEffect, useMemo } from 'react'
 import { useThree } from '@react-three/fiber'
-import { Color, Mesh, MeshStandardMaterial, PlaneGeometry, type Material, type WebGLRenderer } from 'three'
+import { Mesh, MeshStandardMaterial, PlaneGeometry, type Material, type WebGLRenderer } from 'three'
 import { LodModel } from '../LodModel'
 import { useDisposableModel } from '../loaders'
 import { track } from '../resources'
+import { groundMaterial } from '../groundMat'
 import { applyTriplanar, P7_TEXTURES } from '../cordoba/triplanar'
 import { WORLDS } from '../../lib/worlds'
 import { getWater } from '../water'
@@ -120,7 +121,7 @@ export function LandmarkWorld({ id, active }: { id: number; active: boolean }) {
   const cfg = LANDMARKS[id]
   const ground = useMemo(() => {
     const geo = track(new PlaneGeometry(2000, 2000).rotateX(-Math.PI / 2))
-    const mat = track(new MeshStandardMaterial({ color: new Color(WORLDS[id].ground), roughness: 1 }))
+    const mat = groundMaterial(WORLDS[id].ground)
     return { geo, mat }
   }, [id])
   useEffect(() => () => { ground.geo.dispose(); ground.mat.dispose() }, [ground])

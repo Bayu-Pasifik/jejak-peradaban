@@ -1,8 +1,9 @@
 import { Suspense, useEffect, useMemo } from 'react'
-import { Color, MeshStandardMaterial, PlaneGeometry } from 'three'
+import { PlaneGeometry } from 'three'
 import { LodModel } from '../LodModel'
 import { useDisposableModel } from '../loaders'
 import { track } from '../resources'
+import { groundMaterial } from '../groundMat'
 import { getWater } from '../water'
 import { WORLDS } from '../../lib/worlds'
 import { BaghdadAtmosphere } from './Atmosphere'
@@ -48,7 +49,7 @@ function Palace({ level }: { level: number }) {
 export function BaghdadWorld({ active }: { active: boolean }) {
   const ground = useMemo(() => {
     const geo = track(new PlaneGeometry(4000, 4000).rotateX(-Math.PI / 2))
-    const mat = track(new MeshStandardMaterial({ color: new Color(WORLDS[3].ground), roughness: 1 }))
+    const mat = groundMaterial(WORLDS[3].ground)
     return { geo, mat }
   }, [])
   useEffect(() => () => { ground.geo.dispose(); ground.mat.dispose() }, [ground])

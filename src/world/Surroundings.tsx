@@ -1,13 +1,14 @@
 import { useEffect, useMemo } from 'react'
-import { BoxGeometry, BufferAttribute, BufferGeometry, Color, ConeGeometry, CylinderGeometry, DynamicDrawUsage, Float32BufferAttribute, IcosahedronGeometry, InstancedMesh, MeshStandardMaterial, Object3D, SphereGeometry } from 'three'
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
+import { BufferAttribute, BufferGeometry, Color, DoubleSide, DynamicDrawUsage, InstancedMesh, MeshStandardMaterial, Object3D } from 'three'
 import { useJejak } from '../store/useJejak'
 import type { Quality } from '../lib/motion'
 import { track } from './resources'
-import { SURROUNDINGS, fbm, heightAt, type Kind, type Scatter, type Surround } from './surroundData'
+import { groundMaterial } from './groundMat'
+import { buildKind } from './sceneryGeo'
+import { SURROUNDINGS, fbm, heightAt, startOf, type Scatter, type Surround } from './surroundData'
 
 const DENSITY: Record<Quality, number> = { ultra: 1, high: 0.8, medium: 0.5, low: 0.25 }
-const SEG: Record<Quality, [number, number]> = { ultra: [160, 44], high: [128, 36], medium: [96, 28], low: [64, 20] }
+const SEG: Record<Quality, [number, number]> = { ultra: [420, 150], high: [300, 100], medium: [180, 60], low: [96, 32] }
 
 function mulberry(seed: number) {
   let a = seed
@@ -36,7 +37,8 @@ function buildTerrain(s: Surround, quality: Quality) {
   const rock = new Color(s.colors[1])
   const high = new Color(s.colors[2])
   for (let i = 0; i <= RS; i++) {
-    const r = s.inner + (s.outer - s.inner) * Math.pow(i / RS, 1.35)
+    const r0 = startOf(s)
+    const r = r0 + (s.outer - r0) * Math.pow(i / RS, 1.5)
     for (let j = 0; j < AS; j++) {
       const a = (j / AS) * Math.PI * 2
       const x = s.center[0] + Math.cos(a) * r
@@ -71,53 +73,6 @@ function buildTerrain(s: Surround, quality: Quality) {
   g.setIndex(idx)
   g.computeVertexNormals()
   return g
-}
-
-// --- benda sebar: dimodelkan dalam meter, titik dasar di y = 0 ---
-function painted(g: BufferGeometry, color: string) {
-  const n = g.toNonIndexed()
-  g.dispose()
-  const c = new Color(color)
-  const arr = new Float32Array(n.attributes.position.count * 3)
-  for (let i = 0; i < arr.length; i += 3) {
-    arr[i] = c.r
-    arr[i + 1] = c.g
-    arr[i + 2] = c.b
-  }
-  n.setAttribute('color', new Float32BufferAttribute(arr, 3))
-  n.deleteAttribute('uv')
-  return n
-}
-const at = (g: BufferGeometry, x: number, y: number, z: number) => g.translate(x, y, z)
-
-function buildKind(kind: Kind): BufferGeometry {
-  const W = '#ffffff'
-  switch (kind) {
-    case 'rock':
-      return painted(new IcosahedronGeometry(1, 0).scale(1.6, 0.8, 1.2).translate(0, 0.35, 0), W)
-    case 'cypress':
-      return mergeGeometries([painted(at(new CylinderGeometry(0.15, 0.2, 1.2, 5), 0, 0.6, 0), '#6b5238'), painted(at(new ConeGeometry(1.1, 7, 6), 0, 4.6, 0), W)])
-    case 'tree':
-      return mergeGeometries([painted(at(new CylinderGeometry(0.18, 0.28, 2.6, 5), 0, 1.3, 0), '#6b5238'), painted(at(new IcosahedronGeometry(2.1, 1).scale(1, 0.85, 1), 0, 3.9, 0), W)])
-    case 'palm': {
-      const parts: BufferGeometry[] = [painted(at(new CylinderGeometry(0.22, 0.4, 9, 5), 0, 4.5, 0), '#8a6a48')]
-      for (let k = 0; k < 7; k++) {
-        const f = new ConeGeometry(0.45, 4.4, 4).rotateZ(Math.PI / 2 + 0.5).translate(2.1, 9.2, 0).rotateY((k / 7) * Math.PI * 2)
-        parts.push(painted(f, W))
-      }
-      return mergeGeometries(parts)
-    }
-    case 'house':
-      return mergeGeometries([painted(at(new BoxGeometry(7, 4.2, 6), 0, 2.1, 0), W), painted(at(new BoxGeometry(7.4, 0.4, 6.4), 0, 4.4, 0), '#8f7e66')])
-    case 'domehouse':
-      return mergeGeometries([painted(at(new BoxGeometry(9, 5.5, 9), 0, 2.75, 0), W), painted(at(new SphereGeometry(4.2, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), 0, 5.5, 0), '#8fa5a0')])
-    case 'minaret':
-      return mergeGeometries([painted(at(new CylinderGeometry(0.9, 1.2, 16, 8), 0, 8, 0), W), painted(at(new CylinderGeometry(1.6, 1.6, 0.5, 8), 0, 13, 0), W), painted(at(new ConeGeometry(1.0, 3.5, 8), 0, 17.8, 0), '#7f9a94')])
-    case 'tent':
-      return painted(at(new ConeGeometry(3.2, 3.8, 7), 0, 1.9, 0), W)
-    case 'tower':
-      return mergeGeometries([painted(at(new BoxGeometry(9, 1, 9), 0, 0.5, 0), W), painted(at(new BoxGeometry(7, 20, 7), 0, 10.5, 0), W)])
-  }
 }
 
 function placeScatter(s: Surround, sc: Scatter, density: number, seed: number) {
@@ -163,8 +118,8 @@ export function Surroundings({ id }: { id: number }) {
   const parts = useMemo(() => {
     if (!cfg) return null
     const terrain = buildTerrain(cfg, quality)
-    const terrainMat = track(new MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0 }))
-    const objMat = track(new MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0 }))
+    const terrainMat = groundMaterial('#ffffff', true)
+    const objMat = track(new MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0, side: DoubleSide }))
     const dens = DENSITY[quality]
     const dummy = new Object3D()
     const meshes = cfg.scatter.map((sc, i) => {
