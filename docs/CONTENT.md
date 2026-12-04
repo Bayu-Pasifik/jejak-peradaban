@@ -98,6 +98,25 @@ Kebutuhan reviu (K1): sejarawan Islam awal dan arkeolog Hijaz: lanskap, rute dag
 - **Perhentian 3: Koin dan bahasa.** "Dinar emas bertuliskan Arab menggantikan koin bergambar." Rujukan: [R4].
 - **Momen emas.** Dekat ke mosaik kaca; cahaya bergeser sepanjang dinding.
 
+#### Riset Dome of the Rock dan Masjid Umayyah (T7.1, belum ditinjau ahli)
+
+Ringkasan dari pencarian web (Britannica, Wikipedia, Smarthistory, Madain Project, Brown University, MIT Dome, Kementerian Kebudayaan Prancis, Archnet); belum dibaca dari karya akademik aslinya.
+
+Kubah Shakhrah (Yerusalem):
+- Selesai AH 72 (691/2 M) menurut prasasti pendiri; mulai dibangun 685/6 (Sibt ibn al-Jawzi) atau 688 (al-Suyuti). Bentuk dasar segi delapan dan kubah kayu bundar dinilai mirip bentuk sekarang. Prasasti dalam kubah diubah pada masa al-Ma'mun (nama al-Malik diganti).
+- TIDAK terkonfirmasi: sisi segi delapan, diameter dan tinggi kubah. Model memakai sisi sekitar 20 m, tinggi sekitar 35 m, diameter kubah sekitar 20 m sebagai nilai ILUSTRATIF.
+
+Masjid Umayyah (Damaskus):
+- Al-Walid I memutuskan membangunnya di bekas katedral Yohanes Pembaptis pada 706; selesai 711 atau 715 (oleh Sulayman) menurut sumber berbeda; periode 705–715 juga disebut. Tapak lebih tua: kuil Hadad, kuil Jupiter Dolichenus, gereja. Peninggalan Yohanes Pembaptis ada di ruang salat timur.
+- Kubah utama (Nisr, Kubah Elang) disebut setinggi 36 m oleh satu sumber; penamaan antar sumber tidak konsisten. TIDAK terkonfirmasi di pencarian ini: ukuran halaman (122 x 50 m sering dikutip), panel mosaik sungai Barada, mosaik berlatar emas. Model memakai ukuran ILUSTRATIF.
+
+Hal yang harus dicegah:
+- Tanpa kaligrafi atau prasasti buatan (prasasti Kufi asli tidak ditiru); mosaik hanya pita emas polos, tanpa figur dan tanpa pemandangan.
+- Jangan menyatakan satu tahun pasti untuk awal pembangunan atau selesai; jangan menyebut menara Umayyah masa kini sebagai asli (menara sekarang dari periode lebih lambat).
+- Penyajian netral untuk Yerusalem dan situs berlapis sejarah.
+
+Kebutuhan reviu (K2): sejarawan arsitektur Umayyah dan arkeolog Levant.
+
 ### Dunia 2 — Baghdad, abad ke-8–13
 - **Pembuka.** "Dibangun 762 sebagai ibu kota baru, kota bundar di tepi Tigris menjadi pusat perdagangan dan pengetahuan." Rujukan: [R6].
 - **Perhentian 1: Penerjemahan.** "Naskah Yunani, Persia, dan India diterjemahkan, dikritik, dan dikembangkan. Penerjemah termasuk Muslim, Kristen, dan lainnya." Fakta: peran Baitul Hikmah diperdebatkan sejarawan; kegiatan penerjemahan besar nyata. Rujukan: [R6], [R7].

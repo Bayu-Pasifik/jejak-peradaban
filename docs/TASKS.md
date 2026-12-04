@@ -102,7 +102,7 @@ Urutan prioritas dunia untuk MVP (K2): 2 Baghdad, 3 Cordoba, 6 Istanbul, 0 Makka
 
 ## Fase 7 — Dunia 1, 4, 5
 
-- [ ] T7.1 Dunia 1: Dome of the Rock dan Masjid Umayyah Damaskus (mosaik emas, kubah) — 30 jam
+- [x] T7.1 Model dunia 1: `tools/blender/dome_rock.py` (segi delapan dengan dinding bercerukan buta, pita ubin polos biru, drum 16 jendela, kubah emas, batu Shakhrah, dua belas tiang dan empat pilar; 2.606 segitiga, tinggi 38,5 m, GLB sumber `blender/export/dome_rock_src.glb`) dan `tools/blender/umayyad_damascus.py` (halaman 122×50 m beraskade dua tingkat di tiga sisi, ruang salat berlorong tiga dengan transep dan Kubah Elang, Kubah Perbendaharaan di atas delapan tiang, empat menara sudut persegi, pita emas polos; 4.268 segitiga, GLB `umayyad_src.glb`). Riset di CONTENT.md, V-72, V-73. Batas jujur: massing ilustratif, ukuran BELUM terkonfirmasi; "mosaik emas" hanya pita warna polos (tanpa figur/tulisan), tanpa tekstur, arkade tipis; belum LOD/dipasang (T7.6) — 30 jam (pekerjaan nyata jauh lebih ringan dari estimasi)
 - [ ] T7.2 Dunia 4: Al-Azhar, al-Qarawiyyin (halaman dan perpustakaan), menara Mamluk, zellij — 34 jam
 - [ ] T7.3 Dunia 5: Registan, observatorium Ulugh Beg (sextant raksasa), Gur-e-Amir — 34 jam
 - [ ] T7.4 Interlude: kamera obscura Ibnu al-Haitham, jam gajah al-Jazari, kompas laut, naskah — 20 jam

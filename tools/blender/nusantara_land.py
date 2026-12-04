@@ -42,13 +42,26 @@ def d_water(x, y):
 def hill(x, y):
     return 8.0 + 95.0 * (max(0.0, y - 150.0) / 650.0) ** 1.3 * (0.7 + 0.3 * math.sin(x / 90.0 + y / 140.0)) + 4.0 * math.sin(x / 33.0) * math.cos(y / 29.0)
 
-def height(x, y):
+# landasan rata untuk Masjid Agung Demak: (pusat x, pusat y, setengah x, setengah y)
+PAD = (170.0, 210.0, 34.0, 28.0)
+
+def base_height(x, y):
     d = d_water(x, y)
     if d < 0:
         return -5.0 + 4.0 * max(0.0, 1 + d / 30.0)
     t = min(1.0, d / 60.0)
     t = t * t * (3 - 2 * t)
     return 0.4 + t * hill(x, y)
+
+def pad_z():
+    return round(base_height(PAD[0], PAD[1]) + 0.3, 2)
+
+def height(x, y):
+    h = base_height(x, y)
+    d = max(abs(x - PAD[0]) - PAD[2], abs(y - PAD[1]) - PAD[3], 0.0)
+    w = 1.0 - min(1.0, d / 40.0)
+    w = w * w * (3 - 2 * w)
+    return h * (1 - w) + pad_z() * w
 
 def tri_hull(bm, length, beam, depth, bow_up=1.3, stations=12, rings=4):
     grid = []
@@ -218,6 +231,8 @@ def build_nusantara(export_path=None, seed=33):
         d = d_water(x, y)
         if not (6 < d < 70):
             continue
+        if abs(x - PAD[0]) < PAD[2] + 25 and abs(y - PAD[1]) < PAD[3] + 25:
+            continue
         z = height(x, y)
         if z < 0.6 or z > 18:
             continue
@@ -247,6 +262,8 @@ def build_nusantara(export_path=None, seed=33):
         z = height(x, y)
         if d < 14 or z < 0.8:
             continue
+        if abs(x - PAD[0]) < PAD[2] + 12 and abs(y - PAD[1]) < PAD[3] + 12:
+            continue
         palm = d < 90 and z < 10 and rnd.random() < 0.7
         tree(bm, x, y, z, rnd, palm)
         trees += 1
@@ -261,7 +278,7 @@ def build_nusantara(export_path=None, seed=33):
     ob = bpy.data.objects.new("Nusantara", me)
     scene.collection.objects.link(ob)
     tris = sum(len(p.vertices) - 2 for p in me.polygons)
-    print("segitiga:", tris, "rumah:", placed, "kapal:", ships, "pohon:", trees)
+    print("segitiga:", tris, "rumah:", placed, "kapal:", ships, "pohon:", trees, "landasan z:", pad_z())
     if export_path:
         bpy.ops.object.select_all(action="DESELECT")
         ob.select_set(True)

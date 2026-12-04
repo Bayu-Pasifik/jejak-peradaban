@@ -46,7 +46,11 @@ const MOVES: Record<number, Move> = {
     target: [v(0, 3, 0), v(0, 3.5, 0), v(0, 3.2, 0), v(-3, 3, 0), v(-23, 4, 16), v(-23, 4, 16), v(-8, 0, 8), v(-10, 2, 6), v(0, 3, 2)],
   },
   8: { pos: [o(14, 5, 1.8), o(10, 0, 2.2)], target: v(0, 3, -4) }, // rendah menyusuri kolam
-  9: { pos: [o(15, -25, 3), o(10, -10, 5)], target: v(0, 3.4, 0) }, // dari sisi laut
+  // 9 Nusantara: sembilan titik antara (t = 0,1 ... 0,9): dari laut mendekati pelabuhan dan jong, naik ke Demak (di tengah), mengitari atap tumpang, lalu naik ke pemandangan luas
+  9: {
+    pos: [v(-14, 7, -30), v(-6, 4, -20), v(-12, 3.5, -8), v(-14, 6, 8), v(-10, 5.5, 12), v(-4, 4.5, 14), v(8, 5, 12), v(14, 8, -2), v(0, 16, 24)],
+    target: [v(-8, 1, -17), v(-10, 1.5, -12), v(0, 3, 0), v(0, 3.5, 0), v(0, 3, 0), v(0, 3, 0), v(0, 3, 0), v(0, 3, 0), v(0, 2, 0)],
+  },
   10: { pos: [o(18, 30, 6), o(20, 60, 10)], target: v(0, 4, 0) }, // menjauh dan naik
   11: { pos: [o(17, -30, 8), o(19, -70, 14)], target: v(0, 3, 0) }, // naik tinggi
 }

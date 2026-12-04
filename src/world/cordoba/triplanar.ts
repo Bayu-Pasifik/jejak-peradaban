@@ -13,7 +13,21 @@ export interface TriSpec {
   /** Pengali kecerahan tekstur (bawaan 1,6); tekstur gelap seperti timah perlu lebih. */
   gain?: number
 }
-export type TriSet = 'cordoba' | 'istanbul'
+export type TriSet = 'cordoba' | 'istanbul' | 'makkah' | 'nusantara'
+
+export const MAKKAH_TEXTURES: Record<string, TriSpec> = {
+  MakRumah: { tex: 'adobe', scale: 0.5, gain: 1.8 },
+  MakTanah: { tex: 'adobe', scale: 0.12, gain: 1.8 },
+  NabLumpur: { tex: 'adobe', scale: 0.5, gain: 1.8 },
+  NabPondasi: { tex: 'adobe', scale: 0.5, gain: 1.8 },
+}
+
+export const NUSANTARA_TEXTURES: Record<string, TriSpec> = {
+  DemakJati: { tex: 'teak', scale: 0.8, gain: 2.2 },
+  DemakSirap: { tex: 'shingle', scale: 0.6, gain: 2.4 },
+  NusKayu: { tex: 'teak', scale: 0.8, gain: 2.2 },
+  NusAtap: { tex: 'shingle', scale: 0.6, gain: 2.4 },
+}
 
 export const ISTANBUL_TEXTURES: Record<string, TriSpec> = {
   HagiaTimah: { tex: 'lead', scale: 0.5, gain: 3.4 },
