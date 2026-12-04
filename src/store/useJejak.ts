@@ -23,7 +23,7 @@ interface JejakState {
   qualityCeiling: Quality // batas atas otomatis dari GPU dan perangkat
   reducedMotion: boolean // prefers-reduced-motion, diperbarui langsung
   saveData: boolean // pengguna meminta hemat data
-  // --- audio (belum ada suara; kerangka untuk fase audio) ---
+  // --- audio (mixer di src/audio/mixer.ts) ---
   muted: boolean
   volume: number // 0..1
   audioStarted: boolean

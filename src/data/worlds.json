@@ -108,7 +108,30 @@
       "approx": false
     },
     "labels": [],
-    "stops": []
+    "stops": [
+      {
+        "id": "dome-rock",
+        "status": "draf",
+        "label": "691/692 M",
+        "heading": "Kubah Shakhrah di Yerusalem",
+        "body": "Kubah Shakhrah di Yerusalem selesai pada 691/692, menurut prasasti pendirinya. Bentuknya segi delapan dengan kubah bundar di atas batu Shakhrah. Model di sini rekonstruksi interpretatif: ukuran disederhanakan, tanpa prasasti, dan hiasan ubinnya polos.",
+        "fact": "Awal pembangunan 685/686 atau 688 menurut sumber berbeda; ukuran tidak dijadikan angka pasti.",
+        "refs": [
+          "R5"
+        ]
+      },
+      {
+        "id": "umayyah-damaskus",
+        "status": "draf",
+        "label": "Sekitar 706–715 M",
+        "heading": "Masjid Umayyah Damaskus",
+        "body": "Al-Walid I memulai Masjid Umayyah di Damaskus pada 706, di bekas katedral Yohanes Pembaptis. Halaman luas dan ruang salatnya bertahan dalam bentuk berlapis. Model di sini interpretatif dan tanpa mosaik figural maupun tulisan; ukurannya disederhanakan.",
+        "fact": "Selesai 711 atau 715 menurut sumber; menara yang berdiri kini lebih muda dari masa Umayyah.",
+        "refs": [
+          "R5"
+        ]
+      }
+    ]
   },
   {
     "id": 3,
@@ -297,7 +320,42 @@
       "approx": true
     },
     "labels": [],
-    "stops": []
+    "stops": [
+      {
+        "id": "azhar",
+        "status": "draf",
+        "label": "970–972 M",
+        "heading": "Al-Azhar di Kairo",
+        "body": "Jawhar al-Siqilli memulai Al-Azhar atas perintah khalifah Fatimiyah al-Mu'izz pada 970; salat Jumat pertama diadakan 22 Juni 972. Pengajaran teratur dicatat sejak sekitar 988. Halaman beraskade di sini rekonstruksi interpretatif, bukan denah terukur.",
+        "fact": "Tahun pengajaran berbeda antar sumber (sekitar 988/989).",
+        "refs": [
+          "R15"
+        ]
+      },
+      {
+        "id": "qarawiyyin",
+        "status": "draf",
+        "label": "859 M",
+        "heading": "Al-Qarawiyyin di Fez",
+        "body": "Masjid al-Qarawiyyin di Fez biasanya ditarikhkan 859. Menurut tradisi, Fatima al-Fihri mendirikannya, tetapi sejarawan meragukan kisah itu. Pengajaran yang jelas tercatat jauh kemudian. Model di sini ilustratif, tanpa tulisan; pola ubinnya geometris polos.",
+        "fact": "Klaim \"universitas tertua yang terus beroperasi\" diperdebatkan antara al-Qarawiyyin dan al-Azhar.",
+        "refs": [
+          "R15"
+        ]
+      },
+      {
+        "id": "haitham",
+        "status": "draf",
+        "label": "Abad ke-11 M",
+        "heading": "Ibnu al-Haitham dan ruang gelap",
+        "body": "Ibnu al-Haitham menulis Kitab al-Manazir tentang optik. Ia berpendapat cahaya merambat lurus dan kita melihat karena cahaya memantul dari benda ke mata. Ruang gelap berlubang jarum di sini hanya ilustrasi percobaannya, bukan alat asli.",
+        "fact": "Tahun hidup (sekitar 965–1040) dan tempat ia bekerja belum diverifikasi di riset ini.",
+        "refs": [
+          "R16"
+        ],
+        "interlude": "obscura"
+      }
+    ]
   },
   {
     "id": 6,
@@ -309,7 +367,41 @@
       "approx": false
     },
     "labels": [],
-    "stops": []
+    "stops": [
+      {
+        "id": "registan",
+        "status": "draf",
+        "label": "1417–1420 M",
+        "heading": "Madrasah Ulugh Beg di Registan",
+        "body": "Madrasah Ulugh Beg di Registan, Samarkand, dibangun pada 1417–1420. Dua madrasah lain dibangun jauh kemudian. Di sini lapangan, portal, dan kubah berusuk biru adalah rekonstruksi interpretatif; mosaik hewan pada Sher-Dor dan semua tulisan sengaja tidak ditiru.",
+        "fact": "Sher-Dor 1619–1636 dan Tilya-Kori 1646–1660; sumber berbeda hingga satu tahun.",
+        "refs": [
+          "R18"
+        ]
+      },
+      {
+        "id": "observatorium",
+        "status": "draf",
+        "label": "1420-an M",
+        "heading": "Observatorium Ulugh Beg",
+        "body": "Ulugh Beg membangun observatorium di Samarkand pada 1420-an. Instrumen besarnya, sextant Fakhri, menyisakan parit dengan dua rel marmer. Observatorium dihancurkan 1449 dan ditemukan kembali 1908. Bentuk bangunan di model ini hanya dugaan ilustratif.",
+        "fact": "Jari-jari sextant sekitar 40 m berasal dari satu sumber informal; bentuk bangunan tidak terawetkan.",
+        "refs": [
+          "R19"
+        ]
+      },
+      {
+        "id": "gur-emir",
+        "status": "draf",
+        "label": "Awal abad ke-15 M",
+        "heading": "Gur-e-Amir",
+        "body": "Gur-e-Amir di Samarkand adalah makam Timur dan keluarganya, termasuk Ulugh Beg. Kubah berusuk turkuaz di atas drum tinggi menjadi ciri khasnya. Model di sini rekonstruksi interpretatif; ukuran dan hiasannya disederhanakan, tanpa tulisan.",
+        "fact": "Tahun pembangunan (sekitar 1403–1404) dan bentuk kubah belum terkonfirmasi di riset ini.",
+        "refs": [
+          "R18"
+        ]
+      }
+    ]
   },
   {
     "id": 7,

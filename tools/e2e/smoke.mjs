@@ -23,7 +23,7 @@ check(true, 'kanvas dan state siap')
 const expected = [
   [0, 0],
   [0.3, 3],
-  [0.55, 6],
+  [0.7, 8],
   [0.99, 11],
 ]
 for (const [f, world] of expected) {

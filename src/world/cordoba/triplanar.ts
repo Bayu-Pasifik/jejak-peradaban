@@ -13,7 +13,7 @@ export interface TriSpec {
   /** Pengali kecerahan tekstur (bawaan 1,6); tekstur gelap seperti timah perlu lebih. */
   gain?: number
 }
-export type TriSet = 'cordoba' | 'istanbul' | 'makkah' | 'nusantara'
+export type TriSet = 'cordoba' | 'istanbul' | 'makkah' | 'nusantara' | 'p7'
 
 export const MAKKAH_TEXTURES: Record<string, TriSpec> = {
   MakRumah: { tex: 'adobe', scale: 0.5, gain: 1.8 },
@@ -27,6 +27,26 @@ export const NUSANTARA_TEXTURES: Record<string, TriSpec> = {
   DemakSirap: { tex: 'shingle', scale: 0.6, gain: 2.4 },
   NusKayu: { tex: 'teak', scale: 0.8, gain: 2.2 },
   NusAtap: { tex: 'shingle', scale: 0.6, gain: 2.4 },
+}
+
+/** Fase 7 (Yerusalem, Damaskus, Kairo, Fez, Samarkand): memakai ulang tekstur Fase 4–6 (stuko, marmer, timah, adobe, kayu); bahan ubin/emas/air dibiarkan polos. */
+export const P7_TEXTURES: Record<string, TriSpec> = {
+  RockBatu: { tex: 'stucco', scale: 0.5 },
+  RockBatuAlam: { tex: 'adobe', scale: 0.3, gain: 1.8 },
+  RockLantai: { tex: 'marble', scale: 0.2 },
+  UmayBatu: { tex: 'stucco', scale: 0.5 },
+  UmayLantai: { tex: 'marble', scale: 0.2 },
+  UmayTimah: { tex: 'lead', scale: 0.5, gain: 3.4 },
+  AzharBatu: { tex: 'stucco', scale: 0.5 },
+  AzharLantai: { tex: 'marble', scale: 0.2 },
+  AzharAtap: { tex: 'adobe', scale: 0.4, gain: 1.8 },
+  QarBatu: { tex: 'stucco', scale: 0.5 },
+  QarLantai: { tex: 'marble', scale: 0.2 },
+  QarKayu: { tex: 'wood', scale: 0.6, gain: 3 },
+  MinStone: { tex: 'stucco', scale: 0.5 },
+  SamBata: { tex: 'adobe', scale: 0.4, gain: 1.8 },
+  SamLantai: { tex: 'adobe', scale: 0.2, gain: 1.8 },
+  SamMarmer: { tex: 'marble', scale: 0.3 },
 }
 
 export const ISTANBUL_TEXTURES: Record<string, TriSpec> = {

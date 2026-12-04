@@ -6,6 +6,7 @@ import { WorldPlaceholder } from '../scenes/WorldPlaceholder'
 import { BaghdadWorld } from './baghdad/BaghdadWorld'
 import { CordobaWorld } from './cordoba/CordobaWorld'
 import { IstanbulWorld } from './istanbul/IstanbulWorld'
+import { LandmarkWorld } from './landmarks/LandmarkWorld'
 import { MakkahWorld } from './makkah/MakkahWorld'
 import { NusantaraWorld } from './nusantara/NusantaraWorld'
 
@@ -27,7 +28,9 @@ export function Streamer() {
   return (
     <>
       {ids.map((id) => (
-        id === 9 ? (
+        id === 2 || id === 5 || id === 6 ? (
+          <LandmarkWorld key={id} id={id} active={id === world} />
+        ) : id === 9 ? (
           <NusantaraWorld key={id} active={id === world} />
         ) : id === 0 ? (
           <MakkahWorld key={id} active={id === world} />

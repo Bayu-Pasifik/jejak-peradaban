@@ -14,6 +14,7 @@ export const PAGES = WORLD_COUNT * 4
 export function ScrollLayer() {
   const ref = useRef<HTMLDivElement>(null)
   const setProgress = useJejak((s) => s.setProgress)
+  const mode = useJejak((s) => s.mode)
 
   useEffect(() => {
     const el = ref.current!
@@ -69,7 +70,7 @@ export function ScrollLayer() {
   }, [setProgress])
 
   return (
-    <div ref={ref} className="scroll-layer" tabIndex={0} role="region" aria-label={t('scroll.aria')}>
+    <div ref={ref} className="scroll-layer" data-explore={mode === 'explore' ? 'true' : 'false'} tabIndex={0} role="region" aria-label={t('scroll.aria')}>
       <div style={{ height: `${PAGES * 100}vh` }} />
     </div>
   )

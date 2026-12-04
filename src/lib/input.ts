@@ -8,6 +8,9 @@ export const input = {
   portal: 0, // kekuatan portal 0..1 (1 tepat di batas dunia)
   mounted: [] as number[], // dunia yang sedang dimuat Streamer
   cam: [0, 0, 0] as [number, number, number], // pose kamera terakhir, untuk uji dan debugging
+  yaw: 0, // mode Jelajah: putaran kamera di sekitar titik pandang (radian), dibatasi
+  pitch: 0,
+  zoom: 1, // pengali jarak kamera ke titik pandang
   pointerX: 0, // -1..1
   pointerY: 0,
   el: null as HTMLElement | null,

@@ -14,6 +14,8 @@ export function Settings() {
   const mode = useJejak((s) => s.qualityMode)
   const quality = useJejak((s) => s.quality)
   const setMode = useJejak((s) => s.setQualityMode)
+  const volume = useJejak((s) => s.volume)
+  const setVolume = useJejak((s) => s.setVolume)
 
   useEffect(() => {
     const d = dlg.current
@@ -38,6 +40,11 @@ export function Settings() {
         </fieldset>
         <p>{t('settings.current', { q: t(`quality.${quality}` as MessageKey) })}</p>
         <p className="credits-note">{t('settings.note')}</p>
+        <label className="volume-row">
+          {t('sound.volume')}
+          <input type="range" min={0} max={1} step={0.05} value={volume} onChange={(e) => setVolume(Number(e.target.value))} />
+        </label>
+        <p className="credits-note">{t('sound.note')}</p>
         <button type="button" className="credits-close" onClick={closeDialog}>{t('credits.close')}</button>
       </dialog>
     </>

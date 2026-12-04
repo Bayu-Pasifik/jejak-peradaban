@@ -27,6 +27,9 @@
     "e2e:surgical": "node tools/e2e/surgical.mjs",
     "e2e:istanbul": "node tools/e2e/istanbul.mjs",
     "e2e:phase6": "node tools/e2e/phase6.mjs",
+    "e2e:phase7": "node tools/e2e/phase7.mjs",
+    "e2e:audio": "node tools/e2e/audio.mjs",
+    "e2e:explore": "node tools/e2e/explore.mjs",
     "e2e:interludes": "node tools/e2e/interludes.mjs",
     "stars:astrolabe": "node tools/stars/astrolabe-stars.mjs"
   },
