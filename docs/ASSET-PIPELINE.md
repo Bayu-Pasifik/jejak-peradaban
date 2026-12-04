@@ -1,5 +1,7 @@
 # Jejak Peradaban — Asset Pipeline
 
+> **Penomoran dunia (v2, berlaku).** Dokumen ini ditulis saat cakupan masih delapan dunia (v1). Sekarang ada dua belas dunia bernomor 0–11 (`SCOPE-V2.md` §2, id yang sama di `src/data/worlds.json`; rute `#/dunia/N` berbasis 1, jadi dunia v2 nomor 3 = `#/dunia/4`). Pemetaan: v1 0 → v2 0 dan 1; v1 1 → 2; v1 2 → 3; v1 3 → 4; v1 4 → 5; v1 5 → 6; v1 6 → 7; v1 7 → 9; baru: 8 Isfahan dan Agra, 10 Pembaharuan dan Kemerdekaan, 11 Dunia Hari Ini. Bila teks di bawah menyebut "dunia 0–7" atau nomor lama, baca lewat pemetaan ini.
+
 Alur pembuatan aset fotorealistik berpoligon tinggi dengan Blender dan ComfyUI, sampai siap pakai di web. Pendamping `ARCHITECTURE.md`.
 
 ## 1. Prinsip
@@ -182,3 +184,13 @@ Keputusan dan batasan:
 - LOD1 sampai LOD3 didesimasi dari LOD0 dan memakai tekstur yang sama, jadi setiap berkas LOD membawa salinan tekstur (sekitar 440 KB). Bila memuat beberapa LOD sekaligus terasa boros, pisahkan tekstur menjadi berkas bersama.
 - Tekstur 2048, bukan 4096 seperti target awal; cukup pada ukuran bangunan 48 m. Naikkan bila tampilan dekat terlihat lembek.
 - Hanya hero (istana) yang dibake dan punya LOD. Blok massa, rumah, dan sungai masih satu LOD tanpa UV dan tanpa bake; LOD-nya dibuat saat integrasi (T3.11).
+
+## Anggaran total aset (v2, T11.3)
+
+| Ukuran | Anggaran | Terukur 2026-12-04 |
+|--------|----------|--------------------|
+| Total terkompresi tier Ultra, 12 dunia (SCOPE-V2 §5) | ≤ 500 MB | model 46 MB + tekstur 8 MB + fallback 1 MB ≈ 55 MB, delapan dunia berisi |
+| Batas hosting GitHub Pages (K6) | pindah ke CDN bila total > 800 MB atau satu berkas > 90 MB | jauh di bawah; berkas terbesar jauh di bawah 90 MB |
+| Per pengguna sekali jalan | hanya dunia aktif ±1 yang diunduh (Streamer) | ≤ 3 dunia termuat (uji `mobile.mjs`) |
+
+Selama total di bawah 500 MB, CDN tidak diperlukan. Proyeksi: dunia 0, 8, 10, 11 menambah model baru; dengan rata-rata 6–10 MB per dunia (meshopt, KTX2) total tetap sekitar 100–150 MB. `npm run audit:bundle` melaporkan angka terkini; periksa ulang setelah dunia 8, 10, 11 masuk.

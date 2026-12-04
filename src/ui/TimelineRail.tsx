@@ -13,6 +13,13 @@ export function jumpToWorld(w: number) {
   jumpTo((world + LAND_T) / WORLD_COUNT)
 }
 
+/** Tiga era rel: Awal (dunia 0–2), Klasik (3–9), Modern (10–11). Indeks dunia pertama tiap era menampilkan label kelompok. */
+const ERAS: { from: number; key: 'rail.era.awal' | 'rail.era.klasik' | 'rail.era.modern' }[] = [
+  { from: 0, key: 'rail.era.awal' },
+  { from: 3, key: 'rail.era.klasik' },
+  { from: 10, key: 'rail.era.modern' },
+]
+
 /** Peta tombol ke indeks dunia: 1–9, 0 = 10, '-' = 11, '=' = 12. */
 const KEY_WORLD: Record<string, number> = { '1': 0, '2': 1, '3': 2, '4': 3, '5': 4, '6': 5, '7': 6, '8': 7, '9': 8, '0': 9, '-': 10, '=': 11 }
 
@@ -46,7 +53,10 @@ export function TimelineRail() {
     <nav className="rail" aria-label={t('rail.aria')}>
       <ol>
         {WORLDS.map((w) => (
-          <li key={w.id}>
+          <li key={w.id} data-era-start={ERAS.some((e) => e.from === w.id) ? 'true' : undefined}>
+            {ERAS.filter((e) => e.from === w.id).map((e) => (
+              <span key={e.key} className="rail-group" aria-hidden="true">{t(e.key)}</span>
+            ))}
             <button
               type="button"
               className="rail-tick"

@@ -157,8 +157,28 @@ Status: `belum` | `terverifikasi` | `diperdebatkan` (ditulis dengan kata hati-ha
 | FC-049 | Kartu tokoh Ulugh Beg (abad ke-15): Instrumen besarnya, sextant Fakhri, hanya menyisakan parit dan dua rel marmer. | 6 | R18, R19 | lihat V-21 | kartu `ulugh`; draf |
 | FC-050 | Kartu karya Zij-i Sultani (abad ke-15): Rincian isi dan tahun penyelesaian belum diverifikasi di riset ini. | 6 | R19 | lihat V-21 | kartu `zij`; draf |
 | FC-051 | Kartu tokoh Piri Reis (peta 1513): Peta yang ditampilkan adalah foto dokumen asli (domain publik). | 7 | R22, R38 | lihat V-24, V-66 | kartu `piri`; draf |
+| FC-052 | Nabi lahir sekitar 570 M (Tahun Gajah), menikah dengan Khadijah sekitar 595 | 0 | R1, R2 | diperdebatkan (V-01, V-02) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-053 | Peristiwa Hajar Aswad dan gelar al-Amin; Ka'bah dibangun ulang Quraisy sekitar 605/608 | 0 | R2 | terverifikasi sebagian (V-03, V-68) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-054 | Perdagangan Quraisy: koridor Yaman–Syam, ilaf, kafilah | 0 | R1 | diperdebatkan (V-51, V-67) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-055 | Wahyu pertama di Gua Hira 610; Al-Alaq (96):1–5 | 1 | R2 | terverifikasi (V-33) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-056 | Piagam Madinah | 1 | R2 | diperdebatkan (V-34) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-057 | Badr 624, Hudaibiyah 628, Fathu Makkah 630, wafat 632 | 1 | R2 | terverifikasi (V-04) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-058 | Khulafaur Rasyidin: Abu Bakar 632–634, Umar 634–644, Utsman 644–656, Ali 656–661 | 2 | R2 | terverifikasi (V-35) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-059 | Penyatuan mushaf masa Utsman | 2 | R2 | diperdebatkan (V-28) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-060 | Safawi 1501–1736; Mughal 1526–1857 | 8 | R26, R27 | terverifikasi dengan catatan (V-38) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-061 | Masjid Imam Isfahan dan Naqsh-e Jahan | 8 | R26 | diperdebatkan (V-26, V-36) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-062 | Taj Mahal (Shah Jahan) | 8 | R27 | terverifikasi dengan catatan (V-25) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-063 | Fatehpur Sikri (Akbar) | 8 | R27 | terverifikasi (V-46) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-064 | Jama Masjid Delhi (Shah Jahan) | 8 | R27 | BELUM (V-47) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-065 | Percetakan Bulaq | 10 | R29 | terverifikasi (V-29) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-066 | NU 1926, Muhammadiyah 1912, Resolusi Jihad 22 Oktober 1945 | 10 | R30 | terverifikasi (V-44) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-067 | Masjid Istiqlal: sayembara 1955, batu pertama 1961, peresmian 1978 | 10 | R31 | terverifikasi (V-08) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-068 | Perluasan Masjidil Haram; perluasan modern Masjid Nabawi | 11 | R32 | terverifikasi dengan catatan (V-49), BELUM (V-50) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-069 | Nobel Salam 1979, Zewail 1999; Fields Medal Mirzakhani 2014 | 11 | R34 | terverifikasi (V-30) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-070 | Populasi Muslim dunia | 11 | R34 | KOREKSI, tahun sumber wajib (V-09) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-071 | Aga Khan Award for Architecture | 11 | R33 | terverifikasi (V-55) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
 
-Tabel dihasilkan dari `src/data/worlds.json` dan `src/data/figures.json` (satu baris per perhentian dan kartu) dan dipetakan ke `docs/VERIFICATION.md`. Status "terverifikasi" berarti beberapa sumber umum sepakat (bukan verifikasi akademik, lihat VERIFICATION.md). Baris FC-001…FC-018 lama digantikan. Klaim yang hanya ada di CONTENT.md dan belum menjadi perhentian tidak dimasukkan.
+Tabel dihasilkan dari `src/data/worlds.json` dan `src/data/figures.json` (satu baris per perhentian dan kartu) dan dipetakan ke `docs/VERIFICATION.md`. Status "terverifikasi" berarti beberapa sumber umum sepakat (bukan verifikasi akademik, lihat VERIFICATION.md). Baris FC-001…FC-018 lama digantikan. FC-052 dan seterusnya adalah klaim rencana untuk dunia 0, 1, 2, 8, 10, 11 yang belum punya perhentian lengkap; dicatat agar verifikasi tidak tertinggal saat naskah ditulis (rujukan R26–R34 sudah terdaftar di §5).
 
 ## 7. Pencatatan aset buatan sendiri
 

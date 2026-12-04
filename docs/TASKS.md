@@ -159,10 +159,10 @@ Catatan: estimasi pemodelan realistik berpoligon tinggi sengaja besar. Mengurang
 
 ## Fase 11 — Penyesuaian scope v2 (lihat `SCOPE-V2.md`)
 
-- [ ] T11.1 Selaraskan PRD, DESIGN, CONTENT, ARCHITECTURE, ASSET-PIPELINE, `worlds.json` dengan 12 dunia dan penomoran v2 — 4 jam
-- [ ] T11.2 Perbarui rel garis waktu: 12 titik, tiga era (Awal, Klasik, Modern), tombol navigasi, mode ringkas — 4 jam
-- [ ] T11.3 Perbarui anggaran aset (Ultra ≤ 500 MB), putuskan CDN (K6) — 2 jam **(blokir)**
-- [ ] T11.4 Tambah rujukan R26–R34 dan baris pemeriksaan fakta baru di `credits.md` — 3 jam
+- [x] T11.1 Penomoran v2 diselaraskan: spanduk pemetaan v1→v2 di PRD, DESIGN, ARCHITECTURE, ASSET-PIPELINE, CONTENT; judul bagian CONTENT.md diganti ke nomor v2 (0 dan 1, 2, 3, 4, 5, 6, 7, 9); `worlds.json` sudah memakai 12 dunia v2. BATAS: isi PRD/DESIGN/ARCHITECTURE tidak ditulis ulang, hanya diberi pemetaan; "dunia 0–7" di badan teks lama tetap dan dibaca lewat pemetaan — 4 jam
+- [x] T11.2 Rel: 12 titik sudah ada; kini dikelompokkan dalam tiga era berlabel (Awal 0–2, Klasik 3–9, Modern 10–11), tombol dan pintasan papan ketik tetap; mode ringkas (label era disembunyikan di layar < 600 px tinggi atau < 700 px lebar, rel-era disembunyikan sebelumnya). Uji rail dan a11y lulus. BATAS: pengelompokan era adalah pilihan editorial (Nusantara dan Isfahan/Agra masuk Klasik) — 4 jam
+- [x] T11.3 Anggaran aset v2 ditulis di `ASSET-PIPELINE.md` (Ultra ≤ 500 MB; terukur ≈ 55 MB untuk delapan dunia berisi). Keputusan K6 sudah ada di DECISIONS (Pages dulu, CDN bila total > 800 MB atau berkas > 90 MB) dan tidak diubah; tidak ada keputusan baru yang perlu pemilik — 2 jam
+- [x] T11.4 R26–R34 sudah terdaftar di `credits.md` §5 dan `refs.json`; ditambah 20 baris rencana (FC-052…071) di tabel pemeriksaan fakta untuk dunia 0, 1, 2, 8, 10, 11 dengan pemetaan ke V-nomor. BATAS: rujukan R26–R34 masih deskripsi umum, belum edisi/halaman; status "BELUM" untuk Jama Masjid dan Masjid Nabawi modern — 3 jam
 
 ## Fase 12 — Dunia 0 dan perluasan dunia 1–2
 

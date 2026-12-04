@@ -1,5 +1,7 @@
 # Jejak Peradaban — Content
 
+> **Penomoran dunia (v2, berlaku).** Judul bagian di bawah sudah disesuaikan ke penomoran v2; dokumen ini awalnya ditulis saat cakupan masih delapan dunia (v1). Sekarang ada dua belas dunia bernomor 0–11 (`SCOPE-V2.md` §2, id yang sama di `src/data/worlds.json`; rute `#/dunia/N` berbasis 1, jadi dunia v2 nomor 3 = `#/dunia/4`). Pemetaan: v1 0 → v2 0 dan 1; v1 1 → 2; v1 2 → 3; v1 3 → 4; v1 4 → 5; v1 5 → 6; v1 6 → 7; v1 7 → 9; baru: 8 Isfahan dan Agra, 10 Pembaharuan dan Kemerdekaan, 11 Dunia Hari Ini. Bila teks di bawah menyebut "dunia 0–7" atau nomor lama, baca lewat pemetaan ini.
+
 Naskah, garis waktu, aturan adab, dan standar akurasi. Semua isi di sini berstatus **draf yang harus diverifikasi** terhadap rujukan sebelum rilis (lihat §8 dan `credits.md`). Tanggal dan angka bertanda "±" atau "sekitar" memang diperselisihkan atau tidak pasti dan harus ditulis demikian di antarmuka.
 
 ## 1. Nada dan sudut pandang
@@ -62,7 +64,7 @@ Naskah, garis waktu, aturan adab, dan standar akurasi. Semua isi di sini berstat
 
 Format: label era, judul, isi (≤ 60 kata), fakta kunci, rujukan (kode di `credits.md` §5).
 
-### Dunia 0 — Makkah dan Madinah, abad ke-7
+### Dunia 0 dan 1 — Makkah dan Madinah, abad ke-7
 - **Pembuka.** "Di lembah berbatu ini, jalur kafilah menghubungkan Yaman dan Syam. Kota kecil menjadi titik pertemuan pedagang, penyair, dan gagasan." Fakta: Makkah berada di jalur dagang antara Yaman dan Syam. Rujukan: [R1], [R2].
 - **Perhentian 1: Wahyu.** "Pada awal abad ke-7, wahyu pertama turun: Iqra, bacalah." Teks Arab Al-Alaq (96):1 dari Tanzil, berlabel surah dan ayat. Fakta: kata pertama wahyu adalah perintah membaca. Rujukan: [Q1].
 - **Perhentian 2: Hijrah, 622.** "Perjalanan ke Yatsrib mengubah kota itu menjadi Madinah. Tahun hijrah menjadi awal kalender Hijriah." Fakta: kalender Hijriah ditetapkan pada masa Khalifah Umar. Rujukan: [R2].
@@ -91,7 +93,7 @@ Hal yang harus dicegah:
 
 Kebutuhan reviu (K1): sejarawan Islam awal dan arkeolog Hijaz: lanskap, rute dagang, bentuk Ka'bah dan masjid awal.
 
-### Dunia 1 — Damaskus dan Yerusalem, abad ke-7–8
+### Dunia 2 — Damaskus dan Yerusalem, abad ke-7–8
 - **Pembuka.** "Ibu kota berpindah ke Damaskus. Bahasa Arab menjadi bahasa administrasi, koin disatukan, arsitektur menemukan bahasa sendiri." Rujukan: [R4].
 - **Perhentian 1: Dome of the Rock (691–692).** "Salah satu bangunan monumental Islam paling awal yang masih berdiri." Fakta: kubah emas dan mosaik; prasasti di bagian dalam. Teks prasasti hanya dirender bila diverifikasi dari sumber. Rujukan: [R5].
 - **Perhentian 2: Masjid Umayyah (sekitar 706–715).** "Mosaik kaca emas yang menggambarkan taman dan kota tanpa sosok manusia." Rujukan: [R5].
@@ -117,7 +119,7 @@ Hal yang harus dicegah:
 
 Kebutuhan reviu (K2): sejarawan arsitektur Umayyah dan arkeolog Levant.
 
-### Dunia 2 — Baghdad, abad ke-8–13
+### Dunia 3 — Baghdad, abad ke-8–13
 - **Pembuka.** "Dibangun 762 sebagai ibu kota baru, kota bundar di tepi Tigris menjadi pusat perdagangan dan pengetahuan." Rujukan: [R6].
 - **Perhentian 1: Penerjemahan.** "Naskah Yunani, Persia, dan India diterjemahkan, dikritik, dan dikembangkan. Penerjemah termasuk Muslim, Kristen, dan lainnya." Fakta: peran Baitul Hikmah diperdebatkan sejarawan; kegiatan penerjemahan besar nyata. Rujukan: [R6], [R7].
 - **Perhentian 2: Al-Khwarizmi.** "Dari kitabnya lahir istilah *aljabar*; dari namanya, *algoritma*." Fakta: karya dasar tentang penyelesaian persamaan. Rujukan: [R8].
@@ -149,7 +151,7 @@ Rujukan sementara (belum masuk credits.md sebagai kode R):
 - Britannica, "Bayt al-Hikmah": https://www.britannica.com/place/Bayt-al-Hikmah
 - Gutas, *Greek Thought, Arabic Culture* (Routledge, 1998): rujukan R7 di credits.md.
 
-### Dunia 3 — Cordoba dan Granada, abad ke-8–15
+### Dunia 4 — Cordoba dan Granada, abad ke-8–15
 - **Pembuka.** "Di ujung barat dunia Islam, Cordoba menjadi salah satu kota terbesar Eropa dengan perpustakaan, taman, dan jalan berpenerangan." Hati-hati: angka "perpustakaan 400 ribu jilid" tidak dapat dibuktikan dan sebagian sejarawan meragukannya; jangan dipakai sebagai fakta. Klaim "jalan berpenerangan" belum diverifikasi. Rujukan: [R10].
 - **Perhentian 1: Mezquita.** "Pilar dan lengkung ganda merah-putih; dibangun dan diperluas selama lebih dari dua abad." Rujukan: [R11].
 - **Perhentian 2: Az-Zahrawi.** "Ensiklopedi at-Tasrif memuat ratusan alat bedah dengan gambar." Interlude: set alat. Rujukan: [R12].
@@ -184,7 +186,7 @@ Kebutuhan reviu (K5): sejarawan Andalusia atau arsitektur Islam: urutan tahap, t
 
 Rujukan sementara: Panduan resmi Mezquita-Catedral de Córdoba (mezquita-catedraldecordoba.es, halaman "Ampliación de Abderramán II" dan "Ampliación de Alhaken II"); Smarthistory, "The Great Mosque of Córdoba"; Met Museum, "The Spanish Umayyads" dan "Nasrid Rule in Spain"; Wikipedia "Court of the Lions" (hanya penunjuk awal). Kode R11 dan R14 di credits.md.
 
-### Dunia 4 — Kairo dan Fez, abad ke-9–13
+### Dunia 5 — Kairo dan Fez, abad ke-9–13
 - **Pembuka.** "Dua kota, dua lembaga ilmu: al-Qarawiyyin (859) dan al-Azhar (970–972)." Rujukan: [R15].
 - **Perhentian 1: Fatima al-Fihri.** "Seorang perempuan mendirikan masjid dan madrasah yang menjadi universitas." Rujukan: [R15]. (Catatan terverifikasi: Wikipedia, UNESCO, dan Guinness menyebutnya institusi pendidikan tinggi tertua yang beroperasi terus, tetapi kisah bahwa Fatima al-Fihri mendirikan universitasnya bersifat tradisi dan diragukan sejarawan. Tulis: "Menurut tradisi, didirikan sebagai masjid oleh Fatima al-Fihri".)
 - **Perhentian 2: Ibnu al-Haitham.** "Melalui eksperimen dengan ruang gelap, ia menunjukkan bahwa kita melihat karena cahaya memantul ke mata." Interlude: kamera obscura. Rujukan: [R16].
@@ -213,7 +215,7 @@ Hal yang harus dicegah:
 
 Kebutuhan reviu (K3): sejarawan Fatimiyah/Mamluk dan sejarawan Maroko (Idrisiyah–Marinid).
 
-### Dunia 5 — Samarkand, abad ke-14–15
+### Dunia 6 — Samarkand, abad ke-14–15
 - **Pembuka.** "Persimpangan Jalur Sutra; di bawah Timur dan keturunannya, kota dipenuhi ubin biru." Rujukan: [R18].
 - **Perhentian 1: Registan.** "Madrasah Ulugh Beg selesai sekitar 1420." Rujukan: [R18].
 - **Perhentian 2: Ulugh Beg dan bintang.** "Sebuah observatorium dengan sextant raksasa menghasilkan katalog bintang yang akurat untuk zamannya." Rujukan: [R19].
@@ -238,7 +240,7 @@ Hal yang harus dicegah:
 
 Kebutuhan reviu (K4): sejarawan Timurid dan arsitektur Asia Tengah; sejarawan astronomi (Ulugh Beg).
 
-### Dunia 6 — Istanbul, abad ke-15–17
+### Dunia 7 — Istanbul, abad ke-15–17
 - **Pembuka.** "1453: kota yang lama menjadi pusat Bizantium menjadi ibu kota Utsmani." Netral dan faktual. Rujukan: [R20].
 - **Perhentian 1: Hagia Sophia.** "Dibangun pada abad ke-6, menjadi masjid pada 1453; kubahnya memengaruhi arsitektur masjid Utsmani." Rujukan: [R20], [R21].
 - **Perhentian 2: Sinan.** "Arsitek Mimar Sinan merancang Sulaymaniyah (1550–1557) dengan kubah besar dan empat menara." Rujukan: [R21].
@@ -272,7 +274,7 @@ Kebutuhan reviu (K5): sejarawan arsitektur Bizantium dan Utsmani: urutan penamba
 
 Rujukan sementara: World History Encyclopedia "Hagia Sophia"; Britannica "Hagia Sophia" dan "Suleymaniye Mosque"; Columbia MCAH "The Collapse of Hagia Sophia"s First Dome"; Archnet "Süleymaniye Külliyesi"; Kementerian Kebudayaan dan Pariwisata Turki. Kode R20 dan R21 di credits.md.
 
-### Dunia 7 — Nusantara, abad ke-13–17
+### Dunia 9 — Nusantara, abad ke-13–17
 - **Pembuka.** "Islam tiba lewat jalur dagang laut dan berakar bersama budaya setempat." Rujukan: [R23].
 - **Perhentian 1: Samudra Pasai.** "Salah satu kesultanan Islam awal di Asia Tenggara; makam dan nisan menjadi bukti tertulis." Rujukan: [R23].
 - **Perhentian 2: Masjid Agung Demak.** "Atap tumpang bersusun tiga dan tiang soko guru; perpaduan tradisi lokal dan Islam." Rujukan: [R24].
