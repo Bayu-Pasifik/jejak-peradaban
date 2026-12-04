@@ -191,6 +191,28 @@ Rujukan sementara: Panduan resmi Mezquita-Catedral de Córdoba (mezquita-catedra
 - **Perhentian 3: Al-Jazari.** "Insinyur mesin air dan jam; automata." Interlude: jam gajah (model interpretatif dari gambar naskah). Rujukan: [R17].
 - **Momen emas.** Partikel debu dalam berkas cahaya di halaman madrasah.
 
+#### Riset Al-Azhar, al-Qarawiyyin, menara Mamluk, zellij (T7.2, belum ditinjau ahli)
+
+Ringkasan dari pencarian web (Wikipedia, MIT 4.615, Smarthistory, World History Encyclopedia, tilingsearch MIT, Met Museum); belum dibaca dari karya akademik aslinya.
+
+Al-Azhar (Kairo):
+- Dibangun atas perintah Jawhar al-Siqilli untuk khalifah Fatimiyah al-Mu'izz; dimulai 4 April 970, salat Jumat pertama 22 Juni 972. Pengajaran terorganisasi sejak sekitar 988/989 (sumber berbeda). Pada masa Ayyubiyah merosot sementara. Klaim "universitas tertua yang terus beroperasi" diperdebatkan antara al-Azhar dan al-Qarawiyyin.
+
+Al-Qarawiyyin (Fez):
+- Masjid biasanya ditarikhkan 859 M (245 H; sumber lain 857–859). Pendirian oleh Fatima al-Fihri sebagai universitas diragukan sebagai fakta: tidak ada bagian masjid sekarang yang lebih tua dari abad ke-10, bukti jelas pengajaran paling awal sekitar 1121 atau masa Murabithun (1040–1147). Perpustakaan dipugar 2012 dan dibuka kembali 2016 (satu sumber; temuan naskah Fatima diragukan).
+
+Zellij dan Marinid:
+- Marinid (akhir abad ke-13, terutama abad ke-14) membangun madrasah di sekitar al-Qarawiyyin dan memakai zellij (mosaik ubin geometris) secara luas; madrasah al-Attarin selesai 1325 (satu sumber berkualitas rendah; periksa ke rujukan standar).
+
+Menara Mamluk:
+- TIDAK dicari di pencarian ini: tarikh dan ciri menara Mamluk tertentu. Model memakai menara bertiga tingkat (persegi, segi delapan, bundar berkubah kecil) sebagai bentuk ILUSTRATIF yang lazim, tanpa mengaitkannya dengan satu bangunan.
+
+Hal yang harus dicegah:
+- Jangan menyebut Fatima al-Fihri sebagai pendiri universitas tanpa catatan perdebatan; jangan menyatakan "universitas tertua di dunia" sebagai fakta tunggal.
+- Pola zellij hanya geometris (bintang dan poligon); tanpa kaligrafi, tanpa tulisan, tanpa figur.
+
+Kebutuhan reviu (K3): sejarawan Fatimiyah/Mamluk dan sejarawan Maroko (Idrisiyah–Marinid).
+
 ### Dunia 5 — Samarkand, abad ke-14–15
 - **Pembuka.** "Persimpangan Jalur Sutra; di bawah Timur dan keturunannya, kota dipenuhi ubin biru." Rujukan: [R18].
 - **Perhentian 1: Registan.** "Madrasah Ulugh Beg selesai sekitar 1420." Rujukan: [R18].
