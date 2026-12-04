@@ -220,6 +220,24 @@ Kebutuhan reviu (K3): sejarawan Fatimiyah/Mamluk dan sejarawan Maroko (Idrisiyah
 - **Perhentian 3: Ubin turkuaz.** "Glasir, teknik pembakaran, dan pola geometris." Interlude: rosette berpola. Rujukan: [R18].
 - **Momen emas.** Langit jam biru; pola ubin membesar menjadi portal.
 
+#### Riset Registan, observatorium Ulugh Beg, Gur-e-Amir (T7.3, belum ditinjau ahli)
+
+Ringkasan dari pencarian web (Wikipedia, ArchNet, UNLV, Stanford, situs wisata); belum dibaca dari karya akademik aslinya.
+
+Registan:
+- Tiga madrasah: Ulugh Beg 1417–1420, Sher-Dor 1619–1636 (satu sumber 1618–1636; satu sumber salah menulis 1515–1631), Tilya-Kori 1646–1660 (satu sumber 1647–1660). Sher-Dor diperintahkan Yalangtush Bakhodur. Fasad Sher-Dor memuat mosaik hewan-dan-matahari berwujud harimau; mosaik itu TIDAK ditiru.
+
+Observatorium Ulugh Beg:
+- Dibangun 1420-an; dihancurkan 1449 dan ditemukan kembali 1908. Hanya bagian bawah sextant (mungkin kuadran) yang tersisa: dua rel marmer di parit. Jari-jari sextant Fakhri 40 m berasal dari satu halaman informal (UNLV); bentuk bangunan di atas tanah tidak terawetkan, jadi silinder tiga tingkat di model hanya ILUSTRATIF.
+
+Gur-e-Amir:
+- Tidak terkonfirmasi di pencarian ini: tahun pembangunan (sekitar 1403–1404 sering dikutip) dan bentuk kubah berusuk turkuaz. Makam Timur dan putra serta cucunya (termasuk Ulugh Beg) ada di sini (satu sumber).
+
+Hal yang harus dicegah:
+- Jangan meniru mosaik harimau Sher-Dor; tanpa kaligrafi/tulisan; jangan menyatakan bentuk observatorium sebagai fakta; jangan menyatakan 1403 sebagai pasti bagi Gur-e-Amir.
+
+Kebutuhan reviu (K4): sejarawan Timurid dan arsitektur Asia Tengah; sejarawan astronomi (Ulugh Beg).
+
 ### Dunia 6 — Istanbul, abad ke-15–17
 - **Pembuka.** "1453: kota yang lama menjadi pusat Bizantium menjadi ibu kota Utsmani." Netral dan faktual. Rujukan: [R20].
 - **Perhentian 1: Hagia Sophia.** "Dibangun pada abad ke-6, menjadi masjid pada 1453; kubahnya memengaruhi arsitektur masjid Utsmani." Rujukan: [R20], [R21].
