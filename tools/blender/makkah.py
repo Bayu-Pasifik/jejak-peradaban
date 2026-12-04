@@ -39,6 +39,7 @@ def sphere(bm, cx, cy, cz, rx, ry, rz, mi, seg=8, rings=5):
 # ukuran adegan: lembah memanjang pada sumbu x, 900 x 700 m
 HX, HY = 450.0, 350.0
 FLAT_R = 70.0   # dasar lembah rata di sekitar Ka'bah
+PAD = (180.0, -5.0, 28.0)  # pusat x, y dan radius landasan datar untuk masjid awal Madinah
 
 def _noise(x, y):
     return (math.sin(x * 0.021 + 1.3) * math.cos(y * 0.017) + 0.6 * math.sin(x * 0.047 - y * 0.039 + 0.7) + 0.35 * math.sin(x * 0.11 + y * 0.09)) / 1.95
@@ -52,7 +53,12 @@ def height(x, y):
     d = math.hypot(x, y)
     w = 1.0 - min(1.0, max(0.0, (d - FLAT_R) / 90.0))
     w = w * w * (3 - 2 * w)
-    return h * (1 - w) + 0.0 * w
+    h = h * (1 - w)
+    # landasan rata untuk masjid awal Madinah (ditampilkan terpisah di diorama, bukan skala jarak Makkah-Madinah)
+    dp = math.hypot(x - PAD[0], y - PAD[1])
+    wp = 1.0 - min(1.0, max(0.0, (dp - PAD[2]) / 30.0))
+    wp = wp * wp * (3 - 2 * wp)
+    return h * (1 - wp)
 
 def in_track(x, y):
     """Jalur kafilah: alur melengkung sepanjang dasar lembah."""
@@ -116,7 +122,7 @@ def houses(bm, rnd, n=130):
         x = rnd.uniform(-HX * 0.8, HX * 0.8)
         y = rnd.uniform(-HY * 0.5, HY * 0.5)
         d = math.hypot(x, y)
-        if d < 45 or d > 230 or in_track(x, y):
+        if d < 45 or d > 230 or in_track(x, y) or math.hypot(x - PAD[0], y - PAD[1]) < PAD[2] + 25:
             continue
         z = height(x, y)
         if z > 22:
@@ -136,7 +142,7 @@ def palms(bm, rnd, n=60):
         x = rnd.uniform(-HX * 0.8, HX * 0.8)
         y = rnd.uniform(-HY * 0.45, HY * 0.45)
         d = math.hypot(x, y)
-        if d < 60 or in_track(x, y) or height(x, y) > 14:
+        if d < 60 or in_track(x, y) or height(x, y) > 14 or math.hypot(x - PAD[0], y - PAD[1]) < PAD[2] + 20:
             continue
         z = height(x, y)
         s = rnd.uniform(0.8, 1.3)

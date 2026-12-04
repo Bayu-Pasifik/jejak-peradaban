@@ -5,7 +5,7 @@ import { classifyGpu, rendererString } from '../lib/gpu'
 import { Bloom, EffectComposer, ToneMapping, Vignette } from '@react-three/postprocessing'
 import { ToneMappingMode } from 'postprocessing'
 import { Color, Fog, Vector3, type DirectionalLight } from 'three'
-import { FOG_START, THEME_END, WORLDS } from '../lib/worlds'
+import { FOG_START, THEME_END, THEME_RANGE, WORLDS } from '../lib/worlds'
 import { WorldController } from '../world/WorldController'
 import { Streamer } from '../world/Streamer'
 import { PortalTransition } from '../world/PortalTransition'
@@ -40,7 +40,8 @@ function Environment() {
     const k = 1 - Math.exp(-dt * 3)
     // dunia berganti waktu (Istanbul): tema bergeser dari awal ke akhir mengikuti t lokal; selain itu tema tetap
     const end = THEME_END[input.world]
-    const tod = end ? smooth(0.1, 0.92, input.t) : 0
+    const range = THEME_RANGE[input.world] ?? [0.1, 0.92]
+    const tod = end ? smooth(range[0], range[1], input.t) : 0
     skyTarget.set(w.sky)
     if (end) skyTarget.lerp(endColor.set(end.sky), tod)
     sky.lerp(skyTarget, k)

@@ -6,6 +6,7 @@ import { WorldPlaceholder } from '../scenes/WorldPlaceholder'
 import { BaghdadWorld } from './baghdad/BaghdadWorld'
 import { CordobaWorld } from './cordoba/CordobaWorld'
 import { IstanbulWorld } from './istanbul/IstanbulWorld'
+import { MakkahWorld } from './makkah/MakkahWorld'
 
 /** Dunia yang tetap dimuat: aktif ± radius. Selebihnya dilepas dari React sehingga sumber dayanya dibuang. */
 export const STREAM_RADIUS = 1
@@ -25,7 +26,9 @@ export function Streamer() {
   return (
     <>
       {ids.map((id) => (
-        id === 7 ? (
+        id === 0 ? (
+          <MakkahWorld key={id} active={id === world} />
+        ) : id === 7 ? (
           <IstanbulWorld key={id} active={id === world} />
         ) : id === 4 ? (
           <CordobaWorld key={id} active={id === world} />

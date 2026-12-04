@@ -40,11 +40,11 @@ def build_nabawi(export_path=None, seed=5):
         if o.name.startswith("Nabawi"):
             bpy.data.objects.remove(o, do_unlink=True)
     rnd = random.Random(seed)
-    clay = mat("NabLumpur", (0.6, 0.45, 0.3))          # 0
+    clay = mat("NabLumpur", (0.74, 0.58, 0.4))          # 0
     stone = mat("NabPondasi", (0.4, 0.36, 0.32), 0.9)  # 1
     trunk = mat("NabBatang", (0.4, 0.29, 0.18), 0.9)   # 2
     thatch = mat("NabAtap", (0.52, 0.42, 0.22), 1.0)   # 3
-    floor = mat("NabLantai", (0.66, 0.56, 0.4), 1.0)   # 4
+    floor = mat("NabLantai", (0.3, 0.22, 0.15), 1.0)   # 4
     bm = bmesh.new()
     # lantai tanah padat
     cube(bm, 0, 0, -0.05, W + 6, D + 6, 0.1, 4)
