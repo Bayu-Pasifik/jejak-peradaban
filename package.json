@@ -30,6 +30,7 @@
     "e2e:phase7": "node tools/e2e/phase7.mjs",
     "e2e:audio": "node tools/e2e/audio.mjs",
     "e2e:explore": "node tools/e2e/explore.mjs",
+    "e2e:cards": "node tools/e2e/cards.mjs",
     "e2e:interludes": "node tools/e2e/interludes.mjs",
     "stars:astrolabe": "node tools/stars/astrolabe-stars.mjs"
   },

@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { makeShareCard, shareOrDownload } from './shareCard'
 import { WORLDS } from '../lib/worlds'
 import { useJejak } from '../store/useJejak'
 import refsData from '../data/refs.json'
@@ -16,6 +17,15 @@ export function StopPanel() {
   const openDialog = useJejak((s) => s.openDialog)
   const closeDialog = useJejak((s) => s.closeDialog)
   const dlg = useRef<HTMLDialogElement>(null)
+  const [shareMsg, setShareMsg] = useState('')
+  const share = async () => {
+    if (!stop) return
+    setShareMsg(t('share.busy'))
+    const blob = await makeShareCard({ label: stop.label, heading: stop.heading, fact: stop.fact, refs: stop.refs, world: WORLDS[w].name })
+    const how = await shareOrDownload(blob, `jejak-peradaban-${WORLDS[w].data.slug}-${stop.id}.png`)
+    setShareMsg(t('share.done', { how: t(how === 'shared' ? 'share.shared' : 'share.downloaded') }))
+  }
+  useEffect(() => setShareMsg(''), [key])
 
   useEffect(() => {
     const d = dlg.current
@@ -36,8 +46,10 @@ export function StopPanel() {
             <p className="stop-fact">{stop.fact}</p>
             <div className="stop-foot">
               {stop.status !== 'ditinjau' && <span className="stop-status">{t(`stop.status.${stop.status}` as MessageKey)}</span>}
+              <button type="button" className="stop-refs-btn" onClick={share}>{t('share.button')}</button>
               <button type="button" className="stop-refs-btn" onClick={() => openDialog('refs', key)}>{t('stop.refs')}</button>
             </div>
+            <p className="stop-share-msg" role="status">{shareMsg}</p>
           </>
         )}
       </aside>

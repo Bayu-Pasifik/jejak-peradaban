@@ -33,6 +33,21 @@ worlds.forEach((w, i) => {
   }
 })
 
+const figures = JSON.parse(fs.readFileSync(new URL('../src/data/figures.json', import.meta.url), 'utf8'))
+const figIds = new Set()
+for (const f of figures) {
+  const fat = `kartu ${f.id}`
+  if (figIds.has(f.id)) bad(`${fat}: id ganda`)
+  figIds.add(f.id)
+  if (!['tokoh', 'karya'].includes(f.kind)) bad(`${fat}: jenis tidak dikenal`)
+  if (!worlds[f.world]) bad(`${fat}: dunia ${f.world} tidak ada`)
+  for (const k of ['name', 'years', 'role', 'summary', 'fact']) if (!f[k]?.trim()) bad(`${fat}: ${k} kosong`)
+  if (words(f.summary ?? '') > 45) bad(`${fat}: summary ${words(f.summary)} kata (maks 45)`)
+  if (/potret|lukisan wajah/i.test(JSON.stringify(f))) bad(`${fat}: tanpa potret`)
+  if (!Array.isArray(f.refs) || f.refs.length === 0) bad(`${fat}: refs wajib tidak kosong`)
+  for (const r of f.refs ?? []) if (!knownRefs.has(r)) bad(`${fat}: rujukan "${r}" tidak ada di credits.md §5`)
+}
+
 const stops = worlds.reduce((n, w) => n + w.stops.length, 0)
 console.log(`${worlds.length} dunia, ${stops} perhentian, ${knownRefs.size} kode rujukan dikenal`)
 if (problems.length) {

@@ -8,6 +8,7 @@ import { Color, Fog, Vector3, type DirectionalLight } from 'three'
 import { FOG_START, THEME_END, THEME_RANGE, WORLDS } from '../lib/worlds'
 import { WorldController } from '../world/WorldController'
 import { Streamer } from '../world/Streamer'
+import { CaptureBridge } from '../world/CaptureBridge'
 import { Hotspots } from '../world/Hotspots'
 import { PortalTransition } from '../world/PortalTransition'
 import { input } from '../lib/input'
@@ -110,6 +111,7 @@ export function Experience() {
       <WorldController />
       <Environment />
       <Streamer />
+      <CaptureBridge />
       <Hotspots />
       <PortalTransition />
       <PostFx />

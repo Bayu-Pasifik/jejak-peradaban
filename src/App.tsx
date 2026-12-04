@@ -14,6 +14,7 @@ import { PiriButton } from './ui/PiriButton'
 import { InterludeButton } from './ui/InterludeButton'
 import { SoundControl } from './ui/SoundControl'
 import { ExploreControl } from './ui/ExploreControl'
+import { CardsButton } from './ui/CardsButton'
 import { ErrorBoundary } from './ui/ErrorBoundary'
 import { StaticFallback } from './ui/StaticFallback'
 import { DPR, webglAvailable } from './lib/motion'
@@ -87,6 +88,7 @@ export default function App() {
       <InterludeButton />
       <SoundControl />
       <ExploreControl />
+      <CardsButton />
       <Footer />
       <Loader />
     </ErrorBoundary>
