@@ -107,7 +107,9 @@
       "to": 750,
       "approx": false
     },
-    "labels": [],
+    "labels": [
+      "rekonstruksi interpretatif"
+    ],
     "stops": [
       {
         "id": "dome-rock",
@@ -319,7 +321,9 @@
       "to": 1500,
       "approx": true
     },
-    "labels": [],
+    "labels": [
+      "rekonstruksi interpretatif"
+    ],
     "stops": [
       {
         "id": "azhar",
@@ -366,7 +370,9 @@
       "to": 1500,
       "approx": false
     },
-    "labels": [],
+    "labels": [
+      "rekonstruksi interpretatif"
+    ],
     "stops": [
       {
         "id": "registan",

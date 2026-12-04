@@ -53,3 +53,40 @@ export function webglAvailable(): boolean {
     return false
   }
 }
+
+/** Pilihan gerak pengguna (T9.1): ikuti sistem, kurangi, atau penuh. */
+export type MotionPref = 'auto' | 'reduce' | 'full'
+const MOTION_KEY = 'jp.motion'
+const ACK_KEY = 'jp.motionAck'
+export function loadMotionPref(): MotionPref {
+  try {
+    const v = localStorage.getItem(MOTION_KEY)
+    return v === 'reduce' || v === 'full' ? v : 'auto'
+  } catch {
+    return 'auto'
+  }
+}
+export function saveMotionPref(p: MotionPref) {
+  try {
+    localStorage.setItem(MOTION_KEY, p)
+  } catch {
+    /* abaikan */
+  }
+}
+export function loadMotionAck(): boolean {
+  try {
+    return localStorage.getItem(ACK_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+export function saveMotionAck() {
+  try {
+    localStorage.setItem(ACK_KEY, '1')
+  } catch {
+    /* abaikan */
+  }
+}
+export function effectiveReduced(pref: MotionPref, system: boolean): boolean {
+  return pref === 'reduce' || (pref === 'auto' && system)
+}

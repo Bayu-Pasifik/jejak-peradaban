@@ -104,26 +104,61 @@ Hasil pemeriksaan awal lewat web: lihat `VERIFICATION.md`. Tahun terbit dan ISBN
 
 Status: `belum` | `terverifikasi` | `diperdebatkan` (ditulis dengan kata hati-hati) | `dibuang`.
 
-| ID | Klaim | Dunia | Rujukan | Status | Catatan |
-|----|-------|-------|---------|--------|---------|
-| FC-001 | Hijrah tahun 622 M menandai awal kalender Hijriah | 0 | R2 | terverifikasi (V-27) | Kalender ditetapkan masa Umar |
-| FC-002 | Dome of the Rock 691/692 (prasasti AH 72) | 1 | R5 | terverifikasi dengan catatan (V-12) | |
-| FC-003 | Masjid Umayyah Damaskus 705–715 | 1 | R5 | terverifikasi (V-37) | |
-| FC-004 | Baghdad didirikan 762 oleh al-Mansur | 2 | R6 | terverifikasi (V-14) | |
-| FC-005 | Baitul Hikmah sebagai lembaga formal | 2 | R7 | diperdebatkan | Tulis hati-hati |
-| FC-006 | Al-Khwarizmi: *aljabar* dan *algoritma* | 2 | R8 | belum | |
-| FC-007 | Mezquita dimulai 785/786 | 3 | R11 | belum | |
-| FC-008 | Az-Zahrawi dan at-Tasrif | 3 | R12 | belum | Tahun hidup perkiraan |
-| FC-009 | Al-Qarawiyyin didirikan 859 oleh Fatima al-Fihri | 4 | R15 | belum | "Tertua" diperdebatkan |
-| FC-010 | Al-Azhar didirikan 970–972 | 4 | R15 | belum | |
-| FC-011 | Ibnu al-Haitham, kamera obscura dan teori penglihatan | 4 | R16 | belum | |
-| FC-012 | Madrasah Ulugh Beg selesai sekitar 1420 | 5 | R18 | belum | |
-| FC-013 | Katalog bintang Ulugh Beg sekitar 1437 | 5 | R19 | belum | |
-| FC-014 | Hagia Sophia menjadi masjid 1453 | 6 | R20 | belum | |
-| FC-015 | Sulaymaniyah 1550–1557, Sinan | 6 | R21 | belum | |
-| FC-016 | Samudra Pasai abad ke-13 | 7 | R23 | diperdebatkan | |
-| FC-017 | Masjid Agung Demak: mulai sekitar 1466 (kronogram ukiran pintu), selesai sekitar 1479 (tradisi, tanda tanya) | 7 | R24 | diperdebatkan | Lihat VERIFICATION.md V-05 |
-| FC-018 | Piri Reis, peta 1513 | 6 | R22 | belum | |
+| ID | Klaim | Dunia | Rujukan | Status (log verifikasi) | Catatan |
+|----|-------|-------|---------|-------------------------|---------|
+| FC-001 | Lembah di jalur dagang (Abad ke-6 M): Sebagian sejarawan menilai perdagangan Makkah lebih kecil daripada anggapan tradisional. | 0 | R1, R2 | diperdebatkan (V-51, V-67) | perhentian `intro`; naskah berstatus draf |
+| FC-002 | Tahun Gajah (Sekitar 570 M): Tahun pastinya diperselisihkan: sekitar 568 sampai 570 atau 571 M. | 0 | R2, Q2 | diperdebatkan (V-01, V-32) | perhentian `elephant`; naskah berstatus draf |
+| FC-003 | Al-Amin (Sebelum wahyu): Gelar al-Amin berarti yang tepercaya. | 0 | R2 | terverifikasi sebagian (umur dan tahun BELUM) (V-03) | perhentian `trust`; naskah berstatus draf |
+| FC-004 | Iqra, bacalah (Sekitar 610 M): Kata pertama wahyu adalah Iqra (QS. Al-Alaq 96:1); tahun dan usia pada saat itu berupa perkiraan. | 0 | R2, Q1 | terverifikasi (tahun dan usia perkiraan) (V-33) | perhentian `iqra`; naskah berstatus draf |
+| FC-005 | Hijrah ke Madinah (622 M): Kalender Hijriah ditetapkan pada masa Khalifah Umar, bukan pada 622 itu sendiri (V-27). | 0 | R2 | terverifikasi (tradisi) (V-27) | perhentian `hijrah`; naskah berstatus draf |
+| FC-006 | Masjid pertama di Madinah (622 M): Sumber berbeda menyebut 622 atau 623 untuk pembangunan; ukuran "70 hasta" belum terkonfirmasi. | 0 | R2, R3 | terverifikasi dengan catatan (V-43, V-68) | perhentian `masjid`; naskah berstatus draf |
+| FC-007 | Kubah Shakhrah di Yerusalem (691/692 M): Awal pembangunan 685/686 atau 688 menurut sumber berbeda; ukuran tidak dijadikan angka pasti. | 2 | R5 | diperdebatkan (awal pembangunan) (V-12, V-72) | perhentian `dome-rock`; naskah berstatus draf |
+| FC-008 | Masjid Umayyah Damaskus (Sekitar 706–715 M): Selesai 711 atau 715 menurut sumber; menara yang berdiri kini lebih muda dari masa Umayyah. | 2 | R5 | diperdebatkan (tahun selesai) (V-13, V-37, V-73) | perhentian `umayyah-damaskus`; naskah berstatus draf |
+| FC-009 | Kota bundar di tepi Tigris (762 M): Pembangunan dimulai pada 762 dan bagian intinya selesai sekitar 763; sisanya sekitar 766. | 3 | R6 | terverifikasi (V-14) | perhentian `kota-bundar`; naskah berstatus draf |
+| FC-010 | Naskah yang berpindah bahasa (Abad ke-8–9 M): Gerakan penerjemahan diakui semua pihak, tetapi peran Baitul Hikmah sebagai lembaga formal masih diperdebatkan sejarawan. | 3 | R7 | diperdebatkan (V-10) | perhentian `penerjemahan`; naskah berstatus draf |
+| FC-011 | Al-Khwarizmi (Sekitar 820 M): Tahun penulisan kitabnya umumnya disebut sekitar 820, dengan rentang usulan 813 sampai 833. | 3 | R8 | terverifikasi dengan catatan (V-15) | perhentian `khwarizmi`; naskah berstatus draf |
+| FC-012 | Langit dan astrolab (Abad ke-9–10 M): Model di sini menghitung proyeksi untuk lintang sekitar 33,3° LU dan posisi bintang tahun 1000 M dari katalog Hipparcos. | 3 | R9 | belum diperiksa pakar ((model sendiri; data bintang V-54)) | perhentian `astrolab`; naskah berstatus draf |
+| FC-013 | Perangkat cerdik Banu Musa (Sekitar 850 M): Kitab itu memuat sekitar seratus perangkat; salinan yang paling andal tersimpan di Istanbul (Topkapı). | 3 | R35 | terverifikasi (V-41) | perhentian `banu-musa`; naskah berstatus draf |
+| FC-014 | Akhir sebagai ibu kota (1258 M): Jumlah korban sangat diperdebatkan sumber, sehingga tidak disebut di sini. | 3 | R6 | terverifikasi (korban tidak disebut) (V-39) | perhentian `penutup`; naskah berstatus draf |
+| FC-015 | Hutan pilar Mezquita (785/786 M): Tahun mulai berkisar 784–786 menurut sumber; 785/786 paling umum. | 4 | R11 | terverifikasi dengan catatan (V-16) | perhentian `mezquita`; naskah berstatus draf |
+| FC-016 | Mihrab al-Hakam II (Sekitar 961–976 M): Pekerjaan utama berlangsung sekitar 961–966, mihrabnya sekitar 971; sumber berbeda. | 4 | R11 | terverifikasi dengan catatan (tahun berbeda antar sumber) (V-16) | perhentian `mihrab`; naskah berstatus draf |
+| FC-017 | At-Tasrif dan alat bedah (Sekitar 1000 M): Tahun lahirnya tidak diketahui pasti; ia lahir setelah 936. | 4 | R12 | terverifikasi dengan catatan (V-17) | perhentian `zahrawi`; naskah berstatus draf |
+| FC-018 | Ibnu Rusyd dan kota yang beragam (1126–1198 M): Istilah "convivencia" sendiri diperdebatkan: sebagian sejarawan menilainya idealisasi. | 4 | R10, R36 | diperdebatkan (convivencia) (V-48, V-61) | perhentian `rusyd`; naskah berstatus draf |
+| FC-019 | Taman dan air (Abad ke-10–15 M): Kritik menyebut banyak tanaman sudah dikenal sebelum Islam dan dampaknya dibesar-besarkan. | 4 | R13, R37 | diperdebatkan (V-62) | perhentian `taman`; naskah berstatus draf |
+| FC-020 | Alhambra dan Pelataran Singa (1238–1391 M): Pelataran Singa bukan dari masa Muhammad I. | 4 | R14 | terverifikasi dengan catatan (V-40) | perhentian `alhambra`; naskah berstatus draf |
+| FC-021 | Granada jatuh, 1492 (1492 M): Tahun 1492 didukung sumber; tanggal 2 Januari tidak terkonfirmasi, jadi tidak disebut. | 4 | R14 | terverifikasi (korban tidak disebut) (V-39) | perhentian `penutup`; naskah berstatus draf |
+| FC-022 | Al-Azhar di Kairo (970–972 M): Tahun pengajaran berbeda antar sumber (sekitar 988/989). | 5 | R15 | terverifikasi dengan catatan (V-18, V-74) | perhentian `azhar`; naskah berstatus draf |
+| FC-023 | Al-Qarawiyyin di Fez (859 M): Klaim "universitas tertua yang terus beroperasi" diperdebatkan antara al-Qarawiyyin dan al-Azhar. | 5 | R15 | diperdebatkan (V-11, V-75) | perhentian `qarawiyyin`; naskah berstatus draf |
+| FC-024 | Ibnu al-Haitham dan ruang gelap (Abad ke-11 M): Tahun hidup (sekitar 965–1040) dan tempat ia bekerja belum diverifikasi di riset ini. | 5 | R16 | terverifikasi (tahun hidup BELUM) (V-19) | perhentian `haitham`; naskah berstatus draf |
+| FC-025 | Madrasah Ulugh Beg di Registan (1417–1420 M): Sher-Dor 1619–1636 dan Tilya-Kori 1646–1660; sumber berbeda hingga satu tahun. | 6 | R18 | terverifikasi dengan catatan (V-21, V-77) | perhentian `registan`; naskah berstatus draf |
+| FC-026 | Observatorium Ulugh Beg (1420-an M): Jari-jari sextant sekitar 40 m berasal dari satu sumber informal; bentuk bangunan tidak terawetkan. | 6 | R19 | diperdebatkan (ukuran LEMAH) (V-21, V-78) | perhentian `observatorium`; naskah berstatus draf |
+| FC-027 | Gur-e-Amir (Awal abad ke-15 M): Tahun pembangunan (sekitar 1403–1404) dan bentuk kubah belum terkonfirmasi di riset ini. | 6 | R18 | BELUM terkonfirmasi (V-79) | perhentian `gur-emir`; naskah berstatus draf |
+| FC-028 | 1453: ibu kota berganti (29 Mei 1453 M): Jumlah pembela kota berbeda antar sumber (sekitar 7.000–8.000), jadi tidak dijadikan angka pasti. | 7 | R20 | terverifikasi (V-45) | perhentian `1453`; naskah berstatus draf |
+| FC-029 | Hagia Sophia (532–537 M; masjid sejak 1453): Diameter kubah sekitar 31 m sering dikutip tetapi belum terkonfirmasi di sumber kami; model memakainya sebagai angka ilustratif. | 7 | R20, R21 | terverifikasi dengan catatan (V-22, V-63) | perhentian `hagia`; naskah berstatus draf |
+| FC-030 | Menara dan perbaikan (abad ke-16 M): Urutan dan pelaku penambahan menara berbeda antar sumber; ini bagian yang masih lemah (V-64). | 7 | R21 | LEMAH (V-64) | perhentian `menara`; naskah berstatus draf |
+| FC-031 | Sulaymaniyah (1550–1557 M): Satu sumber menyebut tinggi kubah 49 m; dianggap menyimpang dari yang lain. | 7 | R21 | terverifikasi dengan catatan (V-23, V-65) | perhentian `sulaymaniyah`; naskah berstatus draf |
+| FC-032 | Peta dan astrolab (1513 M): Peta yang ditampilkan adalah foto dokumen asli; astrolabnya model ilustratif tanpa tulisan. | 7 | R22, R38 | terverifikasi (V-24, V-66) | perhentian `peta`; naskah berstatus draf |
+| FC-033 | Kota di tepi selat (abad ke-16–17 M): Skala lanskap dan jarak antar bangunan disederhanakan; Hagia Sophia dan Sulaymaniyah sebenarnya berjarak sekitar satu kilometer. | 7 | R20 | tafsir visual ((skala disederhanakan)) | perhentian `kota`; naskah berstatus draf |
+| FC-034 | Dua kubah, satu kota (senja): Tafsir penutup ini bersifat naratif, bukan klaim sejarah tersendiri; ditinjau ahli sebelum rilis. | 7 | R20, R21 | terverifikasi (korban tidak disebut) (V-39) | perhentian `penutup`; naskah berstatus draf |
+| FC-035 | Islam tiba lewat jalur laut (Abad ke-13–15 M): Kapal layar Jawa (jong) sudah dikenal sejak abad ke-11 (prasasti Sembiran) dan dipakai luas pada abad ke-15; rujukan abad ke-15 sebagian dari sumber sekunder (V-71). | 9 | R23, R30 | BELUM/LEMAH (V-71) | perhentian `jalur`; naskah berstatus draf |
+| FC-036 | Samudra Pasai (1297 M): Satu kajian menyebut nisan itu mungkin pengganti makam yang lebih tua; tahun berdirinya 1267 belum dicek ke karya akademik (V-69). | 9 | R23 | diperdebatkan (V-06, V-69) | perhentian `pasai`; naskah berstatus draf |
+| FC-037 | Masjid Agung Demak (Sekitar 1466–1479 M): Tahun pembangunan berbeda antar sumber (1466 atau sekitar 1478–1479); tiang aslinya diganti pada 1983 (V-70). | 9 | R24 | diperdebatkan (V-05, V-70) | perhentian `demak`; naskah berstatus draf |
+| FC-038 | Aksara dan naskah (Abad ke-13–17 M): Asal-usul dan sebaran Jawi dan pegon belum terkonfirmasi di sumber yang kami baca (V-71); perlu reviu ahli filologi. | 9 | R25 | BELUM (V-71) | perhentian `naskah`; naskah berstatus draf |
+| FC-039 | Warisan untuk hari ini (Hari ini): Tafsir penutup ini bersifat naratif, bukan klaim sejarah tunggal; perlu ditinjau ahli sebelum rilis. | 9 | R23, R30 | perlu reviu ahli ((tafsir penutup)) | perhentian `warisan`; naskah berstatus draf |
+| FC-040 | Kartu tokoh Al-Khwarizmi (aktif awal abad ke-9): Tahun penulisan kitabnya umumnya sekitar 820, dengan rentang usulan 813–833. | 3 | R8 | lihat V-15 | kartu `khwarizmi`; draf |
+| FC-041 | Kartu tokoh Banu Musa (abad ke-9): Salinan yang paling andal tersimpan di Istanbul (Topkapı). | 3 | R35 | lihat V-41 | kartu `banu-musa`; draf |
+| FC-042 | Kartu tokoh Al-Jazari (menulis 1206): Jam air di dunia ini hanya mekanisme abstrak; jam aslinya berbentuk gajah dengan sosok manusia dan tidak ditiru. | 3 | R17 | lihat V-20 | kartu `jazari`; draf |
+| FC-043 | Kartu tokoh Az-Zahrawi (wafat sekitar 1013): Tahun lahirnya tidak diketahui pasti; ia lahir setelah 936. | 4 | R12 | lihat V-17 | kartu `zahrawi`; draf |
+| FC-044 | Kartu karya At-Tasrif (sekitar 1000): Jumlah alat sekitar 200 menurut ringkasan sumber; belum dihitung dari naskah. | 4 | R12 | lihat V-17 | kartu `tasrif`; draf |
+| FC-045 | Kartu tokoh Ibnu Rusyd (1126–1198): Istilah "convivencia" diperdebatkan: sebagian sejarawan menilainya idealisasi. | 4 | R10, R36 | lihat V-48 | kartu `rusyd`; draf |
+| FC-046 | Kartu tokoh Fatima al-Fihri (abad ke-9 (menurut tradisi)): Peran pendirian bersifat tradisi; bukti pengajaran yang jelas tercatat jauh kemudian. | 5 | R15 | lihat V-11, V-75 | kartu `fihri`; draf |
+| FC-047 | Kartu tokoh Ibnu al-Haitham (sekitar 965–1040 (belum diverifikasi)): Tahun hidup dan tempat ia bekerja belum diverifikasi di riset ini. | 5 | R16 | lihat V-19 | kartu `haitham`; draf |
+| FC-048 | Kartu karya Kitab al-Manazir (awal abad ke-11): Tarikh tepat belum diverifikasi di riset ini. | 5 | R16 | lihat V-19 | kartu `manazir`; draf |
+| FC-049 | Kartu tokoh Ulugh Beg (abad ke-15): Instrumen besarnya, sextant Fakhri, hanya menyisakan parit dan dua rel marmer. | 6 | R18, R19 | lihat V-21 | kartu `ulugh`; draf |
+| FC-050 | Kartu karya Zij-i Sultani (abad ke-15): Rincian isi dan tahun penyelesaian belum diverifikasi di riset ini. | 6 | R19 | lihat V-21 | kartu `zij`; draf |
+| FC-051 | Kartu tokoh Piri Reis (peta 1513): Peta yang ditampilkan adalah foto dokumen asli (domain publik). | 7 | R22, R38 | lihat V-24, V-66 | kartu `piri`; draf |
+
+Tabel dihasilkan dari `src/data/worlds.json` dan `src/data/figures.json` (satu baris per perhentian dan kartu) dan dipetakan ke `docs/VERIFICATION.md`. Status "terverifikasi" berarti beberapa sumber umum sepakat (bukan verifikasi akademik, lihat VERIFICATION.md). Baris FC-001…FC-018 lama digantikan. Klaim yang hanya ada di CONTENT.md dan belum menjadi perhentian tidak dimasukkan.
 
 ## 7. Pencatatan aset buatan sendiri
 
@@ -143,9 +178,19 @@ Status: `belum` | `terverifikasi` | `diperdebatkan` (ditulis dengan kata hati-ha
 
 | Pasangan warna | Rasio | Lulus AA | Lulus AAA |
 |----------------|-------|----------|-----------|
-| `--parchment` di atas `--glass` pada latar `--ink` | (ukur) | | |
-| `--gold` di atas `--ink` | (ukur) | | |
-| `--lapis` di atas `--parchment` | (ukur) | | |
+| `--parchment` di atas `--ink` | 15.81:1 | ya | ya |
+| `--parchment` di atas kaca `--glass` pada langit terang (#ffe9c0) | 9.46:1 | ya | ya |
+| `--parchment` di atas kaca `--glass` pada putih (terburuk) | 8.86:1 | ya | ya |
+| `--gold` di atas `--ink` | 8.36:1 | ya | ya |
+| `--gold` di atas kaca pada langit terang | 5.00:1 | ya | tidak |
+| `--gold-dim` di atas `--ink` (teks kecil) | 8.19:1 | ya | ya |
+| `--gold-dim` di atas kaca pada langit terang (teks kecil) | 4.90:1 | ya | tidak |
+| `--ink` di atas `--gold` (tombol disorot) | 8.36:1 | ya | ya |
+| `--lapis` di atas `--parchment` | 9.27:1 | ya | ya |
+| `--gold` di atas `--ink` (garis kontrol, 3:1) | 8.36:1 | ya | ya |
+| `--gold-dim` di atas `--ink` (garis tepi, 3:1) | 8.19:1 | ya | ya |
+
+Diukur dengan `tools/contrast.mjs` (WCAG 2.x; `npm run audit:contrast`, dijalankan di uji a11y). `--gold-dim` dinaikkan dari #8a7140 ke #bda56c karena rasio lama 4,22:1 di atas `--ink` dan 2,52:1 di atas kaca pada langit terang (gagal AA); kaca (alpha 0,8) dihitung di atas langit terang terburuk yang dipakai (#ffe9c0) dan putih. Teks di atas adegan 3D berubah-ubah; nilai ini hanya untuk panel kaca.
 
 ## 9. Pernyataan
 

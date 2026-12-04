@@ -1,14 +1,15 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { WORLD_COUNT } from '../lib/worlds'
 import { input } from '../lib/input'
 import { useJejak } from '../store/useJejak'
 import { WorldPlaceholder } from '../scenes/WorldPlaceholder'
-import { BaghdadWorld } from './baghdad/BaghdadWorld'
-import { CordobaWorld } from './cordoba/CordobaWorld'
-import { IstanbulWorld } from './istanbul/IstanbulWorld'
-import { LandmarkWorld } from './landmarks/LandmarkWorld'
-import { MakkahWorld } from './makkah/MakkahWorld'
-import { NusantaraWorld } from './nusantara/NusantaraWorld'
+// Tiap dunia menjadi potongan kode sendiri dan baru diunduh saat masuk jendela Streamer (T9.5).
+const BaghdadWorld = lazy(() => import('./baghdad/BaghdadWorld').then((m) => ({ default: m.BaghdadWorld })))
+const CordobaWorld = lazy(() => import('./cordoba/CordobaWorld').then((m) => ({ default: m.CordobaWorld })))
+const IstanbulWorld = lazy(() => import('./istanbul/IstanbulWorld').then((m) => ({ default: m.IstanbulWorld })))
+const LandmarkWorld = lazy(() => import('./landmarks/LandmarkWorld').then((m) => ({ default: m.LandmarkWorld })))
+const MakkahWorld = lazy(() => import('./makkah/MakkahWorld').then((m) => ({ default: m.MakkahWorld })))
+const NusantaraWorld = lazy(() => import('./nusantara/NusantaraWorld').then((m) => ({ default: m.NusantaraWorld })))
 
 /** Dunia yang tetap dimuat: aktif ± radius. Selebihnya dilepas dari React sehingga sumber dayanya dibuang. */
 export const STREAM_RADIUS = 1
@@ -26,7 +27,7 @@ export function Streamer() {
     input.mounted = ids
   })
   return (
-    <>
+    <Suspense fallback={null}>
       {ids.map((id) => (
         id === 2 || id === 5 || id === 6 ? (
           <LandmarkWorld key={id} id={id} active={id === world} />
@@ -44,6 +45,6 @@ export function Streamer() {
           <WorldPlaceholder key={id} id={id} active={id === world} />
         )
       ))}
-    </>
+    </Suspense>
   )
 }

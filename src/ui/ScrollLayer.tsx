@@ -28,10 +28,19 @@ export function ScrollLayer() {
       // magnet: setelah gulir berhenti sebentar, tarik ke perhentian terdekat bila cukup dekat
       clearTimeout(idle)
       idle = setTimeout(() => {
+        // lompatan terprogram (rel, hotspot) tidak boleh dibelokkan magnet di tengah jalan; batal bila terhenti lama atau pengguna menyela
+        const j = input.jump
+        if (j) {
+          if (Math.abs(p - j.p) < 0.003 || performance.now() - j.at > 10000) input.jump = null
+          else return
+        }
         const target = magnetTarget(p)
         if (target !== null) jumpTo(target)
       }, 220)
     }
+    const cancelJump = () => { input.jump = null }
+    el.addEventListener('wheel', cancelJump, { passive: true })
+    el.addEventListener('touchstart', cancelJump, { passive: true })
     const onMove = (e: PointerEvent) => {
       input.pointerX = (e.clientX / window.innerWidth) * 2 - 1
       input.pointerY = -((e.clientY / window.innerHeight) * 2 - 1)
@@ -65,6 +74,8 @@ export function ScrollLayer() {
       unsub()
       window.removeEventListener('hashchange', onHash)
       el.removeEventListener('scroll', onScroll)
+      el.removeEventListener('wheel', cancelJump)
+      el.removeEventListener('touchstart', cancelJump)
       window.removeEventListener('pointermove', onMove)
     }
   }, [setProgress])

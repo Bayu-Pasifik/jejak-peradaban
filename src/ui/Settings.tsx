@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { QUALITY_ORDER, type QualityMode } from '../lib/motion'
+import { QUALITY_ORDER, type MotionPref, type QualityMode } from '../lib/motion'
 import { useJejak } from '../store/useJejak'
 import { t, type MessageKey } from '../i18n'
 
@@ -14,6 +14,8 @@ export function Settings() {
   const mode = useJejak((s) => s.qualityMode)
   const quality = useJejak((s) => s.quality)
   const setMode = useJejak((s) => s.setQualityMode)
+  const motionPref = useJejak((s) => s.motionPref)
+  const setMotionPref = useJejak((s) => s.setMotionPref)
   const volume = useJejak((s) => s.volume)
   const setVolume = useJejak((s) => s.setVolume)
 
@@ -35,6 +37,15 @@ export function Settings() {
             <label key={m}>
               <input type="radio" name="quality" value={m} checked={mode === m} onChange={() => setMode(m)} />
               {t(`quality.${m}` as MessageKey)}
+            </label>
+          ))}
+        </fieldset>
+        <fieldset className="quality-options">
+          <legend>{t('motion.setting')}</legend>
+          {(['auto', 'reduce', 'full'] as MotionPref[]).map((m) => (
+            <label key={m}>
+              <input type="radio" name="motion" value={m} checked={motionPref === m} onChange={() => setMotionPref(m)} />
+              {t((m === 'auto' ? 'motion.auto' : m === 'reduce' ? 'motion.reduceOpt' : 'motion.full') as MessageKey)}
             </label>
           ))}
         </fieldset>

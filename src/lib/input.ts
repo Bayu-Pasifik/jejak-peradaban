@@ -14,6 +14,7 @@ export const input = {
   pointerX: 0, // -1..1
   pointerY: 0,
   el: null as HTMLElement | null,
+  jump: null as { p: number; at: number } | null, // lompatan terprogram yang sedang berjalan; magnet perhentian menunggu sampai tiba
 }
 
 /** Gulir halus ke progres tertentu (0..1). */
@@ -21,6 +22,7 @@ export function jumpTo(p: number) {
   const el = input.el
   if (!el) return
   const max = el.scrollHeight - el.clientHeight
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  input.jump = { p, at: performance.now() }
+  const reduce = document.documentElement.dataset.motion === 'reduce' || window.matchMedia('(prefers-reduced-motion: reduce)').matches && document.documentElement.dataset.motion !== 'full'
   el.scrollTo({ top: p * max, behavior: reduce ? 'auto' : 'smooth' })
 }

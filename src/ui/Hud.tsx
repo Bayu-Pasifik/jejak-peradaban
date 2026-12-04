@@ -17,7 +17,7 @@ export function Hud() {
         {w.labels.map((l) => (
           <div key={l} className="hud-label">{l}</div>
         ))}
-        <div className="hud-meta">
+        <div className="hud-meta" aria-hidden="true">
           {t('hud.world', { n: world + 1, total: WORLDS.length })} · {t('hud.quality', { q: quality })} · {Math.round(progress * 100)}%
         </div>
       </div>

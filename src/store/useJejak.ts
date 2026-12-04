@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { QUALITY_ORDER, initialQuality, loadQualityMode, minQuality, prefersReducedMotion, saveQualityMode, type Quality, type QualityMode } from '../lib/motion'
+import { QUALITY_ORDER, initialQuality, loadQualityMode, minQuality, prefersReducedMotion, saveQualityMode, effectiveReduced, loadMotionAck, loadMotionPref, saveMotionAck, saveMotionPref, type MotionPref, type Quality, type QualityMode } from '../lib/motion'
 import { activeStopKey } from '../world/stops'
 
 /** Mode pengalaman: perjalanan terpandu (scroll) atau jelajah bebas (dikerjakan di fase lanjut). */
@@ -21,7 +21,9 @@ interface JejakState {
   quality: Quality // tier yang sedang dipakai
   qualityMode: QualityMode // pilihan pengguna
   qualityCeiling: Quality // batas atas otomatis dari GPU dan perangkat
-  reducedMotion: boolean // prefers-reduced-motion, diperbarui langsung
+  reducedMotion: boolean // efektif: pilihan pengguna atau prefers-reduced-motion, diperbarui langsung
+  motionPref: MotionPref // pilihan pengguna (T9.1)
+  motionAck: boolean // peringatan gerak sudah dikonfirmasi
   saveData: boolean // pengguna meminta hemat data
   // --- audio (mixer di src/audio/mixer.ts) ---
   muted: boolean
@@ -39,6 +41,8 @@ interface JejakState {
   raiseQuality: () => void
   setQualityMode: (m: QualityMode) => void
   applyGpuTier: (t: Quality) => void
+  setMotionPref: (p: MotionPref) => void
+  ackMotion: () => void
   setMuted: (m: boolean) => void
   setVolume: (v: number) => void
   markAudioStarted: () => void
@@ -60,7 +64,9 @@ export const useJejak = create<JejakState>((set, get) => ({
   quality: startMode === 'auto' ? startCeiling : startMode,
   qualityMode: startMode,
   qualityCeiling: startCeiling,
-  reducedMotion: prefersReducedMotion(),
+  reducedMotion: effectiveReduced(loadMotionPref(), prefersReducedMotion()),
+  motionPref: loadMotionPref(),
+  motionAck: loadMotionAck(),
   saveData,
   muted: true,
   volume: 0.7,
@@ -90,6 +96,14 @@ export const useJejak = create<JejakState>((set, get) => ({
     const ceiling = idx(base) <= idx('high') ? tier : minQuality(base, tier)
     set((s) => ({ qualityCeiling: ceiling, quality: s.qualityMode === 'auto' ? ceiling : s.quality }))
   },
+  setMotionPref: (motionPref) => {
+    saveMotionPref(motionPref)
+    set({ motionPref, reducedMotion: effectiveReduced(motionPref, prefersReducedMotion()) })
+  },
+  ackMotion: () => {
+    saveMotionAck()
+    set({ motionAck: true })
+  },
   setMuted: (muted) => set({ muted }),
   setVolume: (volume) => set({ volume: Math.min(1, Math.max(0, volume)) }),
   markAudioStarted: () => set({ audioStarted: true }),
@@ -97,5 +111,8 @@ export const useJejak = create<JejakState>((set, get) => ({
 
 // prefers-reduced-motion berubah saat halaman terbuka (pengaturan sistem): ikuti langsung.
 if (typeof window !== 'undefined') {
-  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (e) => useJejak.setState({ reducedMotion: e.matches }))
+  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (e) => useJejak.setState((s) => ({ reducedMotion: effectiveReduced(s.motionPref, e.matches) })))
+  const applyMotion = (r: boolean) => { document.documentElement.dataset.motion = r ? 'reduce' : 'full' }
+  applyMotion(useJejak.getState().reducedMotion)
+  useJejak.subscribe((s, p) => s.reducedMotion !== p.reducedMotion && applyMotion(s.reducedMotion))
 }

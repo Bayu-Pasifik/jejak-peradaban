@@ -48,6 +48,9 @@ for (const f of figures) {
   for (const r of f.refs ?? []) if (!knownRefs.has(r)) bad(`${fat}: rujukan "${r}" tidak ada di credits.md §5`)
 }
 
+for (const w of worlds) for (const st of w.stops) if (!credits.includes("perhentian `" + st.id + "`")) bad(`dunia ${w.id} / ${st.id}: tidak ada di tabel pemeriksaan fakta credits.md §6`)
+for (const f of figures) if (!credits.includes("kartu `" + f.id + "`")) bad(`kartu ${f.id}: tidak ada di tabel pemeriksaan fakta credits.md §6`)
+
 const stops = worlds.reduce((n, w) => n + w.stops.length, 0)
 console.log(`${worlds.length} dunia, ${stops} perhentian, ${knownRefs.size} kode rujukan dikenal`)
 if (problems.length) {

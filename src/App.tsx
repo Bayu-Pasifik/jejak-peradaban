@@ -15,6 +15,8 @@ import { InterludeButton } from './ui/InterludeButton'
 import { SoundControl } from './ui/SoundControl'
 import { ExploreControl } from './ui/ExploreControl'
 import { CardsButton } from './ui/CardsButton'
+import { MotionNotice } from './ui/MotionNotice'
+import { SemanticContent, SkipLink } from './ui/SemanticContent'
 import { ErrorBoundary } from './ui/ErrorBoundary'
 import { StaticFallback } from './ui/StaticFallback'
 import { DPR, webglAvailable } from './lib/motion'
@@ -74,10 +76,12 @@ export default function App() {
   if (!HAS_GL) return <StaticFallback reason={t('fallback.nowebgl')} />
   return (
     <ErrorBoundary fallback={<StaticFallback reason={t('fallback.failed')} />}>
+      <SemanticContent />
       <Canvas shadows camera={{ position: [0, 4, 22], fov: 45, near: 0.1, far: 2000 }} gl={{ antialias: quality !== 'low' }} dpr={DPR[quality]}>
         <Experience />
       </Canvas>
       <ScrollLayer />
+      <SkipLink />
       <Hud />
       <StopPanel />
       <TimelineRail />
@@ -89,6 +93,7 @@ export default function App() {
       <SoundControl />
       <ExploreControl />
       <CardsButton />
+      <MotionNotice />
       <Footer />
       <Loader />
     </ErrorBoundary>
