@@ -68,6 +68,11 @@ export function updateMusic(world: number, audible: boolean, volume: number) {
   }
 }
 
+/** Jeda semua trek seketika (tab tersembunyi). */
+export function pauseMusic() {
+  for (const s of slots) if (!s.el.paused) s.el.pause()
+}
+
 export function musicDebug() {
   return slots.map((s) => ({ name: s.name, level: +s.level.toFixed(3), paused: s.el.paused }))
 }
