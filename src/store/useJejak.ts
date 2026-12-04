@@ -5,7 +5,7 @@ import { activeStopKey } from '../world/stops'
 /** Mode pengalaman: perjalanan terpandu (scroll) atau jelajah bebas (dikerjakan di fase lanjut). */
 export type ExperienceMode = 'journey' | 'explore'
 /** Dialog modal yang sedang terbuka; hanya satu pada satu waktu. */
-export type DialogName = 'none' | 'credits' | 'settings' | 'refs' | 'astrolabe' | 'surgical' | 'piri' | 'obscura' | 'jazari' | 'compass' | 'cards'
+export type DialogName = 'none' | 'credits' | 'settings' | 'refs' | 'astrolabe' | 'surgical' | 'piri' | 'obscura' | 'jazari' | 'compass' | 'paper' | 'cards'
 
 interface JejakState {
   // --- nav: posisi dalam perjalanan (nilai per-frame yang halus dibaca lewat `input`, bukan state) ---

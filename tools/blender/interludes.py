@@ -197,3 +197,45 @@ def build_compass(export_path=None):
             f.material_index = 0
     objs = [part("KpKotak", [wood, brass], box), part("KpMawar", [card, brass], rose), part("KpJarum", [iron, red], needle), part("KpKaca", [glass], lid)]
     return export("Kompas", objs, export_path)
+
+def build_paper(export_path=None):
+    """Lembar naskah berhias (T13.4): tumpukan kertas, bingkai geometris, panel tengah dengan roset bintang, qalam dan wadah tinta. TANPA sosok, tulisan, atau kaligrafi.
+    Miniatur Persia dan Mughal asli sering memuat sosok; bentuk itu sengaja TIDAK ditiru."""
+    for o in list(bpy.data.objects):
+        if o.name.startswith(("Obs", "Jz", "Kp", "Pp", "Naskah")):
+            bpy.data.objects.remove(o, do_unlink=True)
+    paper = mat("PpKertas", (0.9, 0.84, 0.68), 0.95)
+    edge = mat("PpTepi", (0.78, 0.68, 0.5), 0.95)
+    gold = mat("PpEmas", (0.82, 0.62, 0.2), 0.3, 0.8)
+    blue = mat("PpBiru", (0.1, 0.25, 0.5), 0.6)
+    red = mat("PpMerah", (0.6, 0.15, 0.1), 0.6)
+    wood = mat("PpKayu", (0.35, 0.22, 0.12), 0.7)
+    black = mat("PpTinta", (0.03, 0.03, 0.04), 0.3)
+    def stack(bm):
+        for i in range(7):
+            cube(bm, 0.12 * (i % 3 - 1), 0.1 * (i % 2), 0.06 + i * 0.12, 14.0, 20.0, 0.1, 0 if i % 2 else 1, 0.03 * (i - 3))
+    def border(bm):
+        z = 0.95
+        cube(bm, 0, 0, z, 13.0, 19.0, 0.04, 2)
+        cube(bm, 0, 0, z + 0.02, 12.2, 18.2, 0.04, 3)
+        cube(bm, 0, 0, z + 0.04, 11.4, 17.4, 0.04, 2)
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                cyl(bm, sx * 5.6, sy * 8.6, z + 0.1, 0.9, 0.08, 3, 8)
+                cyl(bm, sx * 5.6, sy * 8.6, z + 0.14, 0.45, 0.08, 2, 8)
+    def panel(bm):
+        z = 1.05
+        cube(bm, 0, 0, z, 9.6, 15.6, 0.03, 0)
+        for k in range(8):
+            a = math.pi * k / 8
+            line(bm, (-3.0 * math.cos(a), -3.0 * math.sin(a), z + 0.04), (3.0 * math.cos(a), 3.0 * math.sin(a), z + 0.04), 0.05, 2)
+        cyl(bm, 0, 0, z + 0.05, 0.6, 0.06, 3, 8)
+        for sy in (-1, 1):
+            for k in range(5):
+                cyl(bm, (k - 2) * 1.6, sy * 6.3, z + 0.03, 0.3, 0.05, 3 if k % 2 else 2, 6)
+    def pen(bm):
+        cyl(bm, 11.5, -4.0, 0.3, 1.5, 0.6, 3, 16)
+        cyl(bm, 11.5, -4.0, 0.62, 1.1, 0.05, 4, 16)
+        line(bm, (9.0, 3.0, 0.2), (13.0, -2.0, 0.5), 0.14, 3)
+    objs = [part("PpTumpukan", [paper, edge], stack), part("PpBingkai", [paper, edge, blue, gold], border), part("PpPanel", [paper, edge, blue, gold], panel), part("PpPena", [wood, red, gold, black, black], pen)]
+    return export("Naskah", objs, export_path)

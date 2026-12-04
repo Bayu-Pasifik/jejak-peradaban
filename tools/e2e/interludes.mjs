@@ -22,6 +22,7 @@ const vis = (id) => page.evaluate((i) => { const e = document.querySelector(`[da
 const cases = [
   ['obscura', 5, 'Lihat kamera obscura 3D', ['ObsRuang', 'ObsLubang', 'ObsLayar', 'ObsBenda', 'ObsBayangan', 'ObsSinar'], 'Lubang jarum'],
   ['jazari', 3, 'Lihat jam air 3D', ['JzMenara', 'JzTangki', 'JzMangkuk', 'JzPelampung', 'JzKatrol'], 'Mangkuk berlubang'],
+  ['paper', 8, 'Lihat lembar naskah berhias 3D', ['PpTumpukan', 'PpBingkai', 'PpPanel', 'PpPena'], 'Qalam dan tinta'],
   ['compass', 9, 'Lihat kompas laut 3D', ['KpKotak', 'KpMawar', 'KpJarum', 'KpKaca'], 'Jarum magnet'],
 ]
 for (const [id, world, label, nodes, partName] of cases) {
