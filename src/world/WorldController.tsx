@@ -10,6 +10,10 @@ const Y = new Vector3(0, 1, 0)
 const pos = new Vector3()
 const look = new Vector3()
 const off = new Vector3()
+const fwd = new Vector3()
+const right = new Vector3()
+const up = new Vector3()
+const par = { x: 0, y: 0 }
 /** Batas orbit mode Jelajah (radian) dan jarak (pengali). */
 export const EXPLORE_LIMITS = { yaw: 0.9, pitch: [-0.25, 0.35], zoom: [0.6, 1.5] } as const
 const view = { yaw: 0, pitch: 0, zoom: 1 }
@@ -46,9 +50,25 @@ export function WorldController() {
       view.yaw = view.pitch = 0
       view.zoom = 1
     }
+    input.cam = [pos.x, pos.y, pos.z]
     camera.position.copy(pos)
     camera.lookAt(look)
-    input.cam = [pos.x, pos.y, pos.z]
+    // Parallax: kamera bergeser sedikit mengikuti penunjuk dan bernapas pelan, titik pandang tetap. Mati pada mode Jelajah dan gerak berkurang.
+    const kp = 1 - Math.exp(-Math.min(dt, 0.1) * 3)
+    const on = !useJejak.getState().reducedMotion && useJejak.getState().mode !== 'explore'
+    par.x += ((on ? input.pointerX : 0) - par.x) * kp
+    par.y += ((on ? input.pointerY : 0) - par.y) * kp
+    if (on) {
+      const time = performance.now() / 1000
+      const amp = MathUtils.clamp(pos.distanceTo(look) * 0.03, 0.12, 1.1)
+      fwd.subVectors(look, pos).normalize()
+      right.crossVectors(fwd, Y).normalize()
+      up.crossVectors(right, fwd)
+      camera.position
+        .addScaledVector(right, par.x * amp + Math.sin(time * 0.37) * amp * 0.12)
+        .addScaledVector(up, par.y * amp * 0.6 + Math.sin(time * 0.53 + 1.3) * amp * 0.08)
+      camera.lookAt(look)
+    }
   })
   return null
 }

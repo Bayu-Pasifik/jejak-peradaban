@@ -11,6 +11,7 @@ import { Streamer } from '../world/Streamer'
 import { CaptureBridge } from '../world/CaptureBridge'
 import { Hotspots } from '../world/Hotspots'
 import { PortalTransition } from '../world/PortalTransition'
+import { Ambience } from '../world/Ambience'
 import { input } from '../lib/input'
 import { useJejak } from '../store/useJejak'
 
@@ -114,6 +115,7 @@ export function Experience() {
       <CaptureBridge />
       <Hotspots />
       <PortalTransition />
+      <Ambience />
       <PostFx />
     </>
   )
