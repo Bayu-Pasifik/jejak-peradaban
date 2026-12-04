@@ -8,19 +8,19 @@ Situs: <https://bayu-pasifik.github.io/jejak-peradaban/> (non-komersial). Status
 
 | Dunia (id) | Isi | Keadaan |
 |------------|-----|---------|
-| 0 Makkah | lembah, Ka'bah, langit berbintang menjadi fajar, masjid awal Madinah | adegan 3D, 6 perhentian |
-| 1 Wahyu dan Madinah | placeholder | belum ada adegan dan naskah |
-| 2 Khulafaur Rasyidin dan Umayyah | Kubah Shakhrah, Masjid Umayyah Damaskus | adegan 3D, 2 perhentian |
+| 0 Makkah menjelang kenabian | lembah, Ka'bah, pasar kafilah (tanpa sosok), langit berbintang menjadi fajar | adegan 3D, 3 perhentian |
+| 1 Wahyu dan Madinah | adegan Makkah yang sama, masjid awal Madinah di landasan | 7 perhentian (Iqra sampai wafat) |
+| 2 Khulafaur Rasyidin dan Umayyah | Kubah Shakhrah, Masjid Umayyah Damaskus | adegan 3D, 4 perhentian |
 | 3 Baghdad | Kota Bundar, istana, Tigris, astrolab | adegan 3D, 6 perhentian |
 | 4 Cordoba dan Granada | Mezquita, mihrab, taman, Alhambra | adegan 3D, 7 perhentian |
 | 5 Kairo dan Fez | Al-Azhar, al-Qarawiyyin, menara | adegan 3D, 3 perhentian |
 | 6 Samarkand | Registan, observatorium, Gur-e-Amir | adegan 3D, 3 perhentian |
 | 7 Istanbul | Hagia Sophia, Sulaymaniyah, selat | adegan 3D, 7 perhentian |
-| 8 Isfahan dan Agra | placeholder | belum ada |
+| 8 Isfahan dan Agra | Masjid Imam dan Taj Mahal (sangat disederhanakan) | adegan 3D, 3 perhentian |
 | 9 Nusantara | pelabuhan, Masjid Agung Demak | adegan 3D, 5 perhentian |
-| 10 Pembaharuan, 11 Dunia Hari Ini | placeholder | belum ada |
+| 10 Pembaharuan dan Kemerdekaan, 11 Dunia Hari Ini | mesin cetak (diorama) dan masjid nasional bergaya modern (bukan replika) | adegan 3D sederhana, 3 perhentian masing-masing |
 
-Fitur: rel garis waktu (Masehi dan Hijriah), panel perhentian dengan fakta kunci dan rujukan, interlude 3D (astrolab, alat bedah, peta Piri Reis, kamera obscura, jam air, kompas), mode Jelajah (orbit terbatas dan hotspot), kartu tokoh dan karya tanpa potret, kartu bagikan PNG, suara ambient yang disintesis sendiri (mulai senyap), gerak berkurang, konten semantik untuk pembaca layar, halaman statis tanpa WebGL, kualitas adaptif (ultra sampai low).
+Fitur: rel garis waktu (Masehi dan Hijriah), panel perhentian dengan fakta kunci dan rujukan, interlude 3D (astrolab, alat bedah, peta Piri Reis, kamera obscura, jam air, kompas), mode Jelajah (orbit terbatas dan hotspot), kartu tokoh dan karya tanpa potret, kartu bagikan PNG, suara alam yang disintesis sendiri dan backsound instrumental per dunia buatan ACE-Step lewat ComfyUI (mulai senyap, tanpa vokal), gerak berkurang, konten semantik untuk pembaca layar, halaman statis tanpa WebGL, kualitas adaptif (ultra sampai low).
 
 ## Prinsip
 

@@ -61,11 +61,7 @@ for (const [t0, name] of [[0.17, 'Lembah di jalur dagang'], [0.84, 'Al-Amin']]) 
   check(Math.abs(tOf(s.p) - want) < 0.004 && s.heading === name, `perhentian ${want}: ${s.heading}`)
 }
 
-// 4. dunia tanpa perhentian: tidak ada magnet dan tidak ada panel
-await scrollToT(8, 0.5)
-await page.waitForTimeout(1500)
-s = await state()
-check(Math.abs(tOf(s.p) - 0.5) < 0.004 && s.panel === 'false', 'dunia tanpa perhentian: tidak ada magnet/panel')
+// 4. (semua dunia kini punya perhentian; kasus dunia tanpa perhentian tidak ada lagi)
 
 check(errors.length === 0, `galat: ${errors.length}${errors.length ? ' ' + errors.join(' | ') : ''}`)
 await browser.close()
