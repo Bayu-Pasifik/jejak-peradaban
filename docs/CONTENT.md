@@ -69,6 +69,28 @@ Format: label era, judul, isi (≤ 60 kata), fakta kunci, rujukan (kode di `cred
 - **Perhentian 3: Masjid pertama.** "Masjid awal di Madinah berdinding tanah liat dan beratap pelepah, tempat ibadah, musyawarah, dan belajar." Label interpretatif. Rujukan: [R2], [R3].
 - **Momen emas.** Kamera naik ke langit berbintang; fajar menyala. Teks kecil: "Ilmu falak berkembang dari kebutuhan menentukan waktu dan arah."
 
+#### Riset Makkah dan Madinah abad ke-7 (T6.1, belum ditinjau ahli)
+
+Ringkasan dari pencarian web (Wikipedia Timeline of Mecca, Smarthistory, Britannica, Archnet, Madain Project, artikel P. Crone tentang perdagangan kulit Quraisy, bahan ajar Lumen); belum dibaca dari karya akademik aslinya. Angka dipakai sebagai "sekitar".
+
+Lanskap dan perdagangan:
+- Makkah berada di lembah berbatu yang dikelilingi bukit terjal; tanah miskin, pertanian terbatas pada kebun kecil dan kurma. Letaknya di koridor perdagangan Yaman–Syam; Quraisy mengatur pakta pengamanan (ilaf) dengan suku di jalur kafilah. Status tanah suci (larangan berperang) membantu Makkah menjadi pusat dagang dan ziarah.
+- Gambaran "kafilah besar sepanjang tahun" diperdebatkan: satu sumber menyebut hanya satu kafilah besar ke Syam dan satu ke Yaman per tahun, ditambah banyak kafilah kecil. Patricia Crone menolak pandangan lama bahwa rempah menjadi inti dagang Quraisy (kulit dan barang lain lebih mungkin). Waktu perjalanan musim dingin dan panas (Quraisy 106) dan rutenya tidak pasti.
+- TIDAK terkonfirmasi di pencarian ini: nama dan bentuk bukit tertentu (Abu Qubays, Jabal Nur) dan jarak Makkah–Madinah (sekitar 450 km sering dikutip). Model memakai bentuk lembah ILUSTRATIF tanpa menamai bukit.
+
+Ka'bah:
+- Dibangun ulang Quraisy sekitar 605 (sumber lain 608) setelah banjir merusaknya; susunan batu berselang kayu; pintu ditinggikan dari tanah; ruang dalam dibagi dua. Tinggi bangunan pada masa itu TIDAK terkonfirmasi. Dibakar 683 dan dibangun ulang 692 oleh Abdul Malik (bentuk Quraisy). Ka'bah di model berlabel interpretatif, tanpa berhala, tanpa kain bertulis dan tanpa kaligrafi.
+
+Masjid awal di Madinah:
+- Dibangun 622 (satu sumber 623) setelah hijrah; sekitar 30 × 35 m (30,5 × 35,62 m menurut satu sumber); dinding bata lumpur di atas pondasi batu; atap daun kurma dan tanah liat di atas batang kurma. Ukuran "70 hasta" tidak terkonfirmasi. Perluasan Umar (17 H) dan pembangunan ulang al-Walid I (706) menghapus bangunan asal.
+
+Hal yang harus dicegah:
+- Tanpa sosok manusia (Nabi, sahabat, atau siapa pun), tanpa tulisan atau kaligrafi buatan; ayat hanya sebagai teks yang disalin dari Tanzil.
+- Jangan menyatakan jumlah atau frekuensi kafilah sebagai fakta pasti; jangan menyebut berhala secara visual.
+- Jangan menjadikan tahun lahir (570) satu-satunya fakta (lihat V-01, DEBAT).
+
+Kebutuhan reviu (K1): sejarawan Islam awal dan arkeolog Hijaz: lanskap, rute dagang, bentuk Ka'bah dan masjid awal.
+
 ### Dunia 1 — Damaskus dan Yerusalem, abad ke-7–8
 - **Pembuka.** "Ibu kota berpindah ke Damaskus. Bahasa Arab menjadi bahasa administrasi, koin disatukan, arsitektur menemukan bahasa sendiri." Rujukan: [R4].
 - **Perhentian 1: Dome of the Rock (691–692).** "Salah satu bangunan monumental Islam paling awal yang masih berdiri." Fakta: kubah emas dan mosaik; prasasti di bagian dalam. Teks prasasti hanya dirender bila diverifikasi dari sumber. Rujukan: [R5].

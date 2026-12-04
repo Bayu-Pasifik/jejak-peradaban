@@ -86,7 +86,7 @@ Urutan prioritas dunia untuk MVP (K2): 2 Baghdad, 3 Cordoba, 6 Istanbul, 0 Makka
 
 ## Fase 6 — Dunia 0 dan 7
 
-- [ ] T6.1 Riset Makkah dan Madinah abad ke-7: lanskap, material bangunan, jalur kafilah; tanpa spekulasi berlebihan — 5 jam **(reviu)**
+- [~] T6.1 Riset Makkah dan Madinah abad ke-7 (`docs/CONTENT.md`, bagian "Riset Makkah dan Madinah…"; V-67, V-68): lanskap lembah berbatu, koridor dagang dan perdebatan frekuensi kafilah, Ka'bah dibangun ulang sekitar 605/608, masjid awal Madinah 622 (~30×35 m, bata lumpur, batang dan daun kurma). Dari ringkasan web, belum dari karya akademik; BELUM terkonfirmasi: tinggi Ka'bah masa itu, nama bukit, jarak Makkah–Madinah, "70 hasta". Aturan tanpa sosok dan tanpa kaligrafi. Menunggu reviu sejarawan Islam awal/arkeolog Hijaz (K1, D-04) — 5 jam
 - [ ] T6.2 Blender: lembah dan gunung (terrain dari data tinggi bebas lisensi atau prosedural), Ka'bah dan area tawaf periode awal berlabel interpretatif — 12 jam
 - [ ] T6.3 Blender: Masjid Nabawi awal (batang kurma, atap pelepah, tanah liat) — 6 jam
 - [ ] T6.4 Langit berbintang nyata (katalog bintang domain publik) dan fajar — 4 jam
