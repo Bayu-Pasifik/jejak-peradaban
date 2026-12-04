@@ -5,7 +5,7 @@
     "title": "Makkah menjelang kenabian",
     "era": {
       "from": 570,
-      "to": 622,
+      "to": 610,
       "approx": true
     },
     "labels": [
@@ -46,7 +46,22 @@
         "refs": [
           "R2"
         ]
-      },
+      }
+    ]
+  },
+  {
+    "id": 1,
+    "slug": "wahyu-madinah",
+    "title": "Wahyu dan Madinah",
+    "era": {
+      "from": 610,
+      "to": 632,
+      "approx": false
+    },
+    "labels": [
+      "rekonstruksi interpretatif"
+    ],
+    "stops": [
       {
         "id": "iqra",
         "status": "draf",
@@ -81,22 +96,52 @@
           "R2",
           "R3"
         ]
+      },
+      {
+        "id": "piagam",
+        "status": "draf",
+        "label": "Awal Madinah, 622 M dan sesudahnya",
+        "heading": "Piagam Madinah",
+        "body": "Di Madinah, naskah yang kemudian dikenal sebagai Piagam Madinah mengatur hubungan antara kaum Muslim dan kelompok lain di kota itu, termasuk beberapa kelompok Yahudi, sebagai satu komunitas dengan kewajiban bersama. Para sejarawan berbeda pendapat tentang waktu penyusunannya, apakah satu dokumen atau gabungan beberapa, dan sejauh mana isinya dijalankan.",
+        "fact": "Waktu dan bentuk naskah diperdebatkan; istilah \"konstitusi\" pun dipertanyakan (V-34).",
+        "refs": [
+          "R2"
+        ]
+      },
+      {
+        "id": "hudaibiyah",
+        "status": "draf",
+        "label": "628 M",
+        "heading": "Perjanjian Hudaibiyah",
+        "body": "Pada Maret 628, di Hudaibiyah dekat Makkah, kaum Muslim dan Quraisy menyepakati sebuah perjanjian. Peristiwa ini biasanya dipandang sebagai awal masa damai antara kedua pihak. Perang Badr (624) hanya disebut sekilas; adegan ini memperlihatkan jalur kafilah dan pasar, tanpa pertempuran dan tanpa sosok.",
+        "fact": "Tahun 628 (Maret) menurut ringkasan sumber umum; isi rinci perjanjian belum diverifikasi.",
+        "refs": [
+          "R2"
+        ]
+      },
+      {
+        "id": "fathu",
+        "status": "draf",
+        "label": "630 M",
+        "heading": "Fathu Makkah",
+        "body": "Pada 630 kota Makkah beralih ke tangan kaum Muslim, peristiwa yang disebut Fathu Makkah. Ka'bah kemudian menjadi pusat ibadah menurut tuturan Islam. Model hanya menampilkan lembah dan Ka'bah awal yang ilustratif; tidak ada adegan peperangan atau sosok.",
+        "fact": "Tahun 630; jalannya peristiwa tidak dirinci di sini dan belum diverifikasi.",
+        "refs": [
+          "R2"
+        ]
+      },
+      {
+        "id": "wada",
+        "status": "draf",
+        "label": "632 M",
+        "heading": "Haji perpisahan dan wafat",
+        "body": "Pada 632 Muhammad ﷺ menunaikan haji terakhirnya, yang disebut Haji Wada, dan wafat pada tahun yang sama di Madinah. Riwayat mencatat khutbahnya menekankan persaudaraan dan kesetaraan; kutipan lengkapnya belum dimuat sampai diverifikasi. Kisah berlanjut dengan para khalifah.",
+        "fact": "Wafat 632 M (11 H); isi khutbah belum diverifikasi.",
+        "refs": [
+          "R2"
+        ]
       }
     ]
-  },
-  {
-    "id": 1,
-    "slug": "wahyu-madinah",
-    "title": "Wahyu dan Madinah",
-    "era": {
-      "from": 610,
-      "to": 632,
-      "approx": false
-    },
-    "labels": [
-      "rekonstruksi interpretatif"
-    ],
-    "stops": []
   },
   {
     "id": 2,

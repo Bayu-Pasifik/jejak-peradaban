@@ -23,12 +23,16 @@ interface Move {
 }
 
 const MOVES: Record<number, Move> = {
-  // 0 Makkah: sembilan titik antara (t = 0,1 ... 0,9): mengitari Ka'bah di bawah bintang, menyeberang ke masjid awal Madinah di landasan, lalu menengadah ke langit fajar
+  // 0 Makkah menjelang kenabian (tiga perhentian: t 0,2 / 0,5 / 0,8 = indeks 1 / 4 / 7): lembah dan pasar kafilah, menengadah ke bukit (Tahun Gajah), Ka'bah dari dekat (al-Amin)
   0: {
-    pos: [v(14, 4, 14), v(9, 2.2, 7), v(-7, 2.5, 7), v(-12, 5, -6), v(34, 9, 28), v(52, 9, 30), v(80, 10, 22), v(84, 6, 6), v(40, 3, 18)],
-    target: [v(0, 3, 0), v(0, 2.5, 0), v(0, 2.5, 0), v(0, 3, 0), v(63, 1.5, 0), v(63, 1.5, 0), v(63, 1.5, 0), v(63, 1.5, 0), v(30, 26, -40)],
+    pos: [v(46, 7, 34), v(46, 7, 26), v(30, 6, 22), v(14, 4, 14), v(10, 3, 12), v(14, 4, 14), v(-12, 5, -6), v(-7, 2.5, 7), v(9, 2.2, 7)],
+    target: [v(46, 1, 10), v(46, 1, 10), v(0, 3, 0), v(0, 3, 0), v(10, 22, -45), v(0, 3, 0), v(0, 3, 0), v(0, 2.5, 0), v(30, 26, -40)],
   },
-  1: { pos: [o(13, 40, 2.5), o(12, 75, 3)], target: v(0, 2, -2) }, // meluncur rendah ke halaman
+  // 1 Wahyu dan Madinah (tujuh perhentian: t 0,2 ... 0,8 = indeks 1 ... 7): langit atas lembah (Iqra), jalur keluar, masjid awal di landasan dari tiga sisi, pasar (Hudaibiyah), Ka'bah (Fathu Makkah), Ka'bah dari dekat (Haji Wada)
+  1: {
+    pos: [v(10, 6, 16), v(40, 3, 18), v(34, 9, 28), v(80, 10, 22), v(84, 6, 6), v(46, 7, 26), v(14, 4, 14), v(-7, 2.5, 7), v(-12, 5, -6)],
+    target: [v(0, 3, 0), v(30, 26, -40), v(63, 1.5, 0), v(63, 1.5, 0), v(63, 1.5, 0), v(46, 1, 10), v(0, 3, 0), v(0, 2.5, 0), v(0, 3, 0)],
+  },
   // 2 Yerusalem dan Damaskus: sembilan titik antara; t 0,2 di Kubah Shakhrah (pusat), t 0,8 di Masjid Umayyah (x = 32)
   2: {
     pos: [v(14, 6, 24), v(14, 5, 16), v(-6, 6, 16), v(-16, 7, -2), v(2, 8, -18), v(22, 8, -16), v(50, 9, 12), v(32, 9, 30), v(14, 6, 28)],

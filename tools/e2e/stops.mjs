@@ -26,10 +26,10 @@ const state = () => page.evaluate(() => ({ p: window.__jp.progress, panel: docum
 const tOf = (p) => p * 12 - Math.floor(p * 12)
 
 // 1. dekat perhentian ke-4 (t=0,56): ditarik ke t=0,56
-await scrollToT(0, 0.59)
+await scrollToT(1, 0.23)
 await page.waitForTimeout(2200)
 let s = await state()
-check(Math.abs(tOf(s.p) - 0.56) < 0.004, `magnet menarik 0,59 -> 0,56 (dapat ${tOf(s.p).toFixed(4)})`)
+check(Math.abs(tOf(s.p) - 0.2) < 0.004, `magnet menarik 0,23 -> 0,2 (dapat ${tOf(s.p).toFixed(4)})`)
 check(s.panel === 'true' && s.heading === 'Iqra, bacalah', `panel tampil di perhentian: "${s.heading}"`)
 if (shots) await page.screenshot({ path: '.scratch/t17-stop.png' })
 
@@ -53,7 +53,7 @@ check(s.panel === 'false', 'panel tersembunyi di luar jendela panel')
 check(await page.evaluate(() => document.querySelector('.stop-panel').inert), 'panel nonaktif tidak dapat difokus (inert)')
 
 // 3. perhentian pertama dan ketiga
-for (const [t0, name] of [[0.17, 'Lembah di jalur dagang'], [0.84, 'Masjid pertama di Madinah']]) {
+for (const [t0, name] of [[0.17, 'Lembah di jalur dagang'], [0.84, 'Al-Amin']]) {
   await scrollToT(0, t0)
   await page.waitForTimeout(2200)
   s = await state()

@@ -169,8 +169,8 @@ Catatan: estimasi pemodelan realistik berpoligon tinggi sengaja besar. Mengurang
 - [ ] T12.1 Riset Makkah abad ke-6: lanskap, pasar, jalur kafilah, Tahun Gajah (QS. Al-Fil) — 5 jam **(reviu)**
 - [~] T12.2 Pasar dan tempat singgah kafilah ditambahkan ke dunia 0: `tools/blender/souq.py` (7 lapak berkain, bal dan karung, tiang tambat bertali, timbangan, kendi, perapian, tanpa manusia dan tanpa hewan), tiga LOD (4.580/1.523/305 segitiga, 25–92 KB meshopt) di `public/models/makkah/souq_LOD*.glb`, dipasang di `MakkahWorld` (`SOUQ_AT`) dan terlihat dari jalur kamera antara Ka'bah dan masjid awal. BELUM: unta dan sosok sengaja tidak dimodelkan (aturan adab; butuh keputusan pemilik); bentuk ILUSTRATIF tanpa dasar arkeologis (V-51, V-67); tekstur memakai set Makkah yang ada; pasar belum punya perhentian sendiri — 16 jam
 - [ ] T12.3 DITUNDA: siluet gajah adalah gambar makhluk bernyawa dan bertentangan dengan aturan tanpa sosok bernyawa proyek (audit adab menandainya); perlu keputusan pemilik sebelum dikerjakan — 6 jam
-- [ ] T12.4 Naskah dunia 0: pembuka, Tahun Gajah, yatim dan perniagaan, al-Amin dan Hajar Aswad — 3 jam **(reviu)**
-- [ ] T12.5 Perluas dunia 1: Piagam Madinah, Hudaibiyah, Fathu Makkah, Haji Wada, wafat; narasi tanpa adegan perang grafis — 4 jam **(reviu)**
+- [~] T12.4 Naskah dunia 0 dipisah sesuai v2: tiga perhentian (Lembah di jalur dagang, Tahun Gajah, Al-Amin; era 570–610 M); jalur kamera baru melewati pasar kafilah, bukit, dan Ka'bah. BELUM ditinjau ahli — 3 jam **(reviu)**
+- [~] T12.5 Dunia 1 (Wahyu dan Madinah) kini berisi tujuh perhentian: Iqra, Hijrah, Masjid pertama, Piagam Madinah, Hudaibiyah, Fathu Makkah, Haji perpisahan dan wafat; memakai satu adegan Makkah bersama dunia 0 (Streamer memuat satu salinan), jalur kamera dan tema fajar-ke-pagi sendiri, tanpa adegan perang atau sosok. BATAS: isi perjanjian dan khutbah tidak dirinci (belum terverifikasi); belum ditinjau ahli; adegan sama dengan dunia 0 — 4 jam **(reviu)**
 - [ ] T12.6 Perluas dunia 2: Khulafaur Rasyidin, pembukuan mushaf, jalur peta ekspansi, narasi netral — 5 jam **(reviu)**
 - [ ] T12.7 Integrasi dan uji performa dunia 0 — 6 jam
 

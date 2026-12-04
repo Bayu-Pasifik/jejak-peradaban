@@ -44,14 +44,20 @@ const sky = async () => {
 await at(0, 0.2)
 check(await page.evaluate(() => window.__jp.world === 0), 'dunia 0 aktif di rute #/dunia/1')
 check((await heading()) === 'Lembah di jalur dagang', `perhentian t=0,2: ${await heading()}`)
+await at(0, 0.5)
+check((await heading()) === 'Tahun Gajah', `perhentian t=0,5: ${await heading()}`)
 const early = await sky()
-await at(0, 0.56)
-check((await heading()) === 'Iqra, bacalah', `perhentian t=0,56: ${await heading()}`)
 await at(0, 0.8)
-check((await heading()) === 'Masjid pertama di Madinah', `perhentian t=0,8: ${await heading()}`)
+check((await heading()) === 'Al-Amin', `perhentian t=0,8: ${await heading()}`)
 await at(0, 0.97)
 const late = await sky()
 check(late.mean > early.mean + 20, `langit fajar lebih terang daripada malam (rata-rata ${early.mean.toFixed(0)} -> ${late.mean.toFixed(0)})`)
+
+// Wahyu dan Madinah (dunia 1): tujuh perhentian, adegan Makkah yang sama
+for (const [t, h] of [[0.2, 'Iqra, bacalah'], [0.3, 'Hijrah ke Madinah'], [0.4, 'Masjid pertama di Madinah'], [0.5, 'Piagam Madinah'], [0.6, 'Perjanjian Hudaibiyah'], [0.7, 'Fathu Makkah'], [0.8, 'Haji perpisahan dan wafat']]) {
+  await at(1, t)
+  check((await heading()) === h, `dunia 1 t=${t}: ${await heading()}`)
+}
 
 // Nusantara (dunia 9)
 await at(9, 0.2, 5000)

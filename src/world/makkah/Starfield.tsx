@@ -23,6 +23,9 @@ export function equatorialToScene(theta: number, latDeg = MAKKAH_LAT): Matrix4 {
 }
 
 /** Fraksi malam (1 = gelap penuh, 0 = siang) menurut t lokal dunia 0: bintang memudar saat fajar menyala. */
+/** Waktu langit: dunia 0 malam menuju fajar (t); dunia 1 malam (Iqra) lalu cepat pagi. */
+const skyT = () => (input.world === 0 ? input.t : input.world === 1 ? 0.75 + Math.min(1, input.t / 0.4) * 0.35 : 0)
+
 export const nightAt = (t: number) => {
   const k = Math.min(1, Math.max(0, (t - 0.72) / 0.4))
   return 1 - k * k * (3 - 2 * k)
@@ -92,10 +95,10 @@ export function Starfield({ count = Infinity }: { count?: number }) {
   useFrame(({ camera }) => {
     const g = grp.current
     if (!g) return
-    g.matrix.copy(equatorialToScene(siderealAt(input.world === 0 ? input.t : 0))).setPosition(camera.position)
+    g.matrix.copy(equatorialToScene(siderealAt(skyT()))).setPosition(camera.position)
     g.matrixAutoUpdate = false
     mat.uniforms.uPx.value = gl.getPixelRatio()
-    mat.uniforms.uNight.value = nightAt(input.world === 0 ? input.t : 0)
+    mat.uniforms.uNight.value = nightAt(skyT())
   })
   if (!geo) return null
   return (

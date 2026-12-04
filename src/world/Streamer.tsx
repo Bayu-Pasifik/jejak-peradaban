@@ -29,12 +29,13 @@ export function Streamer() {
   return (
     <Suspense fallback={null}>
       {ids.map((id) => (
-        id === 2 || id === 5 || id === 6 ? (
+        id === 1 && ids.includes(0) ? null : id === 2 || id === 5 || id === 6 ? (
           <LandmarkWorld key={id} id={id} active={id === world} />
         ) : id === 9 ? (
           <NusantaraWorld key={id} active={id === world} />
-        ) : id === 0 ? (
-          <MakkahWorld key={id} active={id === world} />
+        ) : id === 0 || id === 1 ? (
+          // dunia 0 (sebelum wahyu) dan 1 (wahyu dan Madinah) memakai adegan lembah Makkah yang sama; satu salinan saja yang dimuat
+          <MakkahWorld key="makkah" active={world <= 1} />
         ) : id === 7 ? (
           <IstanbulWorld key={id} active={id === world} />
         ) : id === 4 ? (

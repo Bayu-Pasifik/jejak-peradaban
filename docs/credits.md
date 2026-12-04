@@ -109,9 +109,9 @@ Status: `belum` | `terverifikasi` | `diperdebatkan` (ditulis dengan kata hati-ha
 | FC-001 | Lembah di jalur dagang (Abad ke-6 M): Sebagian sejarawan menilai perdagangan Makkah lebih kecil daripada anggapan tradisional. | 0 | R1, R2 | diperdebatkan (V-51, V-67) | perhentian `intro`; naskah berstatus draf |
 | FC-002 | Tahun Gajah (Sekitar 570 M): Tahun pastinya diperselisihkan: sekitar 568 sampai 570 atau 571 M. | 0 | R2, Q2 | diperdebatkan (V-01, V-32) | perhentian `elephant`; naskah berstatus draf |
 | FC-003 | Al-Amin (Sebelum wahyu): Gelar al-Amin berarti yang tepercaya. | 0 | R2 | terverifikasi sebagian (umur dan tahun BELUM) (V-03) | perhentian `trust`; naskah berstatus draf |
-| FC-004 | Iqra, bacalah (Sekitar 610 M): Kata pertama wahyu adalah Iqra (QS. Al-Alaq 96:1); tahun dan usia pada saat itu berupa perkiraan. | 0 | R2, Q1 | terverifikasi (tahun dan usia perkiraan) (V-33) | perhentian `iqra`; naskah berstatus draf |
-| FC-005 | Hijrah ke Madinah (622 M): Kalender Hijriah ditetapkan pada masa Khalifah Umar, bukan pada 622 itu sendiri (V-27). | 0 | R2 | terverifikasi (tradisi) (V-27) | perhentian `hijrah`; naskah berstatus draf |
-| FC-006 | Masjid pertama di Madinah (622 M): Sumber berbeda menyebut 622 atau 623 untuk pembangunan; ukuran "70 hasta" belum terkonfirmasi. | 0 | R2, R3 | terverifikasi dengan catatan (V-43, V-68) | perhentian `masjid`; naskah berstatus draf |
+| FC-004 | Iqra, bacalah (Sekitar 610 M): Kata pertama wahyu adalah Iqra (QS. Al-Alaq 96:1); tahun dan usia pada saat itu berupa perkiraan. | 1 | R2, Q1 | terverifikasi (tahun dan usia perkiraan) (V-33) | perhentian `iqra`; naskah berstatus draf |
+| FC-005 | Hijrah ke Madinah (622 M): Kalender Hijriah ditetapkan pada masa Khalifah Umar, bukan pada 622 itu sendiri (V-27). | 1 | R2 | terverifikasi (tradisi) (V-27) | perhentian `hijrah`; naskah berstatus draf |
+| FC-006 | Masjid pertama di Madinah (622 M): Sumber berbeda menyebut 622 atau 623 untuk pembangunan; ukuran "70 hasta" belum terkonfirmasi. | 1 | R2, R3 | terverifikasi dengan catatan (V-43, V-68) | perhentian `masjid`; naskah berstatus draf |
 | FC-007 | Kubah Shakhrah di Yerusalem (691/692 M): Awal pembangunan 685/686 atau 688 menurut sumber berbeda; ukuran tidak dijadikan angka pasti. | 2 | R5 | diperdebatkan (awal pembangunan) (V-12, V-72) | perhentian `dome-rock`; naskah berstatus draf |
 | FC-008 | Masjid Umayyah Damaskus (Sekitar 706–715 M): Selesai 711 atau 715 menurut sumber; menara yang berdiri kini lebih muda dari masa Umayyah. | 2 | R5 | diperdebatkan (tahun selesai) (V-13, V-37, V-73) | perhentian `umayyah-damaskus`; naskah berstatus draf |
 | FC-009 | Kota bundar di tepi Tigris (762 M): Pembangunan dimulai pada 762 dan bagian intinya selesai sekitar 763; sisanya sekitar 766. | 3 | R6 | terverifikasi (V-14) | perhentian `kota-bundar`; naskah berstatus draf |
@@ -145,38 +145,39 @@ Status: `belum` | `terverifikasi` | `diperdebatkan` (ditulis dengan kata hati-ha
 | FC-037 | Masjid Agung Demak (Sekitar 1466–1479 M): Tahun pembangunan berbeda antar sumber (1466 atau sekitar 1478–1479); tiang aslinya diganti pada 1983 (V-70). | 9 | R24 | diperdebatkan (V-05, V-70) | perhentian `demak`; naskah berstatus draf |
 | FC-038 | Aksara dan naskah (Abad ke-13–17 M): Asal-usul dan sebaran Jawi dan pegon belum terkonfirmasi di sumber yang kami baca (V-71); perlu reviu ahli filologi. | 9 | R25 | BELUM (V-71) | perhentian `naskah`; naskah berstatus draf |
 | FC-039 | Warisan untuk hari ini (Hari ini): Tafsir penutup ini bersifat naratif, bukan klaim sejarah tunggal; perlu ditinjau ahli sebelum rilis. | 9 | R23, R30 | perlu reviu ahli ((tafsir penutup)) | perhentian `warisan`; naskah berstatus draf |
-| FC-040 | Kartu tokoh Al-Khwarizmi (aktif awal abad ke-9): Tahun penulisan kitabnya umumnya sekitar 820, dengan rentang usulan 813–833. | 3 | R8 | lihat V-15 | kartu `khwarizmi`; draf |
-| FC-041 | Kartu tokoh Banu Musa (abad ke-9): Salinan yang paling andal tersimpan di Istanbul (Topkapı). | 3 | R35 | lihat V-41 | kartu `banu-musa`; draf |
-| FC-042 | Kartu tokoh Al-Jazari (menulis 1206): Jam air di dunia ini hanya mekanisme abstrak; jam aslinya berbentuk gajah dengan sosok manusia dan tidak ditiru. | 3 | R17 | lihat V-20 | kartu `jazari`; draf |
-| FC-043 | Kartu tokoh Az-Zahrawi (wafat sekitar 1013): Tahun lahirnya tidak diketahui pasti; ia lahir setelah 936. | 4 | R12 | lihat V-17 | kartu `zahrawi`; draf |
-| FC-044 | Kartu karya At-Tasrif (sekitar 1000): Jumlah alat sekitar 200 menurut ringkasan sumber; belum dihitung dari naskah. | 4 | R12 | lihat V-17 | kartu `tasrif`; draf |
-| FC-045 | Kartu tokoh Ibnu Rusyd (1126–1198): Istilah "convivencia" diperdebatkan: sebagian sejarawan menilainya idealisasi. | 4 | R10, R36 | lihat V-48 | kartu `rusyd`; draf |
-| FC-046 | Kartu tokoh Fatima al-Fihri (abad ke-9 (menurut tradisi)): Peran pendirian bersifat tradisi; bukti pengajaran yang jelas tercatat jauh kemudian. | 5 | R15 | lihat V-11, V-75 | kartu `fihri`; draf |
-| FC-047 | Kartu tokoh Ibnu al-Haitham (sekitar 965–1040 (belum diverifikasi)): Tahun hidup dan tempat ia bekerja belum diverifikasi di riset ini. | 5 | R16 | lihat V-19 | kartu `haitham`; draf |
-| FC-048 | Kartu karya Kitab al-Manazir (awal abad ke-11): Tarikh tepat belum diverifikasi di riset ini. | 5 | R16 | lihat V-19 | kartu `manazir`; draf |
-| FC-049 | Kartu tokoh Ulugh Beg (abad ke-15): Instrumen besarnya, sextant Fakhri, hanya menyisakan parit dan dua rel marmer. | 6 | R18, R19 | lihat V-21 | kartu `ulugh`; draf |
-| FC-050 | Kartu karya Zij-i Sultani (abad ke-15): Rincian isi dan tahun penyelesaian belum diverifikasi di riset ini. | 6 | R19 | lihat V-21 | kartu `zij`; draf |
-| FC-051 | Kartu tokoh Piri Reis (peta 1513): Peta yang ditampilkan adalah foto dokumen asli (domain publik). | 7 | R22, R38 | lihat V-24, V-66 | kartu `piri`; draf |
-| FC-052 | Nabi lahir sekitar 570 M (Tahun Gajah), menikah dengan Khadijah sekitar 595 | 0 | R1, R2 | diperdebatkan (V-01, V-02) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
-| FC-053 | Peristiwa Hajar Aswad dan gelar al-Amin; Ka'bah dibangun ulang Quraisy sekitar 605/608 | 0 | R2 | terverifikasi sebagian (V-03, V-68) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
-| FC-054 | Perdagangan Quraisy: koridor Yaman–Syam, ilaf, kafilah | 0 | R1 | diperdebatkan (V-51, V-67) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
-| FC-055 | Wahyu pertama di Gua Hira 610; Al-Alaq (96):1–5 | 1 | R2 | terverifikasi (V-33) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
-| FC-056 | Piagam Madinah | 1 | R2 | diperdebatkan (V-34) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
-| FC-057 | Badr 624, Hudaibiyah 628, Fathu Makkah 630, wafat 632 | 1 | R2 | terverifikasi (V-04) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
-| FC-058 | Khulafaur Rasyidin: Abu Bakar 632–634, Umar 634–644, Utsman 644–656, Ali 656–661 | 2 | R2 | terverifikasi (V-35) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
-| FC-059 | Penyatuan mushaf masa Utsman | 2 | R2 | diperdebatkan (V-28) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
-| FC-060 | Safawi 1501–1736; Mughal 1526–1857 | 8 | R26, R27 | terverifikasi dengan catatan (V-38) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
-| FC-061 | Masjid Imam Isfahan dan Naqsh-e Jahan | 8 | R26 | diperdebatkan (V-26, V-36) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
-| FC-062 | Taj Mahal (Shah Jahan) | 8 | R27 | terverifikasi dengan catatan (V-25) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
-| FC-063 | Fatehpur Sikri (Akbar) | 8 | R27 | terverifikasi (V-46) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
-| FC-064 | Jama Masjid Delhi (Shah Jahan) | 8 | R27 | BELUM (V-47) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
-| FC-065 | Percetakan Bulaq | 10 | R29 | terverifikasi (V-29) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
-| FC-066 | NU 1926, Muhammadiyah 1912, Resolusi Jihad 22 Oktober 1945 | 10 | R30 | terverifikasi (V-44) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
-| FC-067 | Masjid Istiqlal: sayembara 1955, batu pertama 1961, peresmian 1978 | 10 | R31 | terverifikasi (V-08) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
-| FC-068 | Perluasan Masjidil Haram; perluasan modern Masjid Nabawi | 11 | R32 | terverifikasi dengan catatan (V-49), BELUM (V-50) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
-| FC-069 | Nobel Salam 1979, Zewail 1999; Fields Medal Mirzakhani 2014 | 11 | R34 | terverifikasi (V-30) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
-| FC-070 | Populasi Muslim dunia | 11 | R34 | KOREKSI, tahun sumber wajib (V-09) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
-| FC-071 | Aga Khan Award for Architecture | 11 | R33 | terverifikasi (V-55) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-040 | Piagam Madinah: naskah kesepakatan antar kelompok di Madinah; waktu dan bentuk diperdebatkan | 1 | R2 | diperdebatkan (V-34) | perhentian `piagam`; naskah berstatus draf |
+| FC-041 | Perjanjian Hudaibiyah, Maret 628; Badr 624 disebut sekilas | 1 | R2 | terverifikasi sebagian (V-04), isi rinci BELUM | perhentian `hudaibiyah`; naskah berstatus draf |
+| FC-042 | Fathu Makkah 630 | 1 | R2 | terverifikasi (V-04) | perhentian `fathu`; naskah berstatus draf |
+| FC-043 | Haji Wada dan wafat 632 M (11 H); isi khutbah tidak dimuat | 1 | R2 | terverifikasi sebagian (V-04), khutbah BELUM | perhentian `wada`; naskah berstatus draf |
+| FC-044 | Kartu tokoh Al-Khwarizmi (aktif awal abad ke-9): Tahun penulisan kitabnya umumnya sekitar 820, dengan rentang usulan 813–833. | 3 | R8 | lihat V-15 | kartu `khwarizmi`; draf |
+| FC-045 | Kartu tokoh Banu Musa (abad ke-9): Salinan yang paling andal tersimpan di Istanbul (Topkapı). | 3 | R35 | lihat V-41 | kartu `banu-musa`; draf |
+| FC-046 | Kartu tokoh Al-Jazari (menulis 1206): Jam air di dunia ini hanya mekanisme abstrak; jam aslinya berbentuk gajah dengan sosok manusia dan tidak ditiru. | 3 | R17 | lihat V-20 | kartu `jazari`; draf |
+| FC-047 | Kartu tokoh Az-Zahrawi (wafat sekitar 1013): Tahun lahirnya tidak diketahui pasti; ia lahir setelah 936. | 4 | R12 | lihat V-17 | kartu `zahrawi`; draf |
+| FC-048 | Kartu karya At-Tasrif (sekitar 1000): Jumlah alat sekitar 200 menurut ringkasan sumber; belum dihitung dari naskah. | 4 | R12 | lihat V-17 | kartu `tasrif`; draf |
+| FC-049 | Kartu tokoh Ibnu Rusyd (1126–1198): Istilah "convivencia" diperdebatkan: sebagian sejarawan menilainya idealisasi. | 4 | R10, R36 | lihat V-48 | kartu `rusyd`; draf |
+| FC-050 | Kartu tokoh Fatima al-Fihri (abad ke-9 (menurut tradisi)): Peran pendirian bersifat tradisi; bukti pengajaran yang jelas tercatat jauh kemudian. | 5 | R15 | lihat V-11, V-75 | kartu `fihri`; draf |
+| FC-051 | Kartu tokoh Ibnu al-Haitham (sekitar 965–1040 (belum diverifikasi)): Tahun hidup dan tempat ia bekerja belum diverifikasi di riset ini. | 5 | R16 | lihat V-19 | kartu `haitham`; draf |
+| FC-052 | Kartu karya Kitab al-Manazir (awal abad ke-11): Tarikh tepat belum diverifikasi di riset ini. | 5 | R16 | lihat V-19 | kartu `manazir`; draf |
+| FC-053 | Kartu tokoh Ulugh Beg (abad ke-15): Instrumen besarnya, sextant Fakhri, hanya menyisakan parit dan dua rel marmer. | 6 | R18, R19 | lihat V-21 | kartu `ulugh`; draf |
+| FC-054 | Kartu karya Zij-i Sultani (abad ke-15): Rincian isi dan tahun penyelesaian belum diverifikasi di riset ini. | 6 | R19 | lihat V-21 | kartu `zij`; draf |
+| FC-055 | Kartu tokoh Piri Reis (peta 1513): Peta yang ditampilkan adalah foto dokumen asli (domain publik). | 7 | R22, R38 | lihat V-24, V-66 | kartu `piri`; draf |
+| FC-056 | Nabi lahir sekitar 570 M (Tahun Gajah), menikah dengan Khadijah sekitar 595 | 0 | R1, R2 | diperdebatkan (V-01, V-02) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-057 | Peristiwa Hajar Aswad dan gelar al-Amin; Ka'bah dibangun ulang Quraisy sekitar 605/608 | 0 | R2 | terverifikasi sebagian (V-03, V-68) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-058 | Perdagangan Quraisy: koridor Yaman–Syam, ilaf, kafilah | 0 | R1 | diperdebatkan (V-51, V-67) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-059 | Khulafaur Rasyidin: Abu Bakar 632–634, Umar 634–644, Utsman 644–656, Ali 656–661 | 2 | R2 | terverifikasi (V-35) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-060 | Penyatuan mushaf masa Utsman | 2 | R2 | diperdebatkan (V-28) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-061 | Safawi 1501–1736; Mughal 1526–1857 | 8 | R26, R27 | terverifikasi dengan catatan (V-38) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-062 | Masjid Imam Isfahan dan Naqsh-e Jahan | 8 | R26 | diperdebatkan (V-26, V-36) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-063 | Taj Mahal (Shah Jahan) | 8 | R27 | terverifikasi dengan catatan (V-25) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-064 | Fatehpur Sikri (Akbar) | 8 | R27 | terverifikasi (V-46) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-065 | Jama Masjid Delhi (Shah Jahan) | 8 | R27 | BELUM (V-47) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-066 | Percetakan Bulaq | 10 | R29 | terverifikasi (V-29) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-067 | NU 1926, Muhammadiyah 1912, Resolusi Jihad 22 Oktober 1945 | 10 | R30 | terverifikasi (V-44) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-068 | Masjid Istiqlal: sayembara 1955, batu pertama 1961, peresmian 1978 | 10 | R31 | terverifikasi (V-08) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-069 | Perluasan Masjidil Haram; perluasan modern Masjid Nabawi | 11 | R32 | terverifikasi dengan catatan (V-49), BELUM (V-50) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-070 | Nobel Salam 1979, Zewail 1999; Fields Medal Mirzakhani 2014 | 11 | R34 | terverifikasi (V-30) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-071 | Populasi Muslim dunia | 11 | R34 | KOREKSI, tahun sumber wajib (V-09) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
+| FC-072 | Aga Khan Award for Architecture | 11 | R33 | terverifikasi (V-55) | rencana: dunia belum punya perhentian; naskah di SCOPE-V2.md |
 
 Tabel dihasilkan dari `src/data/worlds.json` dan `src/data/figures.json` (satu baris per perhentian dan kartu) dan dipetakan ke `docs/VERIFICATION.md`. Status "terverifikasi" berarti beberapa sumber umum sepakat (bukan verifikasi akademik, lihat VERIFICATION.md). Baris FC-001…FC-018 lama digantikan. FC-052 dan seterusnya adalah klaim rencana untuk dunia 0, 1, 2, 8, 10, 11 yang belum punya perhentian lengkap; dicatat agar verifikasi tidak tertinggal saat naskah ditulis (rujukan R26–R34 sudah terdaftar di §5).
 
@@ -222,11 +223,11 @@ Lihat `SCOPE-V2.md` §6 untuk R26–R34 dan Q2. Baris pemeriksaan fakta baru:
 
 | ID | Klaim | Dunia v2 | Rujukan | Status |
 |----|-------|----------|---------|--------|
-| FC-019 | Kelahiran Nabi ﷺ sekitar 570 M, Tahun Gajah | 0 | R2, Q2 | diperdebatkan (tahun perkiraan) |
-| FC-020 | Masjid Imam Isfahan: mulai 1611, kubah 1629, selesai sekitar 1630 | 8 | R26 | diperdebatkan (V-36) |
-| FC-021 | Taj Mahal sekitar 1632–1653 (mausoleum 1648) | 8 | R27 | terverifikasi (V-25) |
-| FC-022 | Percetakan Bulaq Kairo, 1820-an | 10 | R29 | belum |
-| FC-023 | Istiqlal: peletakan batu pertama 1961, peresmian 1978, arsitek Friedrich Silaban | 10 | R31 | terverifikasi (tanggal) |
-| FC-024 | Nobel Abdus Salam 1979, Ahmed Zewail 1999 | 11 | R34 | belum |
-| FC-025 | Fields Medal Maryam Mirzakhani 2014 | 11 | R34 | belum |
-| FC-026 | Populasi Muslim dunia sekitar 2,0 miliar, 25,6% (2020) | 11 | R34 | terverifikasi (Pew 2025) |
+| FC-073 | Kelahiran Nabi ﷺ sekitar 570 M, Tahun Gajah | 0 | R2, Q2 | diperdebatkan (tahun perkiraan) |
+| FC-074 | Masjid Imam Isfahan: mulai 1611, kubah 1629, selesai sekitar 1630 | 8 | R26 | diperdebatkan (V-36) |
+| FC-075 | Taj Mahal sekitar 1632–1653 (mausoleum 1648) | 8 | R27 | terverifikasi (V-25) |
+| FC-076 | Percetakan Bulaq Kairo, 1820-an | 10 | R29 | belum |
+| FC-077 | Istiqlal: peletakan batu pertama 1961, peresmian 1978, arsitek Friedrich Silaban | 10 | R31 | terverifikasi (tanggal) |
+| FC-078 | Nobel Abdus Salam 1979, Ahmed Zewail 1999 | 11 | R34 | belum |
+| FC-079 | Fields Medal Maryam Mirzakhani 2014 | 11 | R34 | belum |
+| FC-080 | Populasi Muslim dunia sekitar 2,0 miliar, 25,6% (2020) | 11 | R34 | terverifikasi (Pew 2025) |

@@ -21,12 +21,13 @@ const THEME: Record<number, WorldTheme> = {
 export const THEME_END: Record<number, WorldTheme & { fogNear: number; fogFar: number }> = {
   // Makkah: malam berbintang menjadi fajar
   0: { sky: '#d79b78', ground: '#3a2e22', sun: '#ffb27a', sunI: 2.0, sunPos: [-14, 3.2, 6], fogNear: 60, fogFar: 260 },
+  1: { sky: '#cfb38a', ground: '#4a3a2a', sun: '#ffe0a8', sunI: 2.2, sunPos: [8, 10, 4], fogNear: 60, fogFar: 260 },
   7: { sky: '#4b3560', ground: '#3f5058', sun: '#ff9d78', sunI: 1.25, sunPos: [-10, 3.2, -4], fogNear: 40, fogFar: 140 },
 }
 /** Kabut awal dunia berganti waktu (dekat dan jauh); lainnya memakai bawaan lingkungan. */
 /** Rentang t lokal tempat tema bergeser (bawaan 0,1–0,92). Makkah: malam bertahan lama, fajar baru di akhir. */
-export const THEME_RANGE: Record<number, [number, number]> = { 0: [0.5, 1.0] }
-export const FOG_START: Record<number, [number, number]> = { 0: [40, 200], 7: [22, 85] }
+export const THEME_RANGE: Record<number, [number, number]> = { 0: [0.5, 1.0], 1: [0.2, 0.5] }
+export const FOG_START: Record<number, [number, number]> = { 0: [40, 200], 1: [40, 200], 7: [22, 85] }
 
 export interface WorldTheme {
   sky: string

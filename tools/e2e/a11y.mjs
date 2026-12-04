@@ -29,7 +29,7 @@ await page.waitForTimeout(2500)
 
 // konten semantik
 const sem = await page.evaluate(() => ({ h2: document.querySelectorAll('#konten h2').length, h3: document.querySelectorAll('#konten h3').length, h1: document.querySelectorAll('h1').length }))
-check(sem.h2 === 12 && sem.h3 === 39, `konten semantik: ${sem.h2} dunia, ${sem.h3} perhentian`)
+check(sem.h2 === 12 && sem.h3 === 43, `konten semantik: ${sem.h2} dunia, ${sem.h3} perhentian`)
 check(await page.evaluate(() => document.querySelectorAll('main').length === 1), 'satu landmark main')
 // tautan lewati: Tab pertama
 await page.evaluate(() => document.activeElement?.blur())
