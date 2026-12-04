@@ -6,8 +6,9 @@ import { useDisposableModel } from '../loaders'
 import { applyTriplanar, MAKKAH_TEXTURES } from '../cordoba/triplanar'
 import { useJejak } from '../../store/useJejak'
 import { applyCloth, CLOTH_MATERIAL } from '../cloth'
-import { MAKKAH_SCALE, NABAWI_PAD, NABAWI_SCALE, toGltf } from './geometry'
+import { MAKKAH_SCALE, NABAWI_PAD, NABAWI_SCALE, SOUQ_AT, toGltf } from './geometry'
 import { Starfield } from './Starfield'
+import { SouqFire } from './SouqFire'
 
 const BASE = import.meta.env.BASE_URL
 const url = (f: string) => `${BASE}models/makkah/${f}`
@@ -18,7 +19,7 @@ export const NABAWI_TRIS = [3656, 1278, 333]
 /** Pasar dan tempat singgah kafilah (T12.2): tanpa manusia atau hewan. */
 export const SOUQ_TRIS = [4580, 1523, 305]
 /** Letak pasar di koordinat Blender (x, y, z) di tepi jalur kafilah. */
-export const SOUQ_AT = { x: 135, y: -30, z: 2.4 }
+export { SOUQ_AT }
 /** Jumlah bintang menurut tier (Low tetap menampilkan bintang terang saja). */
 export const STAR_COUNT = { ultra: Infinity, high: 6000, medium: 3000, low: 1200 } as const
 
@@ -72,6 +73,7 @@ export function MakkahWorld({ active }: { active: boolean }) {
           </Suspense>
         </group>
       </group>
+      {active && <SouqFire />}
       {active && <Starfield count={STAR_COUNT[quality]} />}
     </group>
   )

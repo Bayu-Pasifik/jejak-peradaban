@@ -6,3 +6,5 @@ export const NABAWI_PAD = { x: 180, y: -5, r: 28 }
 export const toGltf = (x: number, y: number, z: number): [number, number, number] => [x, z, -y]
 /** Masjid awal diperbesar agar terbaca dari jalur kamera; skala diorama ILUSTRATIF (bukan perbandingan ukuran sebenarnya dengan Ka\x27bah). */
 export const NABAWI_SCALE = 1.7
+/** Letak pasar di koordinat Blender (x, y, z) di tepi jalur kafilah. */
+export const SOUQ_AT = { x: 135, y: -30, z: 2.4 }
