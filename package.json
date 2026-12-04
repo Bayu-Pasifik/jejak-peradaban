@@ -35,6 +35,7 @@
     "e2e:a11y": "node tools/e2e/a11y.mjs",
     "e2e:fallback": "node tools/e2e/fallback.mjs",
     "e2e:mobile": "node tools/e2e/mobile.mjs",
+    "e2e:browsers": "node tools/e2e/browsers.mjs",
     "e2e:vitals": "node tools/e2e/vitals.mjs",
     "audit:bundle": "node tools/bundle-audit.mjs",
     "audit:contrast": "node tools/contrast.mjs",
