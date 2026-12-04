@@ -71,8 +71,16 @@ const MOVES: Record<number, Move> = {
     pos: [v(-14, 7, -30), v(-6, 4, -20), v(-12, 3.5, -8), v(-14, 6, 8), v(-10, 5.5, 12), v(-4, 4.5, 14), v(8, 5, 12), v(14, 8, -2), v(0, 16, 24)],
     target: [v(-8, 1, -17), v(-10, 1.5, -12), v(0, 3, 0), v(0, 3.5, 0), v(0, 3, 0), v(0, 3, 0), v(0, 3, 0), v(0, 3, 0), v(0, 2, 0)],
   },
-  10: { pos: [o(18, 30, 6), o(20, 60, 10)], target: v(0, 4, 0) }, // menjauh dan naik
-  11: { pos: [o(17, -30, 8), o(19, -70, 14)], target: v(0, 3, 0) }, // naik tinggi
+  // 10 Pembaharuan dan Kemerdekaan: tiga perhentian (t 0,2 / 0,5 / 0,8): mesin cetak (diorama), pandangan lebar, masjid nasional
+  10: {
+    pos: [v(-34, 4, 14), v(-34, 4, 9), v(-20, 8, 25), v(0, 12, 45), v(-10, 14, 50), v(10, 12, 42), v(22, 10, 40), v(30, 9, 34), v(45, 12, 38)],
+    target: [v(-40, 2, 0), v(-40, 2, 0), v(10, 5, 0), v(20, 6, 0), v(25, 6, 0), v(30, 8, 0), v(30, 8, 0), v(30, 8, 0), v(30, 6, 0)],
+  },
+  // 11 Dunia Hari Ini: tiga perhentian (t 0,2 / 0,5 / 0,8): masjid bergaya modern dari plaza, dari samping, menjauh
+  11: {
+    pos: [v(2, 8, 40), v(0, 7, 34), v(-14, 9, 30), v(-24, 10, 18), v(-26, 10, 6), v(-20, 14, -14), v(0, 18, -28), v(14, 20, -40), v(30, 24, -50)],
+    target: [v(0, 8, 0), v(0, 8, 0), v(0, 8, 0), v(0, 8, 0), v(0, 8, 0), v(0, 8, 0), v(0, 8, 0), v(0, 8, 0), v(0, 6, 0)],
+  },
 }
 
 interface Path {

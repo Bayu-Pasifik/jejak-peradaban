@@ -16,7 +16,7 @@ const errors = []
 const models = new Map()
 page.on('pageerror', (e) => errors.push(String(e)))
 page.on('console', (m) => m.type() === 'error' && !/favicon/.test(m.text()) && errors.push(m.text()))
-page.on('response', (r) => /\/models\/(levant|cairo|samarkand|isfahan)\//.test(r.url()) && models.set(r.url().split('/models/')[1], r.status()))
+page.on('response', (r) => /\/models\/(levant|cairo|samarkand|isfahan|modern)\//.test(r.url()) && models.set(r.url().split('/models/')[1], r.status()))
 await page.goto(`${base}/#/dunia/1`)
 await page.waitForFunction(() => window.__jp?.ready, null, { timeout: 90000 })
 await page.waitForSelector('.loader', { state: 'detached', timeout: 60000 })
@@ -30,6 +30,8 @@ const heading = () => page.evaluate(() => document.querySelector('.stop-heading'
 const plan = [
   [2, 'levant', [[0.2, 'Para khalifah pertama'], [0.4, 'Penyatuan mushaf'], [0.6, 'Kubah Shakhrah di Yerusalem'], [0.8, 'Masjid Umayyah Damaskus']], ['dome_LOD0.glb', 'umayyad_LOD0.glb']],
   [8, 'isfahan', [[0.2, 'Dua kekaisaran'], [0.5, 'Masjid Imam di Naqsh-e Jahan'], [0.8, 'Taj Mahal di Agra']], ['taj_LOD0.glb', 'imam_LOD0.glb']],
+  [10, 'modern', [[0.2, 'Percetakan dan naskah baru'], [0.5, 'Organisasi dan kemerdekaan'], [0.8, 'Masjid Istiqlal']], ['press_LOD0.glb', 'national_LOD0.glb']],
+  [11, 'modern', [[0.2, 'Masjid masa kini'], [0.5, 'Ilmu pengetahuan hari ini'], [0.8, 'Umat yang beragam']], ['national11_LOD0.glb']],
   [5, 'cairo', [[0.2, 'Al-Azhar di Kairo'], [0.5, 'Al-Qarawiyyin di Fez'], [0.8, 'Ibnu al-Haitham dan ruang gelap']], ['azhar_LOD0.glb', 'qarawiyyin_LOD0.glb', 'minaret_LOD0.glb']],
   [6, 'samarkand', [[0.2, 'Madrasah Ulugh Beg di Registan'], [0.5, 'Observatorium Ulugh Beg'], [0.8, 'Gur-e-Amir']], ['registan_LOD0.glb', 'observatory_LOD0.glb', 'guremir_LOD0.glb']],
 ]

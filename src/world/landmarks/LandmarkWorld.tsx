@@ -19,6 +19,8 @@ interface Piece {
   rot?: number
   /** setengah lebar kira-kira dalam satuan dunia, untuk ambang LOD */
   radius: number
+  /** pengali skala tambahan untuk benda kecil (diorama) */
+  mul?: number
 }
 
 interface Cfg {
@@ -57,6 +59,20 @@ export const LANDMARKS: Record<number, Cfg> = {
       { base: 'taj', tris: [4148, 1351, 334], at: [0, 0], radius: 25 },
       { base: 'imam', tris: [2452, 710, 143], at: [90, 0], radius: 20 },
     ],
+  },
+  10: {
+    dir: 'modern',
+    scale: 0.2,
+    pieces: [
+      { base: 'press', tris: [196, 49, 13], at: [-40, 0], radius: 4, mul: 10 },
+      { base: 'national', tris: [2020, 612, 126], at: [30, 0], radius: 25 },
+    ],
+  },
+  11: {
+    dir: 'modern',
+    scale: 0.2,
+    // salinan berkas terpisah: dunia 10 dan 11 dapat termuat bersamaan dan satu adegan glTF tidak boleh punya dua induk
+    pieces: [{ base: 'national11', tris: [2020, 612, 126], at: [0, 0], radius: 25 }],
   },
   6: {
     dir: 'samarkand',
@@ -102,7 +118,7 @@ export function LandmarkWorld({ id, active }: { id: number; active: boolean }) {
     <group visible={active}>
       <mesh geometry={ground.geo} material={ground.mat} position={[0, -0.05, 0]} receiveShadow />
       {cfg.pieces.map((p) => (
-        <group key={p.base} position={[p.at[0], 0, p.at[1]]} rotation={[0, p.rot ?? 0, 0]} scale={cfg.scale}>
+        <group key={p.base} position={[p.at[0], 0, p.at[1]]} rotation={[0, p.rot ?? 0, 0]} scale={cfg.scale * (p.mul ?? 1)}>
           <Suspense fallback={null}>
             <LodModel levels={p.tris.map((_, i) => () => <Part file={`${cfg.dir}/${p.base}_LOD${i}.glb`} />)} triangles={p.tris} radius={p.radius} />
           </Suspense>

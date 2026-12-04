@@ -181,12 +181,12 @@ Catatan: estimasi pemodelan realistik berpoligon tinggi sengaja besar. Mengurang
 - [~] T13.3 Taj Mahal (`build_taj`): alas marmer, mausoleum berpojok miring, kubah bawang berdrum, empat chhatri, empat menara, taman charbagh dengan kolam sumbu, dua bangunan batu merah; 4.148/1.351/334 segitiga, 19–74 KB. BELUM: pietra dura, jali, dan kaligrafi tidak dimodelkan; proporsi dan iwan ILUSTRATIF; kolam hanya bidang polos — 18 jam
 - [ ] T13.4 Interlude: miniatur dan kertas Persia dan Mughal sebagai tekstur bidang — 6 jam
 - [~] T13.5 Naskah dunia 8 (id 8): tiga perhentian (Dua kekaisaran, Masjid Imam, Taj Mahal) dengan fakta dari V-25/V-36/V-38; dunia 8 terintegrasi lewat `LandmarkWorld` dan jalur kamera sendiri, dicek tangkapan layar, uji `phase7.mjs` memuat dunia 8. BELUM ditinjau ahli; Fatehpur Sikri dan Jama Masjid tidak dimasukkan (V-47 BELUM) — 3 jam **(reviu)**
-- [ ] T13.6 Riset era modern: percetakan, sekolah, haji, kemerdekaan, Istiqlal — 6 jam **(reviu)**
-- [ ] T13.7 Blender dan arsip: mesin cetak, kapal uap, kereta, radio sebagai prop; Istiqlal dalam pembangunan (interpretatif dari arsip) — 16 jam
-- [ ] T13.8 Naskah dunia 10 netral — 4 jam **(reviu)**
-- [ ] T13.9 Riset dunia hari ini: dua Tanah Suci, masjid kontemporer, ilmuwan, data populasi (tahun jelas) — 5 jam **(reviu)**
-- [ ] T13.10 Blender dan foto bidang berlisensi: masjid kontemporer, kota; Masjidil Haram dan Masjid Nabawi hanya tampak luar dan ruang — 20 jam
-- [ ] T13.11 Naskah dunia 11 dan loop penutup ke dunia 0 — 4 jam **(reviu)**
+- [~] T13.6 Riset era modern memakai log verifikasi (V-29 Bulaq, V-44 organisasi, V-08 Istiqlal); sekolah, haji, dan kereta tidak dicakup. BELUM: sumber akademik R29–R31 belum dibuka; ahli belum — 6 jam **(reviu)**
+- [~] T13.7 `tools/blender/modern.py`: mesin cetak tangan bersekrup (diorama 196 segitiga) dan masjid nasional bergaya modern ala Istiqlal (2.020/612/126). BELUM: kapal uap, kereta, radio tidak dibuat; Istiqlal "dalam pembangunan" dari arsip tidak dibuat (tidak ada arsip berlisensi); model BUKAN replika Istiqlal — 16 jam
+- [~] T13.8 Naskah dunia 10 (id 10): tiga perhentian netral (Percetakan, Organisasi dan kemerdekaan, Masjid Istiqlal). BELUM ditinjau ahli; peran organisasi tidak dinilai — 4 jam **(reviu)**
+- [~] T13.9 Riset dunia hari ini dari log (V-09 Pew, V-30 ilmuwan, V-55 Aga Khan); dua Tanah Suci TIDAK dicakup (V-49/V-50, tanpa model). BELUM: ahli — 5 jam **(reviu)**
+- [~] T13.10 Dunia 11 memakai model masjid bergaya modern yang sama (salinan berkas terpisah karena satu adegan glTF tidak boleh punya dua induk saat dunia 10 dan 11 termuat bersama). BELUM: foto bidang berlisensi, masjid kontemporer nyata, kota, Masjidil Haram dan Masjid Nabawi tidak dibuat — 20 jam
+- [~] T13.11 Naskah dunia 11: tiga perhentian (Masjid masa kini, Ilmu pengetahuan hari ini, Umat yang beragam). BELUM: loop penutup ke dunia 0 tidak dibuat; belum ditinjau ahli — 4 jam **(reviu)**
 - [ ] T13.12 Integrasi, mode ringkas, uji performa — 10 jam
 - [ ] T13.13 Tinjauan konten tambahan (era modern dan Nabi ﷺ) oleh ahli — 6 jam **(reviu)**
 
