@@ -51,6 +51,7 @@ export function ExploreControl() {
     }
   }, [explore, setMode])
 
+  if (mode === 'roam') return null
   return (
     <>
       <button type="button" className="explore-btn" aria-pressed={explore} onClick={() => setMode(explore ? 'journey' : 'explore')}>

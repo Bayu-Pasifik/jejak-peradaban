@@ -5,6 +5,7 @@ import { input } from '../lib/input'
 import { useJejak } from '../store/useJejak'
 import { sampleCamera } from './cameraPaths'
 import { damp, locate } from './locate'
+import { ROAM, roam, settle, stepRoam } from './roam'
 
 const Y = new Vector3(0, 1, 0)
 const pos = new Vector3()
@@ -59,6 +60,20 @@ export function WorldController() {
       view.yaw = view.pitch = 0
       view.zoom = 1
     }
+    const rc = useJejak.getState().mode === 'roam' ? ROAM[world] : undefined
+    if (rc) {
+      if (!roam.active) {
+        // masuk dari pose kamera saat ini: mulai di titik itu (didorong keluar dari penghalang) menghadap arah pandang tur
+        ;[roam.x, roam.z] = settle(rc, sPos.x || pos.x, sPos.z || pos.z)
+        roam.yaw = Math.atan2(-(look.x - pos.x), -(look.z - pos.z))
+        roam.pitch = 0
+        roam.active = true
+      }
+      stepRoam(rc, Math.min(dt, 0.1))
+      const cp = Math.cos(roam.pitch)
+      pos.set(roam.x, rc.eye, roam.z)
+      look.set(roam.x - Math.sin(roam.yaw) * cp * 10, rc.eye + Math.sin(roam.pitch) * 10, roam.z - Math.cos(roam.yaw) * cp * 10)
+    } else roam.active = false
     const reduced = useJejak.getState().reducedMotion
     if (!primed || reduced || snapped) {
       sPos.copy(pos)
@@ -66,8 +81,8 @@ export function WorldController() {
       primed = true
     } else {
       const d = Math.min(dt, 0.1)
-      sPos.lerp(pos, 1 - Math.exp(-d * POS_RATE))
-      sLook.lerp(look, 1 - Math.exp(-d * LOOK_RATE))
+      sPos.lerp(pos, 1 - Math.exp(-d * (rc ? 12 : POS_RATE)))
+      sLook.lerp(look, 1 - Math.exp(-d * (rc ? 16 : LOOK_RATE)))
     }
     pos.copy(sPos)
     look.copy(sLook)
@@ -76,7 +91,7 @@ export function WorldController() {
     camera.lookAt(look)
     // Parallax: kamera bergeser sedikit mengikuti penunjuk dan bernapas pelan, titik pandang tetap. Mati pada mode Jelajah dan gerak berkurang.
     const kp = 1 - Math.exp(-Math.min(dt, 0.1) * 3)
-    const on = !useJejak.getState().reducedMotion && useJejak.getState().mode !== 'explore'
+    const on = !useJejak.getState().reducedMotion && useJejak.getState().mode !== 'explore' && !rc
     par.x += ((on ? input.pointerX : 0) - par.x) * kp
     par.y += ((on ? input.pointerY : 0) - par.y) * kp
     if (on) {

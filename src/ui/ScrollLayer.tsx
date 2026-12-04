@@ -81,7 +81,7 @@ export function ScrollLayer() {
   }, [setProgress])
 
   return (
-    <div ref={ref} className="scroll-layer" data-explore={mode === 'explore' ? 'true' : 'false'} tabIndex={0} role="region" aria-label={t('scroll.aria')}>
+    <div ref={ref} className="scroll-layer" data-explore={mode === 'explore' || mode === 'roam' ? 'true' : 'false'} tabIndex={0} role="region" aria-label={t('scroll.aria')}>
       <div style={{ height: `${PAGES * 100}vh` }} />
     </div>
   )

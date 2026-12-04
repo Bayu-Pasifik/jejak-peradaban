@@ -3,7 +3,7 @@ import { QUALITY_ORDER, initialQuality, loadQualityMode, minQuality, prefersRedu
 import { activeStopKey } from '../world/stops'
 
 /** Mode pengalaman: perjalanan terpandu (scroll) atau jelajah bebas (dikerjakan di fase lanjut). */
-export type ExperienceMode = 'journey' | 'explore'
+export type ExperienceMode = 'journey' | 'explore' | 'roam'
 /** Dialog modal yang sedang terbuka; hanya satu pada satu waktu. */
 export type DialogName = 'none' | 'credits' | 'settings' | 'refs' | 'astrolabe' | 'surgical' | 'piri' | 'obscura' | 'jazari' | 'compass' | 'paper' | 'cards'
 

@@ -14,6 +14,7 @@ import { PiriButton } from './ui/PiriButton'
 import { InterludeButton } from './ui/InterludeButton'
 import { SoundControl } from './ui/SoundControl'
 import { ExploreControl } from './ui/ExploreControl'
+import { RoamControl } from './ui/RoamControl'
 import { CardsButton } from './ui/CardsButton'
 import { MotionNotice } from './ui/MotionNotice'
 import { SemanticContent, SkipLink } from './ui/SemanticContent'
@@ -92,6 +93,7 @@ export default function App() {
       <InterludeButton />
       <SoundControl />
       <ExploreControl />
+      <RoamControl />
       <CardsButton />
       <MotionNotice />
       <Footer />
