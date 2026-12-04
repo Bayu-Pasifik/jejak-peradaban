@@ -1,19 +1,21 @@
 import { Suspense, useEffect, useMemo } from 'react'
-import { Color, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, PlaneGeometry, type Material } from 'three'
+import { useThree } from '@react-three/fiber'
+import { Color, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, PlaneGeometry, type Material, type WebGLRenderer } from 'three'
 import { LodModel } from '../LodModel'
 import { useDisposableModel } from '../loaders'
 import { track } from '../resources'
 import { WORLDS } from '../../lib/worlds'
 import { CordobaAtmosphere } from './Atmosphere'
+import { applyTriplanar } from './triplanar'
 import { COURT_POS, CORDOBA_SCALE, GARDEN_POS, HALL_POS, buildBays } from './geometry'
 
 const BASE = import.meta.env.BASE_URL
 const url = (f: string) => `${BASE}models/cordoba/${f}`
 
 /** Jumlah segitiga tiap LOD (T4.6): mihrab, pelataran, taman. */
-export const MIHRAB_TRIS = [9659, 2944, 523]
-export const COURT_TRIS = [49484, 14614, 3090]
-export const GARDEN_TRIS = [13604, 4688, 1042]
+export const MIHRAB_TRIS = [11524, 3900, 757]
+export const COURT_TRIS = [59456, 18398, 4202]
+export const GARDEN_TRIS = [15736, 5482, 1274]
 
 /** Air: pantulan peta lingkungan dengan riak pada normal (bukan pantulan bidang nyata), dibagi satu bahan untuk semua model. */
 let waterMat: MeshStandardMaterial | null = null
@@ -38,11 +40,12 @@ function getWater(): MeshStandardMaterial {
 }
 
 /** Siapkan bayangan dan ganti bahan air. Bahan lain dipakai apa adanya dari GLB. */
-function prepare(root: { traverse: (f: (o: unknown) => void) => void }) {
+function prepare(root: { traverse: (f: (o: unknown) => void) => void }, gl: WebGLRenderer) {
   root.traverse((o) => {
     const m = o as Mesh
     if (!m.isMesh) return
     const mats: Material[] = Array.isArray(m.material) ? m.material : [m.material]
+    for (const x of mats) if ((x as MeshStandardMaterial).isMeshStandardMaterial) applyTriplanar(x as MeshStandardMaterial, gl)
     const isWater = mats.some((x) => x.name.endsWith('Air'))
     if (isWater && !Array.isArray(m.material)) {
       m.material = getWater()
@@ -56,10 +59,11 @@ function prepare(root: { traverse: (f: (o: unknown) => void) => void }) {
 
 function Part({ file }: { file: string }) {
   const gltf = useDisposableModel(url(file))
+  const gl = useThree((s) => s.gl)
   const scene = useMemo(() => {
-    prepare(gltf.scene)
+    prepare(gltf.scene, gl)
     return gltf.scene
-  }, [gltf])
+  }, [gltf, gl])
   return <primitive object={scene} />
 }
 
@@ -74,6 +78,7 @@ function Hall() {
   const g0 = useDisposableModel(url(VARIANTS[0]))
   const g1 = useDisposableModel(url(VARIANTS[1]))
   const g2 = useDisposableModel(url(VARIANTS[2]))
+  const gl = useThree((s) => s.gl)
   const meshes = useMemo(() => {
     const bays = buildBays()
     const out: InstancedMesh[] = []
@@ -84,6 +89,8 @@ function Hall() {
       g.scene.traverse((o) => {
         const m = o as Mesh
         if (!m.isMesh) return
+        const mats: Material[] = Array.isArray(m.material) ? m.material : [m.material]
+        for (const x of mats) if ((x as MeshStandardMaterial).isMeshStandardMaterial) applyTriplanar(x as MeshStandardMaterial, gl)
         const im = new InstancedMesh(m.geometry, m.material, list.length)
         const base = m.matrixWorld.clone()
         list.forEach((b, i) => {
@@ -97,7 +104,7 @@ function Hall() {
       })
     })
     return out
-  }, [g0, g1, g2])
+  }, [g0, g1, g2, gl])
   return (
     <>
       {meshes.map((m, i) => (
