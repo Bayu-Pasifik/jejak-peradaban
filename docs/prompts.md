@@ -83,6 +83,7 @@ Catatan: HDRI utama berasal dari Poly Haven (CC0). Latar ComfyUI hanya melengkap
 | Tanggal | Prefix | Seed | Ukuran | Berkas | Keputusan |
 |---------|--------|------|--------|--------|-----------|
 | 2026-12-04 | t47-stucco / stripestone / tile / copper | 4701, 4702 | 1024×1024 | comfy/output (lokal) | dipilih: stucco 4701, stripestone 4702, tile 4701, copper 4701; awalan gaya sama dengan t37 (seamless, orthographic, tanpa teks/huruf); arabesque prosedural, bukan model |
+| 2026-12-04 | t56-lead / marble / iznik / wood | 5601, 5602 | 1024×1024 | comfy/output (lokal) | dipilih: lead 5602, marble 5601, iznik 5601, wood 5602; gaya sama dengan t47 plus "no calligraphy"; ubin polos tanpa motif |
 
 ## 7. Pasca-pengolahan
 
