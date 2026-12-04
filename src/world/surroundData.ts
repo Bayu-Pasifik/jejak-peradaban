@@ -48,6 +48,35 @@ const DARKGREEN = ['#2f4a2c', '#3a5532', '#27402a']
 const ROCK = ['#7a6a56', '#8a7a64', '#6a5c4a']
 
 export const SURROUNDINGS: Record<number, Surround> = {
+  // 0 (dan 1, adegan yang sama) Makkah: pegunungan batu gelap di luar lembah, akasia kering, dusun batu, bongkahan batu
+  0: {
+    center: [0, 0], inner: 178, outer: 380, height: 75, style: 'mountain', colors: ['#7a4e30', '#4f3a2c', '#8a7a68'], mpu: 3, fog: [60, 300],
+    scatter: [
+      { kind: 'tree', count: 90, rMin: 170, rMax: 260, size: 1.2, colors: ['#8a8a4a', '#7a7a40', '#9a9455'] },
+      { kind: 'house', count: 70, rMin: 175, rMax: 250, clusters: { n: 4, spread: 16 }, colors: MUD },
+      { kind: 'palm', count: 40, rMin: 170, rMax: 240, size: 1.1, colors: GREEN },
+      { kind: 'rock', count: 120, rMin: 175, rMax: 320, size: 3, colors: ROCK },
+    ],
+  },
+  // 7 Istanbul: pantai seberang selat berbukit, pohon cemara, rumah kayu beratap merah, menara jauh
+  7: {
+    center: [30, -5], inner: 100, outer: 260, height: 32, style: 'hills', colors: ['#3f5058', '#556a5a', '#8a9a8e'], mpu: 10, fog: [22, 125],
+    scatter: [
+      { kind: 'cypress', count: 110, rMin: 100, rMax: 180, size: 2, colors: DARKGREEN },
+      { kind: 'house', count: 130, rMin: 100, rMax: 190, size: 2.2, clusters: { n: 6, spread: 20 }, colors: ['#b6603f', '#a9573a', '#c47a52', '#d9c9a8'] },
+      { kind: 'minaret', count: 6, rMin: 105, rMax: 180, size: 3, colors: STONE },
+      { kind: 'domehouse', count: 8, rMin: 105, rMax: 180, size: 2.2, colors: STONE },
+    ],
+  },
+  // 9 Nusantara: pantai seberang dengan gunung berapi hijau, kebun kelapa, dusun panggung
+  9: {
+    center: [0, -10], inner: 88, outer: 270, height: 62, style: 'mountain', colors: ['#3a4a2e', '#3f5f40', '#8aa593'], mpu: 10, fog: [50, 320],
+    scatter: [
+      { kind: 'palm', count: 150, rMin: 88, rMax: 150, size: 2, colors: ['#3f7a3a', '#4f8a40', '#356a34'] },
+      { kind: 'tree', count: 110, rMin: 88, rMax: 170, size: 2.4, colors: ['#3f7a3a', '#2f6a32', '#4a8a40'] },
+      { kind: 'house', count: 60, rMin: 92, rMax: 150, size: 2, clusters: { n: 5, spread: 14 }, colors: ['#8a6a44', '#7a5c3a', '#9a7a52'] },
+    ],
+  },
   // 2 Yerusalem dan Damaskus: perbukitan berbatu, kebun zaitun, dusun batu
   2: {
     center: [16, 8], inner: 75, outer: 230, height: 30, style: 'mountain', colors: ['#b59a6a', '#9b8a66', '#cfc4a8'], mpu: 5, fog: [60, 300],

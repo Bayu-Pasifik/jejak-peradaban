@@ -29,7 +29,7 @@ function prepare(root: { traverse: (f: (o: unknown) => void) => void }, gl: WebG
     if (!m.isMesh) return
     const mats: Material[] = Array.isArray(m.material) ? m.material : [m.material]
     for (const x of mats) if ((x as MeshStandardMaterial).isMeshStandardMaterial) applyTriplanar(x as MeshStandardMaterial, gl, 'makkah', MAKKAH_TEXTURES)
-    for (const x of mats) if (CLOTH_MATERIAL.test(x.name)) applyCloth(x, 0.06, 1.6)
+    for (const x of mats) if (CLOTH_MATERIAL.test(x.name)) applyCloth(x, 0.05, 2.5)
     m.castShadow = true
     m.receiveShadow = true
   })

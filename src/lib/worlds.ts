@@ -27,7 +27,7 @@ export const THEME_END: Record<number, WorldTheme & { fogNear: number; fogFar: n
 /** Kabut awal dunia berganti waktu (dekat dan jauh); lainnya memakai bawaan lingkungan. */
 /** Rentang t lokal tempat tema bergeser (bawaan 0,1–0,92). Makkah: malam bertahan lama, fajar baru di akhir. */
 export const THEME_RANGE: Record<number, [number, number]> = { 0: [0.5, 1.0], 1: [0.2, 0.5] }
-export const FOG_START: Record<number, [number, number]> = { 0: [40, 200], 1: [40, 200], 7: [22, 85] }
+export const FOG_START: Record<number, [number, number]> = { 0: [40, 200], 1: [40, 200], 7: [22, 120] }
 
 export interface WorldTheme {
   sky: string

@@ -31,7 +31,7 @@ export function Streamer() {
   return (
     <Suspense fallback={null}>
       {ids.filter((id) => SURROUNDINGS[id]).map((id) => (
-        <group key={`sr${id}`} visible={id === world}>
+        <group key={`sr${id}`} visible={id === world || (id === 0 && world === 1)}>
           <Surroundings id={id} />
         </group>
       ))}
