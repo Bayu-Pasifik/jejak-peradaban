@@ -14,6 +14,10 @@ const url = (f: string) => `${BASE}models/makkah/${f}`
 /** Jumlah segitiga tiap LOD (T6.9). */
 export const MAKKAH_TRIS = [29156, 9663, 2165]
 export const NABAWI_TRIS = [3656, 1278, 333]
+/** Pasar dan tempat singgah kafilah (T12.2): tanpa manusia atau hewan. */
+export const SOUQ_TRIS = [4580, 1523, 305]
+/** Letak pasar di koordinat Blender (x, y, z) di tepi jalur kafilah. */
+export const SOUQ_AT = { x: 135, y: -30, z: 2.4 }
 /** Jumlah bintang menurut tier (Low tetap menampilkan bintang terang saja). */
 export const STAR_COUNT = { ultra: Infinity, high: 6000, medium: 3000, low: 1200 } as const
 
@@ -58,6 +62,11 @@ export function MakkahWorld({ active }: { active: boolean }) {
         <group position={toGltf(NABAWI_PAD.x, NABAWI_PAD.y, 0.05)} scale={NABAWI_SCALE}>
           <Suspense fallback={null}>
             <Lod base="nabawi" tris={NABAWI_TRIS} radius={30} />
+          </Suspense>
+        </group>
+        <group position={toGltf(SOUQ_AT.x, SOUQ_AT.y, SOUQ_AT.z)}>
+          <Suspense fallback={null}>
+            <Lod base="souq" tris={SOUQ_TRIS} radius={25} />
           </Suspense>
         </group>
       </group>

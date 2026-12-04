@@ -167,8 +167,8 @@ Catatan: estimasi pemodelan realistik berpoligon tinggi sengaja besar. Mengurang
 ## Fase 12 — Dunia 0 dan perluasan dunia 1–2
 
 - [ ] T12.1 Riset Makkah abad ke-6: lanskap, pasar, jalur kafilah, Tahun Gajah (QS. Al-Fil) — 5 jam **(reviu)**
-- [ ] T12.2 Blender: lembah Makkah, Ka'bah era sebelum wahyu (interpretatif), pasar, kafilah (unta, kain, timbangan) tanpa sosok — 16 jam
-- [ ] T12.3 Blender: adegan siluet gajah jauh (Tahun Gajah) sebagai elemen lingkungan, bukan adegan perang — 6 jam
+- [~] T12.2 Pasar dan tempat singgah kafilah ditambahkan ke dunia 0: `tools/blender/souq.py` (7 lapak berkain, bal dan karung, tiang tambat bertali, timbangan, kendi, perapian, tanpa manusia dan tanpa hewan), tiga LOD (4.580/1.523/305 segitiga, 25–92 KB meshopt) di `public/models/makkah/souq_LOD*.glb`, dipasang di `MakkahWorld` (`SOUQ_AT`) dan terlihat dari jalur kamera antara Ka'bah dan masjid awal. BELUM: unta dan sosok sengaja tidak dimodelkan (aturan adab; butuh keputusan pemilik); bentuk ILUSTRATIF tanpa dasar arkeologis (V-51, V-67); tekstur memakai set Makkah yang ada; pasar belum punya perhentian sendiri — 16 jam
+- [ ] T12.3 DITUNDA: siluet gajah adalah gambar makhluk bernyawa dan bertentangan dengan aturan tanpa sosok bernyawa proyek (audit adab menandainya); perlu keputusan pemilik sebelum dikerjakan — 6 jam
 - [ ] T12.4 Naskah dunia 0: pembuka, Tahun Gajah, yatim dan perniagaan, al-Amin dan Hajar Aswad — 3 jam **(reviu)**
 - [ ] T12.5 Perluas dunia 1: Piagam Madinah, Hudaibiyah, Fathu Makkah, Haji Wada, wafat; narasi tanpa adegan perang grafis — 4 jam **(reviu)**
 - [ ] T12.6 Perluas dunia 2: Khulafaur Rasyidin, pembukuan mushaf, jalur peta ekspansi, narasi netral — 5 jam **(reviu)**
