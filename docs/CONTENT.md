@@ -220,6 +220,26 @@ Rujukan sementara: World History Encyclopedia "Hagia Sophia"; Britannica "Hagia 
 - **Perhentian 3: Naskah.** "Aksara Jawi dan pegon menuliskan bahasa Melayu dan Jawa." Interlude: naskah (tekstur). Rujukan: [R25].
 - **Penutup.** "Warisan untuk hari ini: ilmu, seni, dan jalur perdagangan yang menghubungkan manusia."
 
+#### Riset Nusantara (T6.6, belum ditinjau ahli)
+
+Ringkasan dari pencarian web (Wikipedia: Samudera Pasai, Demak Great Mosque, Jong; Sultanate Institute; indonesia.travel; Jateng Provincial Tourism; Leiden dissertation tentang Bujangga Manik); belum dibaca dari karya akademik aslinya.
+
+Samudra Pasai:
+- Dianggap kesultanan Islam pertama di Asia Tenggara; pendirinya Malik al-Salih (Merah Silu). Batu nisannya menyebut wafat Ramadan 696 H (1297 M); satu artikel ilmiah menyatakan nisan itu mungkin pengganti makam yang lebih tua. Tahun berdiri 1267 (Wikipedia) belum dicek ke karya akademik. Nisan paling awal di sekitar wilayah itu bertarikh 622 H (1226 M, Ibnu Mahmud, Leubok Tuwe, Aceh Utara). Asal nama "Samudera" dari Hikayat Raja-raja Pasai bersifat legenda dan tidak dipakai.
+
+Masjid Agung Demak:
+- Tahun dibangun berbeda: kronogram ukiran pintu menunjuk 1466; sumber lain 1478/1479 (sengkalan 1401 Saka); selesai sekitar 1479 tidak pasti. Empat tiang utama (soko guru) dari jati menopang atap bertingkat tiga (kubah belum ada di masjid Nusantara sebelum abad ke-19); tafsir tiga tingkat sebagai iman, Islam, ihsan adalah penafsiran. Kaitan tiap tiang dengan tokoh Wali Songo bersifat legenda. Tiang asli diganti pada 1983 dan yang lama disimpan di museum kompleks.
+
+Kapal:
+- Jong adalah kapal layar Jawa yang sudah dipakai abad ke-11 (prasasti Sembiran, Bali) dan memberi bahasa Inggris "junk" (asal nama diperdebatkan); Undang-Undang Laut Melaka (akhir abad ke-15) memakai kata jong untuk kapal angkut. Rujukan abad ke-15 sebagian besar dari Wikipedia; periksa ke karya akademik.
+- TIDAK terkonfirmasi di pencarian ini: asal-usul pinisi (jangan memakainya sebagai kapal abad ke-13–17), naskah Jawi dan pegon (asal dan penggunaan), Kesultanan Aceh dan Iskandar Muda. Model kapal memakai jong/layar tanja ILUSTRATIF.
+
+Hal yang harus dicegah:
+- Jangan menyatakan satu tahun pasti untuk Demak atau Pasai; jangan memuat tulisan Jawi/pegon buatan, hanya garis dan teks asli bila ada sumber domain publik; batik tanpa motif sakral yang keliru (parang, dll. dilarang hanya untuk kalangan tertentu dalam sebagian tradisi; hindari motif yang tidak dikenal).
+- Jangan menyebut peran tunggal Wali Songo sebagai fakta sejarah tunggal; tampilkan sebagai tradisi.
+
+Kebutuhan reviu (K6): sejarawan Asia Tenggara/Indonesia dan arsitektur Jawa: tarikh Demak dan Pasai, bentuk atap, kapal, naskah Jawi/pegon.
+
 ## 5. Format `data/worlds.json`
 
 ```json
