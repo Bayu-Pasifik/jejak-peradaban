@@ -6,6 +6,7 @@ import { useDisposableModel } from '../loaders'
 import { applyTriplanar, MAKKAH_TEXTURES } from '../cordoba/triplanar'
 import { useJejak } from '../../store/useJejak'
 import { applyCloth, CLOTH_MATERIAL } from '../cloth'
+import { applyGroundDetail, GROUND_MATERIAL } from '../groundMat'
 import { MAKKAH_SCALE, NABAWI_PAD, NABAWI_SCALE, SOUQ_AT, toGltf } from './geometry'
 import { Starfield } from './Starfield'
 import { SouqFire } from './SouqFire'
@@ -30,6 +31,7 @@ function prepare(root: { traverse: (f: (o: unknown) => void) => void }, gl: WebG
     const mats: Material[] = Array.isArray(m.material) ? m.material : [m.material]
     for (const x of mats) if ((x as MeshStandardMaterial).isMeshStandardMaterial) applyTriplanar(x as MeshStandardMaterial, gl, 'makkah', MAKKAH_TEXTURES)
     for (const x of mats) if (CLOTH_MATERIAL.test(x.name)) applyCloth(x, 0.05, 2.5)
+    for (const x of mats) if (GROUND_MATERIAL.test(x.name)) applyGroundDetail(x)
     m.castShadow = true
     m.receiveShadow = true
   })

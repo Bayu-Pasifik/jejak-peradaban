@@ -1,4 +1,4 @@
-import { Color, MeshStandardMaterial } from 'three'
+import { Color, MeshStandardMaterial, type Material } from 'three'
 import { track } from './resources'
 
 /**
@@ -18,7 +18,7 @@ const FRAG_DECL = /* glsl */ `varying vec3 vGWP;
   float gbump(vec2 p) { return gn(p * 5.0) * 0.5 + gn(p * 13.0) * 0.3 + gn(p * 31.0) * 0.2; }
 void main() {`
 
-const FRAG_COLOR = /* glsl */ `#include <map_fragment>
+const FRAG_COLOR = /* glsl */ `#include <color_fragment>
   {
     vec2 q = vGWP.xz;
     float big = gfbm(q * 0.045);
@@ -30,8 +30,10 @@ const FRAG_COLOR = /* glsl */ `#include <map_fragment>
     float nf = 1.0 - smoothstep(20.0, 100.0, dd);
     float nm = 1.0 - smoothstep(70.0, 260.0, dd);
     float tone = 0.78 + 0.5 * big;
-    tone *= 1.0 + (mid - 0.5) * 0.4 * nm;
-    tone *= 1.0 + (fine - 0.5) * 0.24 * nf;
+    float dapple = gfbm(q * 1.15 + 17.0);
+    tone *= 1.0 + (mid - 0.5) * 0.55 * nm;
+    tone *= 1.0 + (dapple - 0.5) * 0.5 * nm;
+    tone *= 1.0 + (fine - 0.5) * 0.38 * nf;
     tone *= 1.0 + (grit - 0.5) * 0.08 * nf;
     // kerikil gelap dan terang yang jarang
     float peb = gn(q * 9.0);
@@ -55,17 +57,29 @@ const FRAG_NORMAL = /* glsl */ `#include <normal_fragment_maps>
     }
   }`
 
-let n = 0
+/** Nama bahan tanah dalam berkas GLB dunia berlanskap (Makkah, Istanbul, Nusantara). */
+export const GROUND_MATERIAL = /^(MakTanah|MakJalan|MakBatu|IstTanah|IstPasir|NusTanah|NusPasir)$/
+
+/** Pasang detail tanah pada bahan yang sudah ada; berantai dengan onBeforeCompile sebelumnya (mis. triplanar). */
+export function applyGroundDetail(mat: Material): boolean {
+  const m = mat as MeshStandardMaterial
+  if (!m.isMeshStandardMaterial || m.userData.groundDetail) return false
+  m.userData.groundDetail = true
+  const prev = m.onBeforeCompile
+  m.onBeforeCompile = (sh, r) => {
+    prev?.call(m, sh, r)
+    sh.vertexShader = sh.vertexShader.replace('void main() {', VERT_DECL).replace('#include <begin_vertex>', VERT_HOOK)
+    sh.fragmentShader = sh.fragmentShader.replace('void main() {', FRAG_DECL).replace('#include <color_fragment>', FRAG_COLOR).replace('#include <normal_fragment_maps>', FRAG_NORMAL)
+  }
+  const key = m.customProgramCacheKey
+  m.customProgramCacheKey = () => `${key?.call(m) ?? ''}|ground${m.vertexColors ? 'V' : ''}`
+  m.needsUpdate = true
+  return true
+}
 
 /** Bahan tanah berdetail dengan warna dasar `color` (atau warna vertex bila `vertexColors`). Terdaftar untuk dibuang lewat `track`. */
 export function groundMaterial(color: string, vertexColors = false): MeshStandardMaterial {
   const m = track(new MeshStandardMaterial({ color: new Color(color), roughness: 1, metalness: 0, vertexColors }))
-  const id = n++
-  m.onBeforeCompile = (sh) => {
-    sh.vertexShader = sh.vertexShader.replace('void main() {', VERT_DECL).replace('#include <begin_vertex>', VERT_HOOK)
-    sh.fragmentShader = sh.fragmentShader.replace('void main() {', FRAG_DECL).replace('#include <map_fragment>', FRAG_COLOR).replace('#include <normal_fragment_maps>', FRAG_NORMAL)
-  }
-  m.customProgramCacheKey = () => `ground${vertexColors ? 'V' : ''}`
-  void id
+  applyGroundDetail(m)
   return m
 }

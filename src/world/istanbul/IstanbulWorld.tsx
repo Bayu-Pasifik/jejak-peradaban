@@ -6,6 +6,7 @@ import { useDisposableModel } from '../loaders'
 import { track } from '../resources'
 import { getWater } from '../water'
 import { applyCloth, CLOTH_MATERIAL } from '../cloth'
+import { applyGroundDetail, GROUND_MATERIAL } from '../groundMat'
 import { applyTriplanar, ISTANBUL_TEXTURES } from '../cordoba/triplanar'
 import { WORLDS } from '../../lib/worlds'
 import { IstanbulAtmosphere } from './Atmosphere'
@@ -26,6 +27,7 @@ function prepare(root: { traverse: (f: (o: unknown) => void) => void }, gl: WebG
     const mats: Material[] = Array.isArray(m.material) ? m.material : [m.material]
     for (const x of mats) if ((x as MeshStandardMaterial).isMeshStandardMaterial) applyTriplanar(x as MeshStandardMaterial, gl, 'istanbul', ISTANBUL_TEXTURES)
     for (const x of mats) if (CLOTH_MATERIAL.test(x.name)) applyCloth(x, 0.03, 5)
+    for (const x of mats) if (GROUND_MATERIAL.test(x.name)) applyGroundDetail(x)
     const isWater = !Array.isArray(m.material) && m.material.name === 'IstAir'
     if (isWater) {
       m.material = getWater()
