@@ -1,32 +1,77 @@
 # Jejak Peradaban
 
-Perjalanan sinematik 3D melintasi sejarah peradaban Islam: dari Makkah dan Madinah abad ke-7, Damaskus, Baghdad, Cordoba, Kairo dan Fez, Samarkand, Istanbul, hingga Nusantara. Pengguna menggulir (scroll) untuk berpindah antar zaman dan kota. Setiap kota adalah satu "dunia" 3D fotorealistik berpoligon tinggi.
+Perjalanan sinematik 3D melintasi sejarah peradaban Islam. Pengguna menggulir (scroll) untuk berpindah antar zaman dan kota; tiap kota adalah satu "dunia" 3D (React Three Fiber) berupa **rekonstruksi interpretatif**, bukan denah terukur.
 
-Status: tahap perencanaan (dokumen sebelum kode). Nama kerja, dapat berubah.
+Situs: <https://bayu-pasifik.github.io/jejak-peradaban/> (non-komersial). Status: **beta (v0.9.0), seluruh naskah berstatus draf dan belum ditinjau ahli.**
+
+## Apa yang sudah ada
+
+| Dunia (id) | Isi | Keadaan |
+|------------|-----|---------|
+| 0 Makkah | lembah, Ka'bah, langit berbintang menjadi fajar, masjid awal Madinah | adegan 3D, 6 perhentian |
+| 1 Wahyu dan Madinah | placeholder | belum ada adegan dan naskah |
+| 2 Khulafaur Rasyidin dan Umayyah | Kubah Shakhrah, Masjid Umayyah Damaskus | adegan 3D, 2 perhentian |
+| 3 Baghdad | Kota Bundar, istana, Tigris, astrolab | adegan 3D, 6 perhentian |
+| 4 Cordoba dan Granada | Mezquita, mihrab, taman, Alhambra | adegan 3D, 7 perhentian |
+| 5 Kairo dan Fez | Al-Azhar, al-Qarawiyyin, menara | adegan 3D, 3 perhentian |
+| 6 Samarkand | Registan, observatorium, Gur-e-Amir | adegan 3D, 3 perhentian |
+| 7 Istanbul | Hagia Sophia, Sulaymaniyah, selat | adegan 3D, 7 perhentian |
+| 8 Isfahan dan Agra | placeholder | belum ada |
+| 9 Nusantara | pelabuhan, Masjid Agung Demak | adegan 3D, 5 perhentian |
+| 10 Pembaharuan, 11 Dunia Hari Ini | placeholder | belum ada |
+
+Fitur: rel garis waktu (Masehi dan Hijriah), panel perhentian dengan fakta kunci dan rujukan, interlude 3D (astrolab, alat bedah, peta Piri Reis, kamera obscura, jam air, kompas), mode Jelajah (orbit terbatas dan hotspot), kartu tokoh dan karya tanpa potret, kartu bagikan PNG, suara ambient yang disintesis sendiri (mulai senyap), gerak berkurang, konten semantik untuk pembaca layar, halaman statis tanpa WebGL, kualitas adaptif (ultra sampai low).
+
+## Prinsip
+
+1. **Adab dan akurasi dahulu.** Tidak ada gambar Nabi, para nabi, atau sahabat; tidak ada sosok bernyawa; tidak ada kaligrafi atau tulisan Arab buatan generator gambar; tidak ada azan atau lantunan sebagai latar.
+2. **Jujur soal batas.** Ukuran bangunan ilustratif; sumber riset berasal dari ringkasan web dan dicatat apa adanya di `docs/VERIFICATION.md`; klaim yang diperdebatkan ditulis dengan kata hati-hati.
+3. **Hanya aset yang sah.** Karya sendiri, CC0, atau domain publik; katalog bintang Hipparcos berlisensi CC BY-NC 3.0 IGO (hanya non-komersial). Lihat `docs/credits.md`.
+
+## Menjalankan
+
+```bash
+npm install
+npm run dev          # http://localhost:5173
+npm run build        # periksa konten, tsc, vite build
+npm run check:content
+```
+
+## Pengujian dan audit
+
+```bash
+npm run e2e:all      # semua rangkaian Playwright (butuh server dev di :5173; jalankan satu per satu, jangan paralel)
+node tools/e2e/all.mjs http://localhost:5173
+npm run audit:contrast   # kontras WCAG antarmuka
+npm run audit:adab       # pemeriksaan adab otomatis
+npm run audit:bundle     # ukuran bundel (mentah, gzip, Brotli)
+npm run e2e:vitals       # FCP, LCP, CLS, TBT
+```
+
+Uji dijalankan di Chromium desktop dengan GPU nyata. Uji ponsel hanya emulasi; Safari iOS dan Android nyata belum diuji. Lighthouse resmi belum dijalankan.
+
+## Struktur
+
+| Jalur | Isi |
+|-------|-----|
+| `src/` | aplikasi React (dunia di `src/world`, UI di `src/ui`, mixer di `src/audio`, data di `src/data`) |
+| `public/models`, `public/textures` | model glTF (meshopt) dan tekstur KTX2 |
+| `tools/blender` | skrip Blender (bmesh) yang menghasilkan semua model |
+| `comfy/` | skrip ComfyUI untuk tekstur material (bukan untuk fakta atau tulisan) |
+| `tools/e2e` | uji end-to-end dan alat ukur |
+| `docs/` | PRD, desain, arsitektur, naskah, log verifikasi, kredit, paket tinjauan |
 
 ## Dokumen
 
 | Berkas | Isi |
 |--------|-----|
-| `docs/SCOPE-V2.md` | Perluasan lingkup: 12 dunia dari kelahiran Nabi ﷺ sampai hari ini (berlaku bila berbeda dari PRD) |
-| `docs/PRD.md` | Tujuan, pengguna, lingkup, kebutuhan fungsional dan nonfungsional, risiko, keputusan terbuka |
-| `docs/DESIGN.md` | Arah visual, kamera, cahaya, tipografi, gerak, suara, tata letak panel, aksesibilitas |
-| `docs/TASKS.md` | Daftar kerja bertahap per fase dengan estimasi dan kriteria selesai |
-| `docs/ARCHITECTURE.md` | Arsitektur teknis React Three Fiber, streaming dunia, LOD, anggaran performa |
-| `docs/ASSET-PIPELINE.md` | Alur Blender dan ComfyUI, anggaran poligon dan tekstur, ekspor, optimasi |
-| `docs/CONTENT.md` | Naskah per dunia, garis waktu, aturan adab dan akurasi, daftar rujukan |
-| `docs/VERIFICATION.md` | Log verifikasi fakta lewat pencarian web, temuan koreksi, dan klaim yang belum dicek |
-| `docs/DECISIONS.md` | Catatan keputusan (font Al-Qur'an, katalog bintang) |
-| `docs/prompts.md` | Prompt ComfyUI per aset dan aturan penggunaannya |
-| `docs/credits.md` | Atribusi aset, lisensi, sumber data, tabel pemeriksaan fakta |
+| `docs/TASKS.md` | daftar kerja per fase dengan status dan batas jujur tiap tugas |
+| `docs/CONTENT.md` | naskah, aturan adab dan akurasi, riset per dunia |
+| `docs/VERIFICATION.md` | log verifikasi fakta (BELUM, LEMAH, DEBAT) |
+| `docs/credits.md` | atribusi aset, lisensi, tabel pemeriksaan fakta, kontras |
+| `docs/REVIEW-PACKET.md` | paket untuk peninjau ahli (peninjau belum ditetapkan) |
+| `docs/PRD.md`, `DESIGN.md`, `ARCHITECTURE.md`, `ASSET-PIPELINE.md`, `SCOPE-V2.md`, `DECISIONS.md` | perencanaan dan keputusan |
 
-## Tumpukan teknologi (rencana)
+## Lisensi dan kredit
 
-React 18 + TypeScript + Vite, React Three Fiber, drei, postprocessing, zustand, Lenis (scroll), Howler atau Web Audio (suara), Playwright (uji e2e). Aset: Blender (Cycles, Geometry Nodes, sculpt, bake) dan ComfyUI (tekstur, ornamen, matte painting). Hosting: GitHub Pages.
-
-## Prinsip utama
-
-1. **Realistik dan berpoligon tinggi.** Bukan low-poly. Model sumber (LOD0) berjuta segitiga, dibake dan diturunkan lewat rantai LOD agar tetap berjalan di web.
-2. **Adab dan akurasi dahulu.** Tidak ada gambar Nabi, para nabi, atau sahabat. Teks Al-Qur'an hanya dari sumber terverifikasi dan dirender dengan fon, bukan hasil AI.
-3. **ComfyUI untuk tekstur, bukan untuk fakta.** Arsitektur dan tulisan Arab tidak dipercayakan pada generator gambar.
-4. **Dapat diakses.** Mode gerak berkurang, navigasi papan ketik, pembaca layar, dan fallback statis tanpa WebGL.
+Kode proyek: belum ditetapkan lisensinya (hubungi pemilik repositori). Aset dan atribusi pihak ketiga ada di `docs/credits.md` dan halaman Kredit di dalam situs. Situs ini non-komersial.
