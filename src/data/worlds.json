@@ -285,8 +285,92 @@
       "to": 1700,
       "approx": true
     },
-    "labels": [],
-    "stops": []
+    "labels": [
+      "rekonstruksi interpretatif"
+    ],
+    "stops": [
+      {
+        "id": "1453",
+        "status": "draf",
+        "label": "29 Mei 1453 M",
+        "heading": "1453: ibu kota berganti",
+        "body": "Pada 29 Mei 1453, setelah pengepungan sejak 6 April, pasukan Mehmed II merebut Konstantinopel, ibu kota Bizantium selama berabad-abad. Kota itu menjadi ibu kota Utsmani dan kelak disebut Istanbul. Adegan ini rekonstruksi interpretatif: selat, bukit, dan rumah-rumah kayunya disederhanakan.",
+        "fact": "Jumlah pembela kota berbeda antar sumber (sekitar 7.000–8.000), jadi tidak dijadikan angka pasti.",
+        "refs": [
+          "R20"
+        ]
+      },
+      {
+        "id": "hagia",
+        "status": "draf",
+        "label": "532–537 M; masjid sejak 1453",
+        "heading": "Hagia Sophia",
+        "body": "Hagia Sophia dibangun pada 532–537 atas perintah Justinianus I oleh Anthemius dari Tralles dan Isidorus dari Miletos. Kubahnya runtuh pada 558 dan dibangun ulang sekitar 562 dengan 40 iga. Setelah 1453 ia dijadikan masjid oleh Mehmed II. Bangunan ini bagian dari sejarah Bizantium sekaligus Utsmani. Model di sini tanpa mosaik figur dan tanpa kaligrafi.",
+        "fact": "Diameter kubah sekitar 31 m sering dikutip tetapi belum terkonfirmasi di sumber kami; model memakainya sebagai angka ilustratif.",
+        "refs": [
+          "R20",
+          "R21"
+        ]
+      },
+      {
+        "id": "menara",
+        "status": "draf",
+        "label": "abad ke-16 M",
+        "heading": "Menara dan perbaikan",
+        "body": "Setelah menjadi masjid, Hagia Sophia mendapat mihrab, mimbar, dan menara. Dua menara barat kemungkinan dibangun pada masa Selim II atau Murad III, dan Mimar Sinan dikaitkan dengan perbaikan serta menara itu. Sinan tidak merancang Hagia Sophia; yang ia rancang adalah masjid-masjid Utsmani yang berkubah besar.",
+        "fact": "Urutan dan pelaku penambahan menara berbeda antar sumber; ini bagian yang masih lemah (V-64).",
+        "refs": [
+          "R21"
+        ]
+      },
+      {
+        "id": "sulaymaniyah",
+        "status": "draf",
+        "label": "1550–1557 M",
+        "heading": "Sulaymaniyah",
+        "body": "Mimar Sinan membangun masjid Sulaymaniyah untuk Sulayman I pada 1550–1557; salat pertama diadakan pada 16 Agustus 1557. Kubahnya setinggi sekitar 53 m dengan diameter sekitar 26,5–27 m, diapit empat menara dengan total sepuluh balkon. Di sekelilingnya berdiri kulliye: madrasah, rumah sakit, dapur umum, dan makam.",
+        "fact": "Satu sumber menyebut tinggi kubah 49 m; dianggap menyimpang dari yang lain.",
+        "refs": [
+          "R21"
+        ]
+      },
+      {
+        "id": "peta",
+        "status": "draf",
+        "interlude": "piri",
+        "label": "1513 M",
+        "heading": "Peta dan astrolab",
+        "body": "Pada 1513 Piri Reis, laksamana dan kartografer Utsmani, menggambar peta dunia yang kini hanya tersisa sekitar sepertiganya di Istana Topkapi. Peta ini menyatukan sumber pelaut dan peta Eropa. Bersama astrolab, ia menunjukkan pelayaran dan ilmu falak sebagai bagian dari dunia Utsmani. Buka dialognya untuk melihat petanya dan model astrolab.",
+        "fact": "Peta yang ditampilkan adalah foto dokumen asli; astrolabnya model ilustratif tanpa tulisan.",
+        "refs": [
+          "R22",
+          "R38"
+        ]
+      },
+      {
+        "id": "kota",
+        "status": "draf",
+        "label": "abad ke-16–17 M",
+        "heading": "Kota di tepi selat",
+        "body": "Istanbul berdiri di antara Selat Bosporus dan Tanduk Emas. Perahu dan kapal layar lateen mengangkut barang dan orang di antara dua benua, sementara rumah-rumah kayu menaiki bukit. Jumlah rumah dan kapal di sini ilustratif, bukan data sensus atau denah.",
+        "fact": "Skala lanskap dan jarak antar bangunan disederhanakan; Hagia Sophia dan Sulaymaniyah sebenarnya berjarak sekitar satu kilometer.",
+        "refs": [
+          "R20"
+        ]
+      },
+      {
+        "id": "penutup",
+        "status": "draf",
+        "label": "senja",
+        "heading": "Dua kubah, satu kota",
+        "body": "Menjelang senja, dua kubah besar itu berdiri berhadapan: yang satu warisan Bizantium yang berganti fungsi, yang lain karya Sinan. Pelajaran kota ini bukan satu cerita tunggal, melainkan lapisan sejarah yang saling meminjam bentuk dan gagasan.",
+        "fact": "Tafsir penutup ini bersifat naratif, bukan klaim sejarah tersendiri; ditinjau ahli sebelum rilis.",
+        "refs": [
+          "R20",
+          "R21"
+        ]
+      }
+    ]
   },
   {
     "id": 8,

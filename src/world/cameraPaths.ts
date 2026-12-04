@@ -38,8 +38,8 @@ const MOVES: Record<number, Move> = {
   // 7 Istanbul: sembilan titik antara (t = 0,1 ... 0,9): mendekati Hagia Sophia dalam kabut pagi, mengitarinya, lalu ke Sulaymaniyah
   // dan naik tinggi menjelang senja
   7: {
-    pos: [v(9, 5.5, 13), v(7, 3.2, 6), v(4, 2.4, -6.5), v(-6, 5, -8), v(-12, 5.5, 6), v(-15, 3.5, 26), v(-34, 6.5, 26), v(-22, 11, 30), v(-4, 8, 22)],
-    target: [v(0, 3, 0), v(0, 3.5, 0), v(0, 3.2, 0), v(-3, 3, 0), v(-23, 4, 16), v(-23, 4, 16), v(-23, 3.5, 16), v(-10, 2, 6), v(0, 3, 2)],
+    pos: [v(9, 5.5, 13), v(7, 3.2, 6), v(4, 2.4, -6.5), v(-6, 5, -8), v(-12, 5.5, 6), v(-15, 3.5, 26), v(-30, 15, 36), v(-22, 11, 30), v(-4, 8, 22)],
+    target: [v(0, 3, 0), v(0, 3.5, 0), v(0, 3.2, 0), v(-3, 3, 0), v(-23, 4, 16), v(-23, 4, 16), v(-8, 0, 8), v(-10, 2, 6), v(0, 3, 2)],
   },
   8: { pos: [o(14, 5, 1.8), o(10, 0, 2.2)], target: v(0, 3, -4) }, // rendah menyusuri kolam
   9: { pos: [o(15, -25, 3), o(10, -10, 5)], target: v(0, 3.4, 0) }, // dari sisi laut

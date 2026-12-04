@@ -25,6 +25,7 @@
     "e2e:all": "node tools/e2e/all.mjs",
     "e2e:astrolabe": "node tools/e2e/astrolabe.mjs",
     "e2e:surgical": "node tools/e2e/surgical.mjs",
+    "e2e:istanbul": "node tools/e2e/istanbul.mjs",
     "stars:astrolabe": "node tools/stars/astrolabe-stars.mjs"
   },
   "dependencies": {
