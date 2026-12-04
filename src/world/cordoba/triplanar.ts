@@ -7,7 +7,31 @@ const BASE = import.meta.env.BASE_URL
  * Model Cordoba belum punya UV (dibuat prosedural, T4.2–T4.5), jadi tekstur T4.7 dipasang tripalanar di runtime berdasarkan posisi dunia.
  * Bahan menurut nama di GLB; bahan lain (bata, emas, kayu, air) dipakai apa adanya. Tekstur KTX2 (ETC1S) di-cache seumur halaman.
  */
-export const TEXTURE_FOR: Record<string, { tex: 'stucco' | 'tile'; scale: number }> = {
+export interface TriSpec {
+  tex: string
+  scale: number
+  /** Pengali kecerahan tekstur (bawaan 1,6); tekstur gelap seperti timah perlu lebih. */
+  gain?: number
+}
+export type TriSet = 'cordoba' | 'istanbul'
+
+export const ISTANBUL_TEXTURES: Record<string, TriSpec> = {
+  HagiaTimah: { tex: 'lead', scale: 0.5, gain: 3.4 },
+  SulayTimah: { tex: 'lead', scale: 0.5, gain: 3.4 },
+  HagiaBatu: { tex: 'marble', scale: 0.35 },
+  HagiaDalam: { tex: 'marble', scale: 0.35 },
+  HagiaLantai: { tex: 'marble', scale: 0.2 },
+  HagiaTiang: { tex: 'marble', scale: 0.9 },
+  SulayBatu: { tex: 'marble', scale: 0.35 },
+  SulayDalam: { tex: 'marble', scale: 0.35 },
+  SulayLantai: { tex: 'marble', scale: 0.2 },
+  SulayTiang: { tex: 'marble', scale: 0.9 },
+  SulayDinding: { tex: 'marble', scale: 0.3 },
+  IstKayu: { tex: 'wood', scale: 0.6, gain: 3 },
+  IstLambung: { tex: 'wood', scale: 0.6, gain: 3 },
+}
+
+export const TEXTURE_FOR: Record<string, TriSpec> = {
   CourtPualam: { tex: 'stucco', scale: 0.55 },
   CourtStuko: { tex: 'stucco', scale: 0.55 },
   CourtLantai: { tex: 'tile', scale: 0.3 },
@@ -21,35 +45,37 @@ export const TEXTURE_FOR: Record<string, { tex: 'stucco' | 'tile'; scale: number
 
 /** Uniform bersama tiap tekstur: berisi piksel putih sampai KTX2 selesai dimuat, lalu diganti tanpa membangun ulang bahan. */
 const cache = new Map<string, { value: Texture }>()
-function getTexture(gl: WebGLRenderer, name: string): { value: Texture } {
-  let u = cache.get(name)
+function getTexture(gl: WebGLRenderer, set: TriSet, name: string): { value: Texture } {
+  const key = `${set}/${name}`
+  let u = cache.get(key)
   if (!u) {
     const white = new DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1)
     white.needsUpdate = true
     u = { value: white }
     const slot = u
     ktx2Loader(gl)
-      .loadAsync(`${BASE}textures/cordoba/${name}.ktx2`)
+      .loadAsync(`${BASE}textures/${set}/${name}.ktx2`)
       .then((tx) => {
         tx.colorSpace = SRGBColorSpace
         tx.wrapS = tx.wrapT = RepeatWrapping
         slot.value = tx
       })
       .catch(() => {})
-    cache.set(name, u)
+    cache.set(key, u)
   }
   return u
 }
 
 /** Pasang tripalanar pada bahan bila namanya terdaftar. Mengembalikan true bila dipasang. */
-export function applyTriplanar(m: MeshStandardMaterial, gl: WebGLRenderer): boolean {
-  const spec = TEXTURE_FOR[m.name]
+export function applyTriplanar(m: MeshStandardMaterial, gl: WebGLRenderer, set: TriSet = 'cordoba', table: Record<string, TriSpec> = TEXTURE_FOR): boolean {
+  const spec = table[m.name]
   if (!spec || m.userData.triplanar) return false
-  const tex = getTexture(gl, spec.tex)
+  const tex = getTexture(gl, set, spec.tex)
   m.userData.triplanar = true
   m.onBeforeCompile = (sh) => {
     sh.uniforms.uTri = tex
     sh.uniforms.uTriScale = { value: spec.scale }
+    sh.uniforms.uTriGain = { value: spec.gain ?? 1.6 }
     sh.vertexShader = sh.vertexShader
       .replace('void main() {', 'varying vec3 vTriPos;\nvarying vec3 vTriNor;\nvoid main() {')
       .replace(
@@ -63,13 +89,13 @@ export function applyTriplanar(m: MeshStandardMaterial, gl: WebGLRenderer): bool
         vTriNor = normalize(mat3(modelMatrix) * objectNormal);`,
       )
     sh.fragmentShader = sh.fragmentShader
-      .replace('void main() {', 'uniform sampler2D uTri;\nuniform float uTriScale;\nvarying vec3 vTriPos;\nvarying vec3 vTriNor;\nvoid main() {')
+      .replace('void main() {', 'uniform sampler2D uTri;\nuniform float uTriScale;\nuniform float uTriGain;\nvarying vec3 vTriPos;\nvarying vec3 vTriNor;\nvoid main() {')
       .replace(
         '#include <map_fragment>',
         `vec3 triW = pow(abs(normalize(vTriNor)), vec3(4.0));
         triW /= (triW.x + triW.y + triW.z);
         vec3 triC = texture2D(uTri, vTriPos.zy * uTriScale).rgb * triW.x + texture2D(uTri, vTriPos.xz * uTriScale).rgb * triW.y + texture2D(uTri, vTriPos.xy * uTriScale).rgb * triW.z;
-        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * triC * 1.6, 0.85);`,
+        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * triC * uTriGain, 0.85);`,
       )
   }
   m.needsUpdate = true

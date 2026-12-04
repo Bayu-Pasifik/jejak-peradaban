@@ -48,13 +48,29 @@ def d_water(x, y):
 def hill(x, y):
     return 26.0 * (0.55 + 0.22 * math.sin(x / 190.0 + 0.6) + 0.18 * math.sin(y / 140.0 + 1.3) + 0.12 * math.sin((x + y) / 95.0))
 
-def height(x, y):
+# landasan rata untuk Hagia Sophia dan Sulaymaniyah: (pusat x, pusat y, setengah x, setengah y). Tinggi landasan = tinggi bukit di pusat.
+PLATFORMS = {"hagia": (-150.0, 100.0, 60.0, 52.0), "sulay": (-380.0, -60.0, 122.0, 98.0)}
+
+def base_height(x, y):
     d = d_water(x, y)
     if d < 0:
         return -6.0 + 5.0 * max(0.0, 1 + d / 40.0)
     t = min(1.0, d / 70.0)
     t = t * t * (3 - 2 * t)
     return 0.35 + t * hill(x, y)
+
+def platform_z(name):
+    cx, cy, hx, hy = PLATFORMS[name]
+    return round(base_height(cx, cy) + 0.6, 2)
+
+def height(x, y):
+    h = base_height(x, y)
+    for name, (cx, cy, hx, hy) in PLATFORMS.items():
+        d = max(abs(x - cx) - hx, abs(y - cy) - hy, 0.0)
+        w = 1.0 - min(1.0, d / 45.0)
+        w = w * w * (3 - 2 * w)
+        h = h * (1 - w) + platform_z(name) * w
+    return h
 
 def tri_hull(bm, length, beam, depth, mi, bow_up=1.4, stations=14, rings=5):
     """Lambung dari penampang: x sepanjang, y lebar, z naik; dasar lunas runcing, haluan dan buritan naik."""
@@ -203,6 +219,8 @@ def build_land(export_path=None, seed=21):
         d = d_water(x, y)
         if not (35 < d < 260):
             continue
+        if any(abs(x - c[0]) < c[2] + 30 and abs(y - c[1]) < c[3] + 30 for c in PLATFORMS.values()):
+            continue
         # arah ke air: gradien d
         e = 4.0
         gx = d_water(x + e, y) - d_water(x - e, y)
@@ -235,7 +253,7 @@ def build_land(export_path=None, seed=21):
     ob = bpy.data.objects.new("Istanbul", me)
     scene.collection.objects.link(ob)
     tris = sum(len(p.vertices) - 2 for p in me.polygons)
-    print("segitiga:", tris, "rumah:", placed, "kapal:", ships)
+    print("segitiga:", tris, "rumah:", placed, "kapal:", ships, "landasan z:", {k: platform_z(k) for k in PLATFORMS})
     if export_path:
         bpy.ops.object.select_all(action="DESELECT")
         ob.select_set(True)

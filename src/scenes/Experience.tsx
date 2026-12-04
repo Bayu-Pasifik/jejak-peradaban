@@ -5,7 +5,7 @@ import { classifyGpu, rendererString } from '../lib/gpu'
 import { Bloom, EffectComposer, ToneMapping, Vignette } from '@react-three/postprocessing'
 import { ToneMappingMode } from 'postprocessing'
 import { Color, Fog, Vector3, type DirectionalLight } from 'three'
-import { WORLDS } from '../lib/worlds'
+import { FOG_START, THEME_END, WORLDS } from '../lib/worlds'
 import { WorldController } from '../world/WorldController'
 import { Streamer } from '../world/Streamer'
 import { PortalTransition } from '../world/PortalTransition'
@@ -18,6 +18,12 @@ const sunColor = new Color()
 const sunTarget = new Color()
 const sunDir = new Vector3()
 const sunDirTarget = new Vector3()
+const endColor = new Color()
+const endDir = new Vector3()
+const smooth = (a: number, b: number, x: number) => {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)))
+  return t * t * (3 - 2 * t)
+}
 
 /** Lingkungan bersama: langit, kabut, dan matahari yang berubah halus mengikuti dunia aktif. Isi dunia dimuat oleh Streamer. */
 function Environment() {
@@ -32,18 +38,30 @@ function Environment() {
   useFrame((_, dt) => {
     const w = WORLDS[input.world]
     const k = 1 - Math.exp(-dt * 3)
+    // dunia berganti waktu (Istanbul): tema bergeser dari awal ke akhir mengikuti t lokal; selain itu tema tetap
+    const end = THEME_END[input.world]
+    const tod = end ? smooth(0.1, 0.92, input.t) : 0
     skyTarget.set(w.sky)
+    if (end) skyTarget.lerp(endColor.set(end.sky), tod)
     sky.lerp(skyTarget, k)
     scene.background = sky
-    ;(scene.fog as Fog).color.copy(sky)
+    const fog = scene.fog as Fog
+    fog.color.copy(sky)
+    const fs = FOG_START[input.world]
+    const fn = fs && end ? fs[0] + (end.fogNear - fs[0]) * tod : 40
+    const ff = fs && end ? fs[1] + (end.fogFar - fs[1]) * tod : 140
+    fog.near += (fn - fog.near) * k
+    fog.far += (ff - fog.far) * k
     const l = light.current
     if (l) {
       sunTarget.set(w.sun)
+      if (end) sunTarget.lerp(endColor.set(end.sun), tod)
       sunColor.lerp(sunTarget, k)
       sunDirTarget.set(...w.sunPos)
+      if (end) sunDirTarget.lerp(endDir.set(...end.sunPos), tod)
       sunDir.lerp(sunDirTarget, k)
       l.color.copy(sunColor)
-      l.intensity += (w.sunI - l.intensity) * k
+      l.intensity += ((end ? w.sunI + (end.sunI - w.sunI) * tod : w.sunI) - l.intensity) * k
       l.position.copy(sunDir)
     }
   })

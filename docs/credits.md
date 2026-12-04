@@ -96,6 +96,7 @@ Kode dipakai oleh `CONTENT.md` dan `data/worlds.json`. Lengkapi dengan judul, pe
 | R35 | Banu Musa, *Kitab al-Hiyal* (Book of Ingenious Devices), terjemahan dan studi Donald R. Hill |
 | R36 | "Convivencia and its Discontents: Interfaith Life in al-Andalus", *International Journal of Middle East Studies* (Cambridge University Press), dan karya pembanding (Fernández-Morera) |
 | R37 | Michael Decker, "Plants and Progress: Rethinking the Islamic Agricultural Revolution" (2009), dan Paolo Squatriti (2014), kritik atas tesis Watson |
+| R38 | Piri Reis, peta dunia 1513 (Perpustakaan Museum Istana Topkapi, H 1824), reproduksi domain publik: Wikimedia Commons, berkas "Piri reis world map 01.jpg" (diperiksa lewat API Commons: lisensi Public domain, tanpa batasan); diperkecil ke 1024 px |
 
 Hasil pemeriksaan awal lewat web: lihat `VERIFICATION.md`. Tahun terbit dan ISBN dilengkapi saat riset (T0.8). Tidak ada nomor halaman yang dicatat bila belum diperiksa.
 

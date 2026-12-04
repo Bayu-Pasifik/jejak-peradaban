@@ -35,7 +35,12 @@ const MOVES: Record<number, Move> = {
   },
   5: { pos: [o(14, -20, 6), o(10, -45, 9)], target: v(0, 4, -4) }, // naik menyusuri menara
   6: { pos: [o(15, 10, 4), o(10, 0, 3.4)], target: v(0, 3, -3) }, // mendekati Registan
-  7: { pos: [o(16, 50, 8), o(13, 100, 9)], target: v(0, 4, 0) }, // mengitari tinggi di atas kubah
+  // 7 Istanbul: sembilan titik antara (t = 0,1 ... 0,9): mendekati Hagia Sophia dalam kabut pagi, mengitarinya, lalu ke Sulaymaniyah
+  // dan naik tinggi menjelang senja
+  7: {
+    pos: [v(9, 5.5, 13), v(7, 3.2, 6), v(4, 2.4, -6.5), v(-6, 5, -8), v(-12, 5.5, 6), v(-15, 3.5, 26), v(-34, 6.5, 26), v(-22, 11, 30), v(-4, 8, 22)],
+    target: [v(0, 3, 0), v(0, 3.5, 0), v(0, 3.2, 0), v(-3, 3, 0), v(-23, 4, 16), v(-23, 4, 16), v(-23, 3.5, 16), v(-10, 2, 6), v(0, 3, 2)],
+  },
   8: { pos: [o(14, 5, 1.8), o(10, 0, 2.2)], target: v(0, 3, -4) }, // rendah menyusuri kolam
   9: { pos: [o(15, -25, 3), o(10, -10, 5)], target: v(0, 3.4, 0) }, // dari sisi laut
   10: { pos: [o(18, 30, 6), o(20, 60, 10)], target: v(0, 4, 0) }, // menjauh dan naik

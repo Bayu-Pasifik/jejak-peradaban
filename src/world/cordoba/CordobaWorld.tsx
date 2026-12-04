@@ -7,6 +7,7 @@ import { track } from '../resources'
 import { WORLDS } from '../../lib/worlds'
 import { CordobaAtmosphere } from './Atmosphere'
 import { applyTriplanar } from './triplanar'
+import { getWater } from '../water'
 import { COURT_POS, CORDOBA_SCALE, GARDEN_POS, HALL_POS, buildBays } from './geometry'
 
 const BASE = import.meta.env.BASE_URL
@@ -16,28 +17,6 @@ const url = (f: string) => `${BASE}models/cordoba/${f}`
 export const MIHRAB_TRIS = [11524, 3900, 757]
 export const COURT_TRIS = [59456, 18398, 4202]
 export const GARDEN_TRIS = [15736, 5482, 1274]
-
-/** Air: pantulan peta lingkungan dengan riak pada normal (bukan pantulan bidang nyata), dibagi satu bahan untuk semua model. */
-let waterMat: MeshStandardMaterial | null = null
-function getWater(): MeshStandardMaterial {
-  if (waterMat) return waterMat
-  const m = track(new MeshStandardMaterial({ color: new Color('#3d6f78'), roughness: 0.04, metalness: 0.55, envMapIntensity: 2.4 }))
-  const uTime = { value: 0 }
-  m.onBeforeCompile = (sh) => {
-    sh.uniforms.uTime = uTime
-    sh.fragmentShader = sh.fragmentShader
-      .replace('void main() {', 'uniform float uTime;\nvoid main() {')
-      .replace(
-        '#include <normal_fragment_maps>',
-        `#include <normal_fragment_maps>
-        normal = normalize(normal + vec3(sin(vViewPosition.x * 7.0 + uTime) * 0.025 + sin(vViewPosition.z * 13.0 - uTime * 1.4) * 0.015, sin(vViewPosition.z * 9.0 - uTime * 1.1) * 0.025, 0.0));`,
-      )
-  }
-  m.userData.uTime = uTime
-  waterMat = m
-  m.addEventListener('dispose', () => { if (waterMat === m) waterMat = null })
-  return m
-}
 
 /** Siapkan bayangan dan ganti bahan air. Bahan lain dipakai apa adanya dari GLB. */
 function prepare(root: { traverse: (f: (o: unknown) => void) => void }, gl: WebGLRenderer) {

@@ -10,6 +10,7 @@ import { TimelineRail } from './ui/TimelineRail'
 import { IntroOutro } from './ui/IntroOutro'
 import { AstrolabeButton } from './ui/AstrolabeButton'
 import { SurgicalButton } from './ui/SurgicalButton'
+import { PiriButton } from './ui/PiriButton'
 import { ErrorBoundary } from './ui/ErrorBoundary'
 import { StaticFallback } from './ui/StaticFallback'
 import { DPR, webglAvailable } from './lib/motion'
@@ -79,6 +80,7 @@ export default function App() {
       <IntroOutro />
       <AstrolabeButton />
       <SurgicalButton />
+      <PiriButton />
       <Footer />
       <Loader />
     </ErrorBoundary>

@@ -5,6 +5,7 @@ import { useJejak } from '../../store/useJejak'
 import type { Quality } from '../../lib/motion'
 import { WORLDS } from '../../lib/worlds'
 import { track } from '../resources'
+import { useWaterClock } from '../water'
 import { CORDOBA_SCALE, HALL_POS, beamStarts } from './geometry'
 
 /** Jumlah elemen atmosfer per tier (Low tanpa berkas cahaya dan debu). */
@@ -157,6 +158,8 @@ function Motes({ count, beams }: { count: number; beams: number }) {
 export function CordobaAtmosphere() {
   const quality = useJejak((s) => s.quality)
   const b = CORDOBA_ATMOSPHERE[quality]
+  const reducedMotion = useJejak((s) => s.reducedMotion)
+  useWaterClock(reducedMotion)
   return (
     <>
       {b.beams > 0 && <Beams count={b.beams} />}
