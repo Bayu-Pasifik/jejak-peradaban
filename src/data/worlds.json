@@ -424,14 +424,72 @@
     "slug": "nusantara",
     "title": "Nusantara",
     "era": {
-      "from": 1250,
-      "to": 1900,
+      "from": 1297,
+      "to": 1500,
       "approx": true
     },
     "labels": [
       "rekonstruksi interpretatif"
     ],
-    "stops": []
+    "stops": [
+      {
+        "id": "jalur",
+        "status": "draf",
+        "label": "Abad ke-13–15 M",
+        "heading": "Islam tiba lewat jalur laut",
+        "body": "Di pelabuhan-pelabuhan Nusantara, kapal-kapal dagang dari berbagai negeri singgah membawa barang, kabar, dan gagasan. Islam hadir lewat jalur perdagangan laut ini dan berakar bersama budaya setempat. Pelabuhan dan kapal di sini rekonstruksi interpretatif, bukan peta atau denah pelabuhan tertentu.",
+        "fact": "Kapal layar Jawa (jong) sudah dikenal sejak abad ke-11 (prasasti Sembiran) dan dipakai luas pada abad ke-15; rujukan abad ke-15 sebagian dari sumber sekunder (V-71).",
+        "refs": [
+          "R23",
+          "R30"
+        ]
+      },
+      {
+        "id": "pasai",
+        "status": "draf",
+        "label": "1297 M",
+        "heading": "Samudra Pasai",
+        "body": "Samudra Pasai di pesisir utara Sumatra dianggap kesultanan Islam pertama di Asia Tenggara. Nisan Sultan Malik al-Salih menyebut wafatnya pada Ramadan 696 H atau 1297 M. Nisan-nisan awal seperti ini menjadi bukti tertulis tentang Islam di kawasan itu.",
+        "fact": "Satu kajian menyebut nisan itu mungkin pengganti makam yang lebih tua; tahun berdirinya 1267 belum dicek ke karya akademik (V-69).",
+        "refs": [
+          "R23"
+        ]
+      },
+      {
+        "id": "demak",
+        "status": "draf",
+        "label": "Sekitar 1466–1479 M",
+        "heading": "Masjid Agung Demak",
+        "body": "Masjid Agung Demak beratap tumpang bersusun tiga, bukan berkubah, dan ditopang empat tiang utama (soko guru) dari kayu jati. Bentuknya memadukan tradisi bangunan Jawa dengan masjid. Rekonstruksi ini ilustratif: ukuran, jumlah tiang pendamping, dan kisinya perkiraan, tanpa ukiran naga dan tanpa kaligrafi.",
+        "fact": "Tahun pembangunan berbeda antar sumber (1466 atau sekitar 1478–1479); tiang aslinya diganti pada 1983 (V-70).",
+        "refs": [
+          "R24"
+        ]
+      },
+      {
+        "id": "naskah",
+        "status": "draf",
+        "label": "Abad ke-13–17 M",
+        "heading": "Aksara dan naskah",
+        "body": "Bahasa Melayu dan Jawa kemudian juga ditulis dengan aksara Arab yang disesuaikan: Jawi untuk Melayu dan pegon untuk Jawa. Aksara ini menjadi sarana ulama, pedagang, dan istana menyalin kitab dan menulis surat. Adegan ini tidak menampilkan tulisan tiruan; hanya naskah asli bersumber domain publik yang akan ditampilkan kelak.",
+        "fact": "Asal-usul dan sebaran Jawi dan pegon belum terkonfirmasi di sumber yang kami baca (V-71); perlu reviu ahli filologi.",
+        "refs": [
+          "R25"
+        ]
+      },
+      {
+        "id": "warisan",
+        "status": "draf",
+        "label": "Hari ini",
+        "heading": "Warisan untuk hari ini",
+        "body": "Dari jalur dagang dan pelabuhan, masjid dan naskah, lahir cara hidup yang menghubungkan banyak orang: ilmu, seni, bahasa, dan perdagangan. Perjalanan ini hanya pengantar; setiap dunia punya sumber yang lebih lengkap di daftar rujukan.",
+        "fact": "Tafsir penutup ini bersifat naratif, bukan klaim sejarah tunggal; perlu ditinjau ahli sebelum rilis.",
+        "refs": [
+          "R23",
+          "R30"
+        ]
+      }
+    ]
   },
   {
     "id": 10,
