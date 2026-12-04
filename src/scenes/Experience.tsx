@@ -6,6 +6,7 @@ import { Bloom, EffectComposer, ToneMapping, Vignette } from '@react-three/postp
 import { ToneMappingMode } from 'postprocessing'
 import { Color, Fog, Vector3, type DirectionalLight } from 'three'
 import { FOG_START, THEME_END, THEME_RANGE, WORLDS } from '../lib/worlds'
+import { SURROUNDINGS } from '../world/surroundData'
 import { WorldController } from '../world/WorldController'
 import { Streamer } from '../world/Streamer'
 import { CaptureBridge } from '../world/CaptureBridge'
@@ -52,8 +53,9 @@ function Environment() {
     const fog = scene.fog as Fog
     fog.color.copy(sky)
     const fs = FOG_START[input.world]
-    const fn = fs && end ? fs[0] + (end.fogNear - fs[0]) * tod : 40
-    const ff = fs && end ? fs[1] + (end.fogFar - fs[1]) * tod : 140
+    const sf = SURROUNDINGS[input.world]?.fog
+    const fn = fs && end ? fs[0] + (end.fogNear - fs[0]) * tod : sf?.[0] ?? 40
+    const ff = fs && end ? fs[1] + (end.fogFar - fs[1]) * tod : sf?.[1] ?? 140
     fog.near += (fn - fog.near) * k
     fog.far += (ff - fog.far) * k
     const l = light.current

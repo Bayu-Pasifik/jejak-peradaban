@@ -4,7 +4,7 @@ import { locate } from './locate'
 /** Perhentian tersebar merata di rentang ini di dalam tiap dunia (t lokal), menyisakan ruang untuk portal. */
 export const STOP_RANGE: [number, number] = [0.2, 0.8]
 /** Jarak (satuan t) dari perhentian yang masih ditarik magnet. */
-export const MAGNET_RADIUS = 0.07
+export const MAGNET_RADIUS = 0.045
 /** Jarak (satuan t) dari perhentian tempat panel naratif tampil. */
 export const PANEL_WINDOW = 0.09
 

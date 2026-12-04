@@ -2,6 +2,8 @@ import { lazy, Suspense, useEffect } from 'react'
 import { WORLD_COUNT } from '../lib/worlds'
 import { input } from '../lib/input'
 import { useJejak } from '../store/useJejak'
+import { Surroundings } from './Surroundings'
+import { SURROUNDINGS } from './surroundData'
 import { WorldPlaceholder } from '../scenes/WorldPlaceholder'
 // Tiap dunia menjadi potongan kode sendiri dan baru diunduh saat masuk jendela Streamer (T9.5).
 const BaghdadWorld = lazy(() => import('./baghdad/BaghdadWorld').then((m) => ({ default: m.BaghdadWorld })))
@@ -28,6 +30,11 @@ export function Streamer() {
   })
   return (
     <Suspense fallback={null}>
+      {ids.filter((id) => SURROUNDINGS[id]).map((id) => (
+        <group key={`sr${id}`} visible={id === world}>
+          <Surroundings id={id} />
+        </group>
+      ))}
       {ids.map((id) => (
         id === 1 && ids.includes(0) ? null : id === 2 || id === 5 || id === 6 || id === 8 || id === 10 || id === 11 ? (
           <LandmarkWorld key={id} id={id} active={id === world} />

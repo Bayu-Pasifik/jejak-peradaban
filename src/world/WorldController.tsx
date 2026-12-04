@@ -14,6 +14,13 @@ const fwd = new Vector3()
 const right = new Vector3()
 const up = new Vector3()
 const par = { x: 0, y: 0 }
+/** Pose kamera yang sudah diredam. Jalur punya belokan tajam di tiap titik; dua tahap redaman (gulir lalu pose) membulatkannya. */
+const sPos = new Vector3()
+const sLook = new Vector3()
+let primed = false
+/** Laju redaman pose (per detik): posisi lebih cepat, arah pandang lebih lambat agar kepala tidak tersentak. */
+const POS_RATE = 7
+const LOOK_RATE = 4.5
 /** Batas orbit mode Jelajah (radian) dan jarak (pengali). */
 export const EXPLORE_LIMITS = { yaw: 0.9, pitch: [-0.25, 0.35], zoom: [0.6, 1.5] } as const
 const view = { yaw: 0, pitch: 0, zoom: 1 }
@@ -23,9 +30,11 @@ export function WorldController() {
   const camera = useThree((s) => s.camera)
   const smooth = useRef(input.scroll)
   useFrame((_, dt) => {
+    let snapped = false
     if (input.snapNext) {
       smooth.current = input.scroll
       input.snapNext = false
+      snapped = true
     }
     smooth.current = useJejak.getState().reducedMotion ? input.scroll : damp(smooth.current, input.scroll, 6, Math.min(dt, 0.1))
     const { world, t } = locate(smooth.current)
@@ -50,6 +59,18 @@ export function WorldController() {
       view.yaw = view.pitch = 0
       view.zoom = 1
     }
+    const reduced = useJejak.getState().reducedMotion
+    if (!primed || reduced || snapped) {
+      sPos.copy(pos)
+      sLook.copy(look)
+      primed = true
+    } else {
+      const d = Math.min(dt, 0.1)
+      sPos.lerp(pos, 1 - Math.exp(-d * POS_RATE))
+      sLook.lerp(look, 1 - Math.exp(-d * LOOK_RATE))
+    }
+    pos.copy(sPos)
+    look.copy(sLook)
     input.cam = [pos.x, pos.y, pos.z]
     camera.position.copy(pos)
     camera.lookAt(look)

@@ -36,7 +36,7 @@ export function ScrollLayer() {
         }
         const target = magnetTarget(p)
         if (target !== null) jumpTo(target)
-      }, 220)
+      }, 420)
     }
     const cancelJump = () => { input.jump = null }
     el.addEventListener('wheel', cancelJump, { passive: true })
