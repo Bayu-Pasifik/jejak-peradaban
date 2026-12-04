@@ -6,6 +6,7 @@ import { useDisposableModel } from '../loaders'
 import { track } from '../resources'
 import { applyTriplanar, P7_TEXTURES } from '../cordoba/triplanar'
 import { WORLDS } from '../../lib/worlds'
+import { getWater } from '../water'
 
 const BASE = import.meta.env.BASE_URL
 
@@ -85,11 +86,20 @@ export const LANDMARKS: Record<number, Cfg> = {
   },
 }
 
+/** Bahan air dan kolam dalam berkas GLB dunia landmark. */
+const WATER_MATERIAL = /^(QarAir|IsKolam|MdKolam)$/
+
 function prepare(root: { traverse: (f: (o: unknown) => void) => void }, gl: WebGLRenderer) {
   root.traverse((o) => {
     const m = o as Mesh
     if (!m.isMesh) return
     const mats: Material[] = Array.isArray(m.material) ? m.material : [m.material]
+    if (!Array.isArray(m.material) && WATER_MATERIAL.test(m.material.name)) {
+      m.material = getWater('#4f8a90')
+      m.castShadow = false
+      m.receiveShadow = true
+      return
+    }
     for (const x of mats) if ((x as MeshStandardMaterial).isMeshStandardMaterial) applyTriplanar(x as MeshStandardMaterial, gl, 'p7', P7_TEXTURES)
     m.castShadow = true
     m.receiveShadow = true

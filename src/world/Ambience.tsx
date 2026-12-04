@@ -5,6 +5,8 @@ import { input } from '../lib/input'
 import { useJejak } from '../store/useJejak'
 import type { Quality } from '../lib/motion'
 import { track } from './resources'
+import { useWaterClock } from './water'
+import { useClothClock } from './cloth'
 
 /**
  * Kehidupan di udara (immersi): debu, serbuk, kelopak, dan butir kabut melayang di sekitar kamera dan hanyut searah angin dunia itu.
@@ -128,6 +130,9 @@ export function Ambience() {
   const quality = useJejak((s) => s.quality)
   const reduced = useJejak((s) => s.reducedMotion)
   const count = AMBIENCE_COUNT[quality]
+  // jam bersama gerak non-hidup: riak air dan kain; selalu terpasang karena Ambience tidak bergantung dunia
+  useWaterClock(reduced)
+  useClothClock(reduced)
   if (reduced || count === 0) return null
   return <Particles count={count} />
 }

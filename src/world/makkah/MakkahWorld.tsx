@@ -5,6 +5,7 @@ import { LodModel } from '../LodModel'
 import { useDisposableModel } from '../loaders'
 import { applyTriplanar, MAKKAH_TEXTURES } from '../cordoba/triplanar'
 import { useJejak } from '../../store/useJejak'
+import { applyCloth, CLOTH_MATERIAL } from '../cloth'
 import { MAKKAH_SCALE, NABAWI_PAD, NABAWI_SCALE, toGltf } from './geometry'
 import { Starfield } from './Starfield'
 
@@ -27,6 +28,7 @@ function prepare(root: { traverse: (f: (o: unknown) => void) => void }, gl: WebG
     if (!m.isMesh) return
     const mats: Material[] = Array.isArray(m.material) ? m.material : [m.material]
     for (const x of mats) if ((x as MeshStandardMaterial).isMeshStandardMaterial) applyTriplanar(x as MeshStandardMaterial, gl, 'makkah', MAKKAH_TEXTURES)
+    for (const x of mats) if (CLOTH_MATERIAL.test(x.name)) applyCloth(x, 0.06, 1.6)
     m.castShadow = true
     m.receiveShadow = true
   })

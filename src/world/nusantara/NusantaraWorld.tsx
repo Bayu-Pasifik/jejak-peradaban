@@ -5,6 +5,7 @@ import { LodModel } from '../LodModel'
 import { useDisposableModel } from '../loaders'
 import { track } from '../resources'
 import { getWater, useWaterClock } from '../water'
+import { applyCloth, CLOTH_MATERIAL } from '../cloth'
 import { applyTriplanar, NUSANTARA_TEXTURES } from '../cordoba/triplanar'
 import { useJejak } from '../../store/useJejak'
 import { WORLDS } from '../../lib/worlds'
@@ -25,6 +26,7 @@ function prepare(root: { traverse: (f: (o: unknown) => void) => void }, gl: WebG
     if (!m.isMesh) return
     const mats: Material[] = Array.isArray(m.material) ? m.material : [m.material]
     for (const x of mats) if ((x as MeshStandardMaterial).isMeshStandardMaterial) applyTriplanar(x as MeshStandardMaterial, gl, 'nusantara', NUSANTARA_TEXTURES)
+    for (const x of mats) if (CLOTH_MATERIAL.test(x.name)) applyCloth(x, 0.08, 1.2)
     if (!Array.isArray(m.material) && m.material.name === 'NusAir') {
       m.material = getWater()
       m.castShadow = false

@@ -3,6 +3,7 @@ import { Color, MeshStandardMaterial, PlaneGeometry } from 'three'
 import { LodModel } from '../LodModel'
 import { useDisposableModel } from '../loaders'
 import { track } from '../resources'
+import { getWater } from '../water'
 import { WORLDS } from '../../lib/worlds'
 import { BaghdadAtmosphere } from './Atmosphere'
 import { BAGHDAD_SCALE } from './geometry'
@@ -20,6 +21,13 @@ function Part({ file, shadows = true }: { file: string; shadows?: boolean }) {
     s.traverse((o) => {
       const m = o as { isMesh?: boolean; castShadow: boolean; receiveShadow: boolean }
       if (m.isMesh) {
+        const mm = o as unknown as { material: { name?: string } | { name?: string }[] }
+        if (!Array.isArray(mm.material) && mm.material.name === 'AirTigris') {
+          mm.material = getWater('#6b6a4a')
+          m.castShadow = false
+          m.receiveShadow = true
+          return
+        }
         m.castShadow = shadows
         m.receiveShadow = true
       }
