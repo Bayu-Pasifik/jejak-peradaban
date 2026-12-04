@@ -11,6 +11,7 @@ import { IntroOutro } from './ui/IntroOutro'
 import { AstrolabeButton } from './ui/AstrolabeButton'
 import { SurgicalButton } from './ui/SurgicalButton'
 import { PiriButton } from './ui/PiriButton'
+import { InterludeButton } from './ui/InterludeButton'
 import { ErrorBoundary } from './ui/ErrorBoundary'
 import { StaticFallback } from './ui/StaticFallback'
 import { DPR, webglAvailable } from './lib/motion'
@@ -81,6 +82,7 @@ export default function App() {
       <AstrolabeButton />
       <SurgicalButton />
       <PiriButton />
+      <InterludeButton />
       <Footer />
       <Loader />
     </ErrorBoundary>
