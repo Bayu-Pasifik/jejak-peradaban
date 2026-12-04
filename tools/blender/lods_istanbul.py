@@ -75,9 +75,12 @@ def export_lods(ob, base, outdir):
         bpy.data.objects.remove(c, do_unlink=True)
     print(base, "segitiga LOD:", out)
 
-def run(outdir):
+# dunia 0 dan 9 (T6.9): Makkah, masjid awal Madinah, Demak, Nusantara
+MODELS_P6 = (("makkah.py", "build_makkah", "makkah", 30.0, None), ("nabawi_early.py", "build_nabawi", "nabawi", 6.0, 3.0), ("demak.py", "build_demak", "demak", 8.0, 4.0), ("nusantara_land.py", "build_nusantara", "nusantara", 25.0, None))
+
+def run(outdir, models=None):
     os.makedirs(outdir, exist_ok=True)
-    for f, fn, base, dist, edge in MODELS:
+    for f, fn, base, dist, edge in (models or MODELS):
         for o in list(bpy.data.objects):
             bpy.data.objects.remove(o, do_unlink=True)
         ns = {"__name__": "mod_" + base}
