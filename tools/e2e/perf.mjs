@@ -11,21 +11,21 @@ const check = (ok, msg) => {
 }
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=d3d11', '--ignore-gpu-blocklist'] })
 const errors = []
+for (const [world, wname] of [[3, 'Baghdad'], [4, 'Cordoba']])
 for (const tier of ['ultra', 'high', 'medium', 'low']) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } })
   await ctx.addInitScript((t) => localStorage.setItem('jp.quality', t), tier)
   const page = await ctx.newPage()
   page.on('pageerror', (e) => errors.push(`${tier}: ${e}`))
   page.on('console', (m) => m.type() === 'error' && !/favicon/.test(m.text()) && errors.push(`${tier}: ${m.text()}`))
-  await page.goto(`${base}/#/dunia/4`)
+  await page.goto(`${base}/#/dunia/${world + 1}`)
   await page.waitForFunction(() => window.__jp?.ready, null, { timeout: 60000 })
   await page.waitForSelector('.loader', { state: 'detached', timeout: 30000 })
   const q = await page.evaluate(() => window.__jp.quality)
   await page.waitForTimeout(2500)
   // gerak perlahan di sepanjang dunia sambil mengukur frame
   const r = await page.evaluate(
-    () =>
-      new Promise((resolve) => {
+      (wi) => new Promise((resolve) => {
         const el = document.querySelector('.scroll-layer')
         const w = el.scrollHeight - el.clientHeight
         const times = []
@@ -35,7 +35,7 @@ for (const tier of ['ultra', 'high', 'medium', 'low']) {
           times.push(now - last)
           last = now
           const u = Math.min(1, (now - t0) / 6000)
-          el.scrollTo({ top: ((3 + 0.05 + 0.9 * u) / 12) * w, behavior: 'instant' })
+          el.scrollTo({ top: ((wi + 0.05 + 0.9 * u) / 12) * w, behavior: 'instant' })
           if (now - t0 < 6000) requestAnimationFrame(tick)
           else {
             const s = [...times].sort((a, b) => a - b)
@@ -44,12 +44,13 @@ for (const tier of ['ultra', 'high', 'medium', 'low']) {
         }
         requestAnimationFrame(tick)
       }),
+    world,
   )
   const info = await page.evaluate(() => window.__jp.state.quality)
-  console.log(`${tier.padEnd(6)} dipakai=${q} frame rata-rata ${r.avg.toFixed(1)} ms (${(1000 / r.avg).toFixed(0)} fps), p95 ${r.p95.toFixed(1)} ms, maks ${r.max.toFixed(0)} ms, ${r.n} frame, dunia akhir ${r.world}, state=${info}`)
-  check(q === tier, `tier ${tier} dipakai (dapat ${q})`)
-  check(r.p95 < 50, `tier ${tier}: p95 frame ${r.p95.toFixed(1)} ms < 50 ms`)
-  check(r.world === 3, `tier ${tier}: tetap di dunia Baghdad`)
+  console.log(`${wname} ${tier.padEnd(6)} dipakai=${q} frame rata-rata ${r.avg.toFixed(1)} ms (${(1000 / r.avg).toFixed(0)} fps), p95 ${r.p95.toFixed(1)} ms, maks ${r.max.toFixed(0)} ms, ${r.n} frame, dunia akhir ${r.world}, state=${info}`)
+  check(q === tier, `${wname} tier ${tier} dipakai (dapat ${q})`)
+  check(r.p95 < 50, `${wname} tier ${tier}: p95 frame ${r.p95.toFixed(1)} ms < 50 ms`)
+  check(r.world === world, `${wname} tier ${tier}: tetap di dunianya`)
   await ctx.close()
 }
 check(errors.length === 0, `galat konsol: ${errors.length}${errors.length ? ' ' + errors.slice(0, 3).join(' | ') : ''}`)

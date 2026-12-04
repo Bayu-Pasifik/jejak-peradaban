@@ -27,7 +27,12 @@ const MOVES: Record<number, Move> = {
   1: { pos: [o(13, 40, 2.5), o(12, 75, 3)], target: v(0, 2, -2) }, // meluncur rendah ke halaman
   2: { pos: [o(11, 60, 4.5), o(11, 150, 5)], target: v(0, 3, 0) }, // mengitari kubah
   3: { pos: [o(16, -30, 9), o(7, -75, 2.6), o(2.4, -120, 0.9)], target: [v(0, 1.2, 0), v(0, 0.5, 0), v(0, 0.3, -4), v(0, 0.6, -9)] }, // menyapu kota bundar, turun mendekati istana, lalu menatap kota ke arah sungai
-  4: { pos: [o(12, 25, 1.8), o(8, 15, 1.6)], target: v(0, 1.6, -2) }, // masuk rendah di antara tiang
+  // 4 Cordoba: sembilan titik antara, dua per sepuluh posisi (t = 0,1 ... 0,9) agar tiap perhentian (t 0,2 ... 0,8) jatuh tepat di satu titik:
+  // masuk di lorong tengah aula, mihrab, mundur ke aula, pelataran dan taman, Pelataran Singa, menjauh
+  4: {
+    pos: [v(0, 3, 11), v(0, 1.9, 3.5), v(0, 1.5, -2.8), v(-8, 5.2, 3), v(1, 3.4, 6), v(-5.5, 1.9, 8.5), v(4.5, 1.8, 10), v(2, 5, 14), v(0, 4.2, 16)],
+    target: [v(0, 2, 0), v(0, 2.2, -3), v(0, 1.6, -6.5), v(0, 1.2, -3), v(3, 1.5, 2), v(-8, 1.4, 4), v(6.5, 1.2, 5), v(2, 1.5, 0), v(0, 3, 2)],
+  },
   5: { pos: [o(14, -20, 6), o(10, -45, 9)], target: v(0, 4, -4) }, // naik menyusuri menara
   6: { pos: [o(15, 10, 4), o(10, 0, 3.4)], target: v(0, 3, -3) }, // mendekati Registan
   7: { pos: [o(16, 50, 8), o(13, 100, 9)], target: v(0, 4, 0) }, // mengitari tinggi di atas kubah
