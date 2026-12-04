@@ -164,6 +164,33 @@ Rujukan sementara: Panduan resmi Mezquita-Catedral de Córdoba (mezquita-catedra
 - **Perhentian 3: Kaligrafi dan peta.** "Kaligrafi Utsmani dan peta Piri Reis (1513)." Rujukan: [R22].
 - **Momen emas.** Cahaya pagi dari ratusan jendela kecil di kubah.
 
+#### Riset Hagia Sophia, Sulaymaniyah, 1453, Sinan (T5.1, belum ditinjau ahli)
+
+Ringkasan dari hasil pencarian web (World History Encyclopedia, Britannica, Wikipedia, Columbia MCAH, Kementerian Kebudayaan Turki, Archnet); belum dibaca dari karya akademik aslinya. Angka ukuran berbeda antar sumber, jadi dipakai sebagai "sekitar".
+
+Hagia Sophia:
+- Dibangun 532–537 atas perintah Justinianus I; arsitek Anthemius dari Tralles dan Isidorus dari Miletos.
+- Kubah pertama runtuh 558 (sumber: 7 Mei 558, setelah gempa 557) dan dibangun ulang oleh Isidorus Muda, sekitar 9 m lebih tinggi, dengan 40 iga; diresmikan kembali Malam Natal 562. Kubah memiliki 40 jendela di cincinnya.
+- Penyangga besar sisi luar sebagian dikaitkan dengan 1317 (Andronikos II); dua sumber, kekuatan sedang.
+- Menjadi masjid atas perintah Mehmed II segera setelah penaklukan 1453. Mihrab, mimbar, dan menara ditambahkan kemudian; dua menara barat kemungkinan atas perintah Selim II atau Murad III dan dikerjakan Sinan (sumber berbeda, tidak pasti). Sinan juga disebut memperbaiki bangunan pada masa Selim II.
+- Diameter kubah: TIDAK terkonfirmasi di pencarian ini (angka sekitar 31 m sering dikutip); model memakainya sebagai nilai ILUSTRATIF.
+
+Sulaymaniyah:
+- Dibangun untuk Sulayman I oleh Mimar Sinan, 1550–1557 (satu sumber: sampai 1558); dibuka untuk salat 16 Agustus 1557.
+- Kubah tinggi sekitar 53 m, diameter 26,5–27 m (Wikipedia 26,5; Britannica sekitar 27; satu sumber lain menyebut tinggi 49 m, dianggap menyimpang).
+- Empat menara dengan total sepuluh balkon; kaitan dengan Sulayman sebagai sultan Utsmani kesepuluh adalah penjelasan populer.
+- Kulliye: madrasah, dapur umum, rumah sakit, juga pemandian, sekolah dasar, sekolah kedokteran, dan makam Sulayman dan Roxelana.
+
+Hal yang harus dicegah:
+- Jangan menulis tanggal 29 Mei 1453 sebagai satu-satunya fakta tanpa menyebut itu tanggal jatuhnya kota (lihat V-45); jumlah pembela bervariasi.
+- Jangan memberi kaligrafi buatan pada kubah atau dinding; mosaik Bizantium (figur) di Hagia Sophia tidak dimodelkan, interior dibiarkan polos di bagian itu.
+- Jangan menyatakan Sinan merancang Hagia Sophia; ia hanya terkait perbaikan dan menara.
+- Dua perspektif disajikan netral: bangunan sebagai gereja Bizantium dan sebagai masjid Utsmani.
+
+Kebutuhan reviu (K5): sejarawan arsitektur Bizantium dan Utsmani: urutan penambahan menara, ukuran, status bangunan di era berbeda.
+
+Rujukan sementara: World History Encyclopedia "Hagia Sophia"; Britannica "Hagia Sophia" dan "Suleymaniye Mosque"; Columbia MCAH "The Collapse of Hagia Sophia"s First Dome"; Archnet "Süleymaniye Külliyesi"; Kementerian Kebudayaan dan Pariwisata Turki. Kode R20 dan R21 di credits.md.
+
 ### Dunia 7 — Nusantara, abad ke-13–17
 - **Pembuka.** "Islam tiba lewat jalur dagang laut dan berakar bersama budaya setempat." Rujukan: [R23].
 - **Perhentian 1: Samudra Pasai.** "Salah satu kesultanan Islam awal di Asia Tenggara; makam dan nisan menjadi bukti tertulis." Rujukan: [R23].

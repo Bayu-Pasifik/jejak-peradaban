@@ -73,7 +73,7 @@ Urutan prioritas dunia untuk MVP (K2): 2 Baghdad, 3 Cordoba, 6 Istanbul, 0 Makka
 
 ## Fase 5 — Dunia 6: Istanbul
 
-- [ ] T5.1 Riset Hagia Sophia, Sulaymaniyah, kronologi 1453 dan 1550–1557, Sinan — 4 jam **(reviu)**
+- [~] T5.1 Riset Hagia Sophia (532–537, runtuh 558, dibangun ulang 562, menjadi masjid 1453), Sulaymaniyah (Sinan, 1550–1557, dibuka 16 Agustus 1557), Sinan, dan kronologi 1453: ringkasan dan larangan di CONTENT.md §4 "Riset Hagia Sophia…", baris verifikasi V-63 sampai V-65 (V-64 menara dan peran Sinan: LEMAH); berasal dari pencarian web, belum dari karya akademik; diameter kubah Hagia Sophia tidak terkonfirmasi (dipakai ilustratif); tetap `[~]` sampai ditinjau ahli (D-04) — 4 jam **(reviu)**
 - [ ] T5.2 Blender: Hagia Sophia (kubah utama, semi-kubah, menara) high-poly, interior dengan pantulan cahaya — 18 jam
 - [ ] T5.3 Blender: Sulaymaniyah (halaman, kompleks kulliye, menara empat) — 14 jam
 - [ ] T5.4 Blender: lanskap Tanduk Emas dan Bosphorus, rumah kayu, kapal — 8 jam
